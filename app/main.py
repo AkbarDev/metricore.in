@@ -66,6 +66,17 @@ templates = Jinja2Templates(directory=BASE_DIR / "templates")
 templates.env.autoescape = True
 templates.env.globals["get_grouped_categories"] = get_grouped_shared_categories
 templates.env.globals["get_shared_categories"] = get_shared_categories
+templates.env.globals["get_industry_stacks_nav"] = lambda: [
+    {
+        "slug": s["slug"],
+        "label": s["name"],
+        "icon": s.get("icon", "💼"),
+        "count": len(s.get("tool_ids", [])),
+    }
+    for s in get_all_stacks()
+]
+templates.env.globals["get_google_categories_nav"] = get_google_categories
+templates.env.globals["get_github_categories_nav"] = get_github_categories
 
 # Data Loader
 DATA_FILE = BASE_DIR / "data" / "tools.json"
