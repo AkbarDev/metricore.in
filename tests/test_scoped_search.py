@@ -3,7 +3,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from starlette.testclient import TestClient
-from app.main import app, rate_limiter
+from app.main import app, rate_limiter, load_tools, get_unified_eval_board_tools
 
 client = TestClient(app)
 
@@ -45,3 +45,18 @@ def test_search_page_all_four_primary_categories():
     r_git = client.get("/search?q=shepherd&cat=all&type=github_repo")
     assert r_git.status_code == 200
     assert "shepherd" in r_git.text
+
+
+def test_eval_board_unified_unique_tools():
+    unified = get_unified_eval_board_tools(load_tools())
+    names = [t["name"].strip().lower() for t in unified]
+    ids = [t["id"].strip().lower() for t in unified]
+    assert len(names) == len(set(names)), "Eval Board must contain zero duplicate tool names"
+    assert len(ids) == len(set(ids)), "Eval Board must contain zero duplicate tool IDs"
+    assert len(unified) == 186
+
+    r = client.get("/eval-board/")
+    assert r.status_code == 200
+    assert "Midjourney" in r.text
+    assert "Google Antigravity" in r.text
+    assert "186" in r.text

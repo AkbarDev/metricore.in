@@ -377,6 +377,86 @@ def compute_filter_counts(tools_subset):
 
 # ================= WEB ROUTES =================
 
+def get_unified_eval_board_tools(dir_tools: List[PublicAITool]) -> List[Dict]:
+    """Combines unique AI tools from All Categories, Industry Stack, and Google AI Stack without duplicates."""
+    unified: List[Dict] = []
+    seen_names = set()
+    seen_ids = set()
+
+    for t in dir_tools:
+        name_key = t.name.strip().lower()
+        id_key = t.id.strip().lower()
+        if name_key in seen_names or id_key in seen_ids:
+            continue
+        seen_names.add(name_key)
+        seen_ids.add(id_key)
+        item = t.model_dump()
+        item["detail_url"] = f"/tool/{t.id}"
+        unified.append(item)
+
+    for st in get_all_stack_tools():
+        name_key = (st.get("name") or "").strip().lower()
+        id_key = (st.get("id") or "").strip().lower()
+        if not name_key or name_key in seen_names or id_key in seen_ids:
+            continue
+        seen_names.add(name_key)
+        seen_ids.add(id_key)
+        stack_slugs = st.get("stack_slugs") or []
+        detail_url = f"/industry-tool-stacks/{stack_slugs[0]}/" if stack_slugs else "/industry-tool-stacks/"
+        pricing = st.get("pricing", "Freemium")
+        unified.append({
+            "id": st.get("id", name_key),
+            "name": st.get("name", ""),
+            "category": st.get("layer", "Industry Stack"),
+            "pricing_type": "Paid" if "paid" in pricing.lower() else "Free",
+            "price_display": pricing,
+            "free_tier_limit": st.get("free_tier_note", "See official site"),
+            "free_tier_details": st.get("role", ""),
+            "url": st.get("url", ""),
+            "image_url": st.get("image_url"),
+            "image_alt": f"{st.get('name', '')} preview",
+            "relevancy_2026": "Tier 1 Essential",
+            "eval_api_readiness": "Web UI / SaaS API",
+            "eval_scalability": "Production Stack",
+            "eval_recency": "Documented 2026",
+            "eval_ecosystem": "Industry Stack",
+            "modality_type": st.get("layer", ""),
+            "eval_latency": "Interactive",
+            "eval_accuracy_tier": "Production",
+            "detail_url": detail_url,
+        })
+
+    for gt in get_all_google_tools():
+        name_key = (gt.get("name") or "").strip().lower()
+        id_key = (gt.get("slug") or gt.get("id") or "").strip().lower()
+        if not name_key or name_key in seen_names or id_key in seen_ids:
+            continue
+        seen_names.add(name_key)
+        seen_ids.add(id_key)
+        unified.append({
+            "id": gt.get("slug", id_key),
+            "name": gt.get("name", ""),
+            "category": gt.get("category", "Google AI Stack"),
+            "pricing_type": "Free",
+            "price_display": gt.get("pricing_badge", "100% Free"),
+            "free_tier_limit": gt.get("free_tier_limits", "Free tier available"),
+            "free_tier_details": gt.get("the_catch", ""),
+            "url": gt.get("official_url", ""),
+            "image_url": (gt.get("media") or {}).get("url"),
+            "image_alt": (gt.get("media") or {}).get("alt") or f"{gt.get('name', '')} preview",
+            "relevancy_2026": "Tier 1 Essential",
+            "eval_api_readiness": "Google Labs / Web UI",
+            "eval_scalability": "Free Tier / Preview",
+            "eval_recency": gt.get("last_verified", "November 2026"),
+            "eval_ecosystem": gt.get("attribution", "Google AI Stack"),
+            "modality_type": gt.get("category", ""),
+            "eval_latency": "Interactive",
+            "eval_accuracy_tier": "Frontier",
+            "detail_url": f"/google-ai-stack/{gt.get('slug', id_key)}/",
+        })
+
+    return unified
+
 # 1. HOME PAGE (Public, no login redirect)
 @app.get("/", response_class=HTMLResponse)
 async def home(
@@ -420,13 +500,15 @@ async def home(
             "free": free
         })
 
+    eval_tools = get_unified_eval_board_tools(all_tools) if is_eval_board else all_tools
+
     return templates.TemplateResponse(
         request=request,
         name="index.html",
         context={
             "all_tools": all_tools,
             "tools": all_tools,
-            "all_filtered_tools": all_tools,
+            "all_filtered_tools": eval_tools,
             "top_categories": top_categories,
             "featured_tools": featured_tools,
             "category_pairs": category_pairs,

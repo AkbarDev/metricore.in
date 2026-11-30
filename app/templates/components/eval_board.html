@@ -126,7 +126,7 @@
                                     </div>
                                 {% endif %}
                                 <div>
-                                    <a href="/tool/{{ tool.id }}" class="font-extrabold text-white hover:text-purple-300 text-xs flex items-center gap-1 transition-colors">
+                                    <a href="{{ tool.detail_url or ('/tool/' ~ tool.id) }}" class="font-extrabold text-white hover:text-purple-300 text-xs flex items-center gap-1 transition-colors">
                                         {{ tool.name }}
                                         <svg class="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
                                     </a>
@@ -194,10 +194,16 @@
 
                         <!-- Column 8: Actions -->
                         <td class="py-3.5 px-4 text-right">
+                            {% if tool.url %}
                             <a href="{{ tool.url }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-3 py-1 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold text-[10px] shadow-sm transition-all">
                                 <span>Visit</span>
                                 <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
                             </a>
+                            {% else %}
+                            <a href="{{ tool.detail_url or ('/tool/' ~ tool.id) }}" class="inline-flex items-center gap-1 px-3 py-1 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white font-semibold text-[10px] transition-all">
+                                <span>Details</span>
+                            </a>
+                            {% endif %}
                         </td>
                     </tr>
                     {% endfor %}
