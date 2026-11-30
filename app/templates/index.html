@@ -29,53 +29,6 @@
                 Explore foundation models, creative engines, and open-source tools. Compare paid tools against free alternatives with documented trial limits and reference details.
             </p>
 
-            <!-- Hero Mode Switch: "AI Tools | Industry Stacks" Segmented Control -->
-            <div class="pt-3 flex justify-center">
-                <div class="inline-flex p-1.5 rounded-2xl bg-slate-900/90 border border-slate-800/90 backdrop-blur-md shadow-2xl text-xs font-bold" role="tablist" aria-label="Mode Switch">
-                    <button
-                        type="button"
-                        id="hero-mode-tools-btn"
-                        role="tab"
-                        aria-selected="true"
-                        onclick="setGlobalMode('tools')"
-                        class="px-5 py-2.5 rounded-xl transition-all flex items-center gap-2 cursor-pointer bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-md shadow-purple-600/30 min-h-[44px]"
-                    >
-                        <span>⚡</span>
-                        <span>AI Tools</span>
-                    </button>
-                    <button
-                        type="button"
-                        id="hero-mode-stacks-btn"
-                        role="tab"
-                        aria-selected="false"
-                        onclick="setGlobalMode('stacks')"
-                        class="px-5 py-2.5 rounded-xl transition-all flex items-center gap-2 cursor-pointer text-slate-400 hover:text-white min-h-[44px]"
-                    >
-                        <span>💼</span>
-                        <span>Industry Stacks</span>
-                    </button>
-                </div>
-            </div>
-
-            <!-- Quick Direct CTAs: Primary "Browse AI tools", Secondary "Explore industry stacks" -->
-            <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
-                <a 
-                    href="/ai-tools/" 
-                    class="px-6 py-3 rounded-2xl bg-gradient-to-r from-purple-600 via-indigo-600 to-purple-600 hover:from-purple-500 hover:to-indigo-500 text-white font-extrabold text-xs shadow-xl shadow-purple-600/30 hover:-translate-y-0.5 transition-all flex items-center gap-2 min-h-[44px]"
-                >
-                    <span>Browse AI tools</span>
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-                </a>
-                <a 
-                    href="/industry-tool-stacks/"
-                    onclick="trackEvent('stacks_link_clicked', {placement: 'hero'})"
-                    class="px-5 py-3 rounded-2xl bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 hover:text-white border border-emerald-500/30 text-xs font-bold transition-all flex items-center gap-2 shadow-sm min-h-[44px]"
-                >
-                    <span>💼</span>
-                    <span>Explore industry stacks</span>
-                </a>
-            </div>
-
             <!-- Live System Metrics -->
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-6 max-w-2xl mx-auto">
                 <div class="p-3.5 rounded-2xl bg-slate-900/70 border border-slate-800/80 backdrop-blur-md">
