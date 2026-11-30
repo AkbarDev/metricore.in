@@ -123,21 +123,31 @@
                         <div class="overflow-y-auto flex-1 max-h-[56vh] divide-y divide-slate-800/80" aria-label="Primary Category Sections">
                             <!-- 1. All categories (Expanded by default) -->
                             <div class="bg-slate-950/30">
-                                <div class="flex items-center justify-between px-3 py-2 bg-slate-950/60 border-b border-slate-800/60">
+                                <div class="flex items-center justify-between px-3 py-2 bg-slate-950/60 border-b border-slate-800/60 gap-2">
                                     <a href="/ai-tools/" class="flex items-center gap-2 text-xs font-extrabold text-white hover:text-purple-300 transition-colors">
                                         <span>⚡</span>
                                         <span>All categories</span>
                                     </a>
-                                    <button 
-                                        type="button"
-                                        onclick="toggleHeaderCatSection('sec-all-cats', this)"
-                                        aria-expanded="true"
-                                        aria-controls="sec-all-cats"
-                                        class="inline-flex items-center gap-1.5 px-2 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 text-[10px] font-mono text-slate-300 cursor-pointer"
-                                    >
-                                        <span>{{ grouped.departments|length + grouped.tool_types|length }} depts</span>
-                                        <span class="sec-arrow transition-transform duration-200 rotate-180">▾</span>
-                                    </button>
+                                    <div class="flex items-center gap-1.5">
+                                        <button
+                                            type="button"
+                                            onclick="selectPrimarySearchScope('tools', 'all', 'All categories', '⚡')"
+                                            class="px-2 py-1 rounded-lg bg-slate-900 hover:bg-purple-600/30 border border-slate-800 hover:border-purple-500/40 text-[10px] font-bold text-slate-300 hover:text-white cursor-pointer transition-colors"
+                                            title="Bind search bar to All categories"
+                                        >
+                                            🔍 Search
+                                        </button>
+                                        <button 
+                                            type="button"
+                                            onclick="toggleHeaderCatSection('sec-all-cats', this)"
+                                            aria-expanded="true"
+                                            aria-controls="sec-all-cats"
+                                            class="inline-flex items-center gap-1.5 px-2 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 text-[10px] font-mono text-slate-300 cursor-pointer"
+                                        >
+                                            <span>{{ grouped.departments|length + grouped.tool_types|length }} depts</span>
+                                            <span class="sec-arrow transition-transform duration-200 rotate-180">▾</span>
+                                        </button>
+                                    </div>
                                 </div>
                                 <div id="sec-all-cats" class="p-3 grid grid-cols-1 sm:grid-cols-2 gap-3 divide-y sm:divide-y-0 sm:divide-x divide-slate-800/80">
                                     <!-- Group 1: By Department -->
@@ -202,21 +212,31 @@
 
                             <!-- 2. Industry Stack (Collapsible) -->
                             <div class="bg-slate-950/30">
-                                <div class="flex items-center justify-between px-3 py-2 bg-slate-950/60">
+                                <div class="flex items-center justify-between px-3 py-2 bg-slate-950/60 gap-2">
                                     <a href="/industry-tool-stacks/" onclick="trackEvent('stacks_link_clicked', {placement: 'category_panel'})" class="flex items-center gap-2 text-xs font-extrabold text-emerald-300 hover:text-white transition-colors">
                                         <span>💼</span>
                                         <span>Industry Stack</span>
                                     </a>
-                                    <button 
-                                        type="button"
-                                        onclick="toggleHeaderCatSection('sec-industry-stack', this)"
-                                        aria-expanded="false"
-                                        aria-controls="sec-industry-stack"
-                                        class="inline-flex items-center gap-1.5 px-2 py-1 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/25 text-[10px] font-mono text-emerald-300 cursor-pointer"
-                                    >
-                                        <span>{{ ind_stacks|length }} depts</span>
-                                        <span class="sec-arrow transition-transform duration-200">▾</span>
-                                    </button>
+                                    <div class="flex items-center gap-1.5">
+                                        <button
+                                            type="button"
+                                            onclick="selectPrimarySearchScope('stacks', 'all', 'Industry Stack', '💼')"
+                                            class="px-2 py-1 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/25 border border-emerald-500/25 text-[10px] font-bold text-emerald-300 hover:text-white cursor-pointer transition-colors"
+                                            title="Bind search bar to Industry Stack"
+                                        >
+                                            🔍 Search
+                                        </button>
+                                        <button 
+                                            type="button"
+                                            onclick="toggleHeaderCatSection('sec-industry-stack', this)"
+                                            aria-expanded="false"
+                                            aria-controls="sec-industry-stack"
+                                            class="inline-flex items-center gap-1.5 px-2 py-1 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/25 text-[10px] font-mono text-emerald-300 cursor-pointer"
+                                        >
+                                            <span>{{ ind_stacks|length }} depts</span>
+                                            <span class="sec-arrow transition-transform duration-200">▾</span>
+                                        </button>
+                                    </div>
                                 </div>
                                 <div id="sec-industry-stack" class="hidden p-2.5 grid grid-cols-1 sm:grid-cols-2 gap-1.5 border-t border-slate-800/60">
                                     {% for st in ind_stacks %}
@@ -233,21 +253,31 @@
 
                             <!-- 3. Google AI Stack (Collapsible) -->
                             <div class="bg-slate-950/30">
-                                <div class="flex items-center justify-between px-3 py-2 bg-slate-950/60">
+                                <div class="flex items-center justify-between px-3 py-2 bg-slate-950/60 gap-2">
                                     <a href="/google-ai-stack/" class="flex items-center gap-2 text-xs font-extrabold text-purple-300 hover:text-white transition-colors">
                                         <span>✨</span>
                                         <span>Google AI Stack</span>
                                     </a>
-                                    <button 
-                                        type="button"
-                                        onclick="toggleHeaderCatSection('sec-google-stack', this)"
-                                        aria-expanded="false"
-                                        aria-controls="sec-google-stack"
-                                        class="inline-flex items-center gap-1.5 px-2 py-1 rounded-lg bg-purple-500/10 hover:bg-purple-500/20 border border-purple-500/25 text-[10px] font-mono text-purple-300 cursor-pointer"
-                                    >
-                                        <span>{{ google_cats|length }} depts</span>
-                                        <span class="sec-arrow transition-transform duration-200">▾</span>
-                                    </button>
+                                    <div class="flex items-center gap-1.5">
+                                        <button
+                                            type="button"
+                                            onclick="selectPrimarySearchScope('google_stack', 'all', 'Google AI Stack', '✨')"
+                                            class="px-2 py-1 rounded-lg bg-purple-500/10 hover:bg-purple-500/25 border border-purple-500/25 text-[10px] font-bold text-purple-300 hover:text-white cursor-pointer transition-colors"
+                                            title="Bind search bar to Google AI Stack"
+                                        >
+                                            🔍 Search
+                                        </button>
+                                        <button 
+                                            type="button"
+                                            onclick="toggleHeaderCatSection('sec-google-stack', this)"
+                                            aria-expanded="false"
+                                            aria-controls="sec-google-stack"
+                                            class="inline-flex items-center gap-1.5 px-2 py-1 rounded-lg bg-purple-500/10 hover:bg-purple-500/20 border border-purple-500/25 text-[10px] font-mono text-purple-300 cursor-pointer"
+                                        >
+                                            <span>{{ google_cats|length }} depts</span>
+                                            <span class="sec-arrow transition-transform duration-200">▾</span>
+                                        </button>
+                                    </div>
                                 </div>
                                 <div id="sec-google-stack" class="hidden p-2.5 grid grid-cols-1 sm:grid-cols-2 gap-1.5 border-t border-slate-800/60">
                                     {% for gc in google_cats %}
@@ -264,21 +294,31 @@
 
                             <!-- 4. Git openrepo (Collapsible) -->
                             <div class="bg-slate-950/30">
-                                <div class="flex items-center justify-between px-3 py-2 bg-slate-950/60">
+                                <div class="flex items-center justify-between px-3 py-2 bg-slate-950/60 gap-2">
                                     <a href="/github-repo/" class="flex items-center gap-2 text-xs font-extrabold text-teal-300 hover:text-white transition-colors">
                                         <span>🐙</span>
                                         <span>Git openrepo</span>
                                     </a>
-                                    <button 
-                                        type="button"
-                                        onclick="toggleHeaderCatSection('sec-git-openrepo', this)"
-                                        aria-expanded="false"
-                                        aria-controls="sec-git-openrepo"
-                                        class="inline-flex items-center gap-1.5 px-2 py-1 rounded-lg bg-teal-500/10 hover:bg-teal-500/20 border border-teal-500/25 text-[10px] font-mono text-teal-300 cursor-pointer"
-                                    >
-                                        <span>{{ git_cats|length }} depts</span>
-                                        <span class="sec-arrow transition-transform duration-200">▾</span>
-                                    </button>
+                                    <div class="flex items-center gap-1.5">
+                                        <button
+                                            type="button"
+                                            onclick="selectPrimarySearchScope('github_repo', 'all', 'Git openrepo', '🐙')"
+                                            class="px-2 py-1 rounded-lg bg-teal-500/10 hover:bg-teal-500/25 border border-teal-500/25 text-[10px] font-bold text-teal-300 hover:text-white cursor-pointer transition-colors"
+                                            title="Bind search bar to Git openrepo"
+                                        >
+                                            🔍 Search
+                                        </button>
+                                        <button 
+                                            type="button"
+                                            onclick="toggleHeaderCatSection('sec-git-openrepo', this)"
+                                            aria-expanded="false"
+                                            aria-controls="sec-git-openrepo"
+                                            class="inline-flex items-center gap-1.5 px-2 py-1 rounded-lg bg-teal-500/10 hover:bg-teal-500/20 border border-teal-500/25 text-[10px] font-mono text-teal-300 cursor-pointer"
+                                        >
+                                            <span>{{ git_cats|length }} depts</span>
+                                            <span class="sec-arrow transition-transform duration-200">▾</span>
+                                        </button>
+                                    </div>
                                 </div>
                                 <div id="sec-git-openrepo" class="hidden p-2.5 grid grid-cols-1 sm:grid-cols-2 gap-1.5 border-t border-slate-800/60">
                                     {% for gh in git_cats %}
@@ -738,7 +778,29 @@
 
     // Initialize UI on DOM Ready
     document.addEventListener('DOMContentLoaded', () => {
-        if (window.setGlobalMode) {
+        const path = window.location.pathname;
+        if (path.startsWith('/google-ai-stack')) {
+            currentMode = 'google_stack';
+            const dt = document.getElementById('desktop-type-input');
+            const mt = document.getElementById('mobile-type-input');
+            if (dt) dt.value = 'google_stack';
+            if (mt) mt.value = 'google_stack';
+            applyCategoryState('all', 'Google AI Stack', '✨', false);
+        } else if (path.startsWith('/github-repo')) {
+            currentMode = 'github_repo';
+            const dt = document.getElementById('desktop-type-input');
+            const mt = document.getElementById('mobile-type-input');
+            if (dt) dt.value = 'github_repo';
+            if (mt) mt.value = 'github_repo';
+            applyCategoryState('all', 'Git openrepo', '🐙', false);
+        } else if (path.startsWith('/industry-tool-stacks')) {
+            currentMode = 'stacks';
+            const dt = document.getElementById('desktop-type-input');
+            const mt = document.getElementById('mobile-type-input');
+            if (dt) dt.value = 'stacks';
+            if (mt) mt.value = 'stacks';
+            applyCategoryState('all', 'Industry Stack', '💼', false);
+        } else if (window.setGlobalMode) {
             window.setGlobalMode(currentMode, false);
         } else {
             applyCategoryState(currentCategory.slug, currentCategory.label, currentCategory.icon, false);
@@ -842,6 +904,19 @@
         document.getElementById('cat-selector-arrow')?.classList.remove('rotate-180');
     }
 
+    // Select a primary category scope (All categories, Industry Stack, Google AI Stack, Git openrepo)
+    function selectPrimarySearchScope(mode, slug, label, icon) {
+        if (window.event) window.event.stopPropagation();
+        currentMode = mode;
+        const desktopTypeInput = document.getElementById('desktop-type-input');
+        const mobileTypeInput = document.getElementById('mobile-type-input');
+        if (desktopTypeInput) desktopTypeInput.value = mode;
+        if (mobileTypeInput) mobileTypeInput.value = mode;
+        applyCategoryState(slug, label, icon, true);
+        closeCategoryPanel();
+        document.getElementById('global-search-input')?.focus();
+    }
+
     // Select a category
     function selectCategory(slug, label, icon, track = true) {
         applyCategoryState(slug, label, icon, true);
@@ -891,9 +966,16 @@
         }
 
         // Placeholder changes based on selection & mode
-        const placeholder = slug && slug !== 'all'
-            ? (currentMode === 'stacks' ? `Search ${label} stacks & workflows...` : `Search ${label} tools...`)
-            : (currentMode === 'stacks' ? `Search industry stacks, tools, workflows...` : `Search 500+ AI tools, categories, use cases...`);
+        let placeholder = `Search 500+ AI tools, categories, use cases...`;
+        if (currentMode === 'stacks') {
+            placeholder = slug && slug !== 'all' ? `Search ${label} stacks & workflows...` : `Search industry stacks, tools, workflows...`;
+        } else if (currentMode === 'google_stack') {
+            placeholder = slug && slug !== 'all' ? `Search ${label} in Google AI Stack...` : `Search Google AI Stack tools & limits...`;
+        } else if (currentMode === 'github_repo') {
+            placeholder = slug && slug !== 'all' ? `Search ${label} in Git openrepo...` : `Search Git openrepo repositories & topics...`;
+        } else if (slug && slug !== 'all') {
+            placeholder = `Search ${label} tools...`;
+        }
 
         if (searchInput) searchInput.placeholder = placeholder;
         if (mSearchInput) mSearchInput.placeholder = placeholder;
@@ -1148,7 +1230,13 @@
             g.className = 'p-2';
             const gTitle = document.createElement('div');
             gTitle.className = 'text-[10px] uppercase font-bold tracking-wider text-purple-400 px-3 py-1';
-            gTitle.textContent = currentMode === 'stacks' ? 'Industry Stacks' : 'AI Tools';
+            gTitle.textContent = currentMode === 'stacks'
+                ? 'Industry Stacks'
+                : currentMode === 'google_stack'
+                ? 'Google AI Stack'
+                : currentMode === 'github_repo'
+                ? 'Git openrepo'
+                : 'AI Tools';
             g.appendChild(gTitle);
 
             tools.slice(0, 5).forEach(t => {
@@ -1168,7 +1256,7 @@
                 } else {
                     const icon = document.createElement('span');
                     icon.className = 'text-base flex-shrink-0';
-                    icon.textContent = currentMode === 'stacks' ? '💼' : '⚡';
+                    icon.textContent = currentMode === 'stacks' ? '💼' : currentMode === 'google_stack' ? '✨' : currentMode === 'github_repo' ? '🐙' : '⚡';
                     left.appendChild(icon);
                 }
 

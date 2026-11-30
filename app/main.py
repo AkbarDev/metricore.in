@@ -736,6 +736,86 @@ async def autosuggest(
             "use_cases": matched_ucs
         })
 
+    if type == "google_stack":
+        g_tools = get_all_google_tools()
+        if cat_slug and cat_slug != "all":
+            g_tools = [t for t in g_tools if (t.get("category") or "").lower() == cat_slug.lower()]
+        matched_g = []
+        for t in g_tools:
+            haystack = " ".join([
+                t.get("name", ""),
+                t.get("tagline", ""),
+                t.get("what_it_does", ""),
+                t.get("category", ""),
+                " ".join(t.get("use_cases", [])),
+            ]).lower()
+            if query in haystack:
+                matched_g.append({
+                    "id": t["slug"],
+                    "name": t["name"],
+                    "category": t.get("category", "Google AI Stack"),
+                    "pricing_type": t.get("pricing_badge", "Free"),
+                    "image_url": (t.get("media") or {}).get("url"),
+                    "url": f"/google-ai-stack/{t['slug']}/",
+                })
+        matched_g_cats = [
+            {
+                "slug": c["slug"],
+                "name": c["label"],
+                "icon": c["icon"],
+                "count": c["count"],
+                "url": f"/google-ai-stack/?category={urllib.parse.quote(c['slug'])}",
+            }
+            for c in get_google_categories()
+            if query in c["label"].lower() or query in c["slug"].lower()
+        ][:5]
+        return JSONResponse({
+            "tools": matched_g[:6],
+            "categories": matched_g_cats,
+            "use_cases": [],
+        })
+
+    if type == "github_repo":
+        repos = get_all_github_repos()
+        if cat_slug and cat_slug != "all":
+            repos = [r for r in repos if (r.get("category") or "").lower() == cat_slug.lower()]
+        matched_r = []
+        for r in repos:
+            haystack = " ".join([
+                r.get("name", ""),
+                r.get("owner", ""),
+                r.get("description", ""),
+                r.get("why_useful", ""),
+                r.get("category", ""),
+                " ".join(r.get("topics", [])),
+                " ".join(r.get("features", [])),
+            ]).lower()
+            if query in haystack:
+                matched_r.append({
+                    "id": r["slug"],
+                    "name": r["name"],
+                    "category": r.get("category", "Git openrepo"),
+                    "pricing_type": f"★ {r.get('stars_display', 'OSS')}",
+                    "image_url": None,
+                    "url": f"/github-repo/?q={urllib.parse.quote(r['name'])}",
+                })
+        matched_r_cats = [
+            {
+                "slug": c["slug"],
+                "name": c["label"],
+                "icon": c["icon"],
+                "count": c["count"],
+                "url": f"/github-repo/?category={urllib.parse.quote(c['slug'])}",
+            }
+            for c in get_github_categories()
+            if query in c["label"].lower() or query in c["slug"].lower()
+        ][:5]
+        return JSONResponse({
+            "tools": matched_r[:6],
+            "categories": matched_r_cats,
+            "use_cases": [],
+        })
+
     # Default Tools Mode
     all_tools = load_tools()
     candidate_tools = all_tools
@@ -804,7 +884,79 @@ async def search_page(
 ):
     query_str = validate_q(q)
     cat_slug = (cat or "all").strip()
-    search_type = "stacks" if type == "stacks" else "tools"
+    search_type = type if type in {"tools", "stacks", "google_stack", "github_repo"} else "tools"
+
+    if search_type == "google_stack":
+        g_tools = get_all_google_tools()
+        g_cats = get_google_categories()
+        if cat_slug and cat_slug != "all":
+            g_tools = [t for t in g_tools if (t.get("category") or "").lower() == cat_slug.lower()]
+            cat_match = next((c for c in g_cats if c["slug"].lower() == cat_slug.lower()), None)
+            active_category = cat_match or {"slug": cat_slug, "label": cat_slug, "icon": "✨"}
+        else:
+            active_category = {"slug": "all", "label": "Google AI Stack", "icon": "✨"}
+
+        if query_str:
+            ql = query_str.lower()
+            g_tools = [
+                t for t in g_tools
+                if ql in " ".join([
+                    t.get("name", ""),
+                    t.get("tagline", ""),
+                    t.get("what_it_does", ""),
+                    t.get("category", ""),
+                    t.get("free_tier_limits", ""),
+                    " ".join(t.get("use_cases", [])),
+                ]).lower()
+            ]
+        return templates.TemplateResponse(
+            request=request,
+            name="search_results.html",
+            context={
+                "query": query_str,
+                "active_category": active_category,
+                "search_type": "google_stack",
+                "tools": g_tools,
+                "total_results": len(g_tools),
+            },
+        )
+
+    if search_type == "github_repo":
+        repos = get_all_github_repos()
+        gh_cats = get_github_categories()
+        if cat_slug and cat_slug != "all":
+            repos = [r for r in repos if (r.get("category") or "").lower() == cat_slug.lower()]
+            cat_match = next((c for c in gh_cats if c["slug"].lower() == cat_slug.lower()), None)
+            active_category = cat_match or {"slug": cat_slug, "label": cat_slug, "icon": "🐙"}
+        else:
+            active_category = {"slug": "all", "label": "Git openrepo", "icon": "🐙"}
+
+        if query_str:
+            ql = query_str.lower()
+            repos = [
+                r for r in repos
+                if ql in " ".join([
+                    r.get("name", ""),
+                    r.get("owner", ""),
+                    r.get("description", ""),
+                    r.get("why_useful", ""),
+                    r.get("category", ""),
+                    " ".join(r.get("topics", [])),
+                    " ".join(r.get("features", [])),
+                    " ".join(r.get("use_cases", [])),
+                ]).lower()
+            ]
+        return templates.TemplateResponse(
+            request=request,
+            name="search_results.html",
+            context={
+                "query": query_str,
+                "active_category": active_category,
+                "search_type": "github_repo",
+                "github_repos": repos,
+                "total_results": len(repos),
+            },
+        )
 
     # Category validation against allowlist
     allowed_slugs = get_allowed_category_slugs()

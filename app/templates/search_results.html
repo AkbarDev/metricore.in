@@ -59,6 +59,14 @@
                         <a href="/industry-tool-stacks/" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-800 text-xs font-bold transition-all flex items-center gap-1.5">
                             <span>← All Industry Stacks</span>
                         </a>
+                    {% elif search_type == 'google_stack' %}
+                        <a href="/google-ai-stack/" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-purple-300 hover:text-white border border-purple-500/30 text-xs font-bold transition-all flex items-center gap-1.5">
+                            <span>← Google AI Stack</span>
+                        </a>
+                    {% elif search_type == 'github_repo' %}
+                        <a href="/github-repo/" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-teal-300 hover:text-white border border-teal-500/30 text-xs font-bold transition-all flex items-center gap-1.5">
+                            <span>← Git openrepo</span>
+                        </a>
                     {% else %}
                         <a href="/ai-tools/" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-800 text-xs font-bold transition-all flex items-center gap-1.5">
                             <span>← Browse Directory</span>
@@ -136,6 +144,54 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 {% for tool in tools %}
                     {% include "components/tool_card.html" %}
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- ================= RESULTS GRID (GOOGLE AI STACK) ================= -->
+        {% if search_type == 'google_stack' and total_results > 0 %}
+        <div class="space-y-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                {% for tool in tools %}
+                    {% include "components/tool_card.html" %}
+                {% endfor %}
+            </div>
+        </div>
+        <script>
+            function openToolDrawer(slug) { window.location.href = `/google-ai-stack/${slug}/`; }
+            function openImageLightbox(url, name) { window.open(url, '_blank', 'noopener,noreferrer'); }
+        </script>
+        {% endif %}
+
+        <!-- ================= RESULTS GRID (GIT OPENREPO) ================= -->
+        {% if search_type == 'github_repo' and total_results > 0 %}
+        <div class="space-y-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                {% for repo in github_repos %}
+                <article class="group rounded-3xl border border-slate-800/90 bg-slate-900/60 p-4 flex flex-col justify-between space-y-3 hover:border-purple-500/60 hover:bg-slate-900/90 transition-all shadow-xl hover:-translate-y-1 h-full">
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-slate-950/90 text-purple-300 border border-purple-500/30 truncate max-w-[140px]">{{ repo.category }}</span>
+                            <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">{{ repo.status }}</span>
+                        </div>
+                        <h3 class="text-base font-extrabold text-white group-hover:text-purple-300 transition-colors truncate">
+                            <a href="/github-repo/?q={{ repo.name|urlencode }}" class="hover:underline">{{ repo.name }}</a>
+                        </h3>
+                        <div class="text-[11px] font-mono text-slate-400 truncate">{{ repo.owner }}</div>
+                    </div>
+                    <p class="text-xs text-slate-300 line-clamp-2 leading-relaxed min-h-[2rem]">{{ repo.description }}</p>
+                    <div class="grid grid-cols-2 gap-1.5 p-2.5 rounded-xl bg-slate-950/80 border border-slate-800/90 text-[10px] font-mono">
+                        <span class="text-amber-300 truncate">★ {{ repo.stars_display }}</span>
+                        <span class="text-slate-300 truncate">⚖ {{ repo.license }}</span>
+                    </div>
+                    <div class="pt-2.5 border-t border-slate-800/60 flex items-center justify-between gap-2 text-xs mt-auto">
+                        <a href="/github-repo/?q={{ repo.name|urlencode }}" class="text-purple-400 hover:text-purple-300 font-bold text-[11px]">Details →</a>
+                        {% if repo.url %}
+                        <a href="{{ repo.url }}" target="_blank" rel="noopener noreferrer" class="px-3 py-1 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-bold text-[11px]">View on GitHub</a>
+                        {% endif %}
+                    </div>
+                </article>
                 {% endfor %}
             </div>
         </div>
