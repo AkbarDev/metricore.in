@@ -15,21 +15,32 @@
             </p>
         </div>
 
-        <button 
-            type="button"
-            onclick="toggleGenaiBlueprint()"
-            id="genai-blueprint-toggle-btn"
-            aria-expanded="true"
-            aria-controls="genai-blueprint-body"
-            class="self-start sm:self-auto px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer"
-        >
-            <span id="genai-blueprint-toggle-text">Collapse Blueprint</span>
-            <span id="genai-blueprint-toggle-icon" class="transition-transform duration-200">▴</span>
-        </button>
+        <div class="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+            <div class="inline-flex p-1 rounded-xl bg-slate-950 border border-slate-800 text-[11px] font-bold" role="tablist" aria-label="Architecture Blueprint View">
+                <button type="button" onclick="switchGenaiView('blueprint')" id="tab-genai-blueprint" role="tab" aria-selected="true" class="px-3 py-1.5 rounded-lg bg-purple-600 text-white cursor-pointer transition-colors">
+                    16-Stage Blueprint
+                </button>
+                <button type="button" onclick="switchGenaiView('agent-stack')" id="tab-genai-agent-stack" role="tab" aria-selected="false" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white cursor-pointer transition-colors">
+                    11-Layer Agent Stack
+                </button>
+            </div>
+            <button 
+                type="button"
+                onclick="toggleGenaiBlueprint()"
+                id="genai-blueprint-toggle-btn"
+                aria-expanded="true"
+                aria-controls="genai-blueprint-body"
+                class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer"
+            >
+                <span id="genai-blueprint-toggle-text">Collapse</span>
+                <span id="genai-blueprint-toggle-icon" class="transition-transform duration-200">▴</span>
+            </button>
+        </div>
     </div>
 
     <!-- Collapsible Body -->
     <div id="genai-blueprint-body" class="p-5 sm:p-6 space-y-6">
+        <div id="view-genai-blueprint" class="space-y-6">
 
         <!-- 1. Visual 4-Phase End-to-End Pipeline Graphic -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3" aria-label="4-Phase GenAI Pipeline Overview">
@@ -137,10 +148,78 @@
             </div>
             {% endfor %}
         </div>
+        </div>
+
+        <!-- VIEW 2: AI AGENT TECH STACK (11 ECOSYSTEM LAYERS from genai2.png) -->
+        <div id="view-genai-agent-stack" class="hidden space-y-4">
+            <div class="flex items-center justify-between text-xs">
+                <span class="font-bold text-slate-300">Complete AI Agent Ecosystem Guide • 11 Layers</span>
+                <span class="text-slate-400 font-mono text-[11px]">Click any tool chip to filter below</span>
+            </div>
+
+            {% set agent_layers = [
+                {"num": "01", "icon": "🧠", "layer": "Agent Models", "purpose": "Reasoning & foundation models", "tools": ["GPT", "Claude", "Gemini", "Llama", "Mistral", "DeepSeek"]},
+                {"num": "02", "icon": "🧩", "layer": "Frameworks", "purpose": "Agent orchestration & workflows", "tools": ["LangGraph", "LangChain", "CrewAI", "AutoGen", "Semantic Kernel", "DSPy"]},
+                {"num": "03", "icon": "🌐", "layer": "Protocols", "purpose": "Tool & agent communication", "tools": ["MCP", "A2A", "OpenAPI", "JSON Schema", "Webhooks", "gRPC"]},
+                {"num": "04", "icon": "🗄️", "layer": "Memory & Retrieval", "purpose": "Context, search & knowledge", "tools": ["Qdrant", "Pinecone", "Weaviate", "Chroma", "Redis", "Neo4j"]},
+                {"num": "05", "icon": "🛠️", "layer": "Tools & APIs", "purpose": "Connect agents to real systems", "tools": ["Slack", "GitHub", "Notion", "Google Drive", "SQL", "Browser"]},
+                {"num": "06", "icon": "🚀", "layer": "Runtime", "purpose": "Serve and deploy agents", "tools": ["FastAPI", "Docker", "Kubernetes", "Serverless", "Vercel", "Cloud Run"]},
+                {"num": "07", "icon": "📊", "layer": "Observability", "purpose": "Trace, test & improve", "tools": ["LangSmith", "Weights & Biases", "Arize Phoenix", "MLflow", "Grafana", "OpenTelemetry"]},
+                {"num": "08", "icon": "🛡️", "layer": "Guardrails", "purpose": "Safety, auth & policy", "tools": ["NeMo Guardrails", "Guardrails AI", "Pydantic", "Auth0", "Vault", "OPA"]},
+                {"num": "09", "icon": "🔀", "layer": "Workflows", "purpose": "Control flow & collaboration", "tools": ["n8n", "Planner", "Router", "Supervisor", "Human-in-the-Loop", "Scheduler", "Event Bus"]},
+                {"num": "10", "icon": "💬", "layer": "Channels", "purpose": "Where users interact", "tools": ["Web App", "Slack Bot", "Discord", "WhatsApp", "Voice", "Email"]},
+                {"num": "11", "icon": "💻", "layer": "Languages", "purpose": "Core development languages", "tools": ["Python", "TypeScript", "JavaScript", "Go", "Java", "C#"]}
+            ] %}
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                {% for al in agent_layers %}
+                <div class="p-4 rounded-2xl bg-slate-950/80 border border-slate-800/90 hover:border-fuchsia-500/40 transition-all flex flex-col justify-between space-y-3">
+                    <div class="space-y-1">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="inline-flex items-center gap-1.5 text-[10px] font-mono font-black px-2 py-0.5 rounded-lg bg-fuchsia-500/15 text-fuchsia-300 border border-fuchsia-500/30">
+                                <span>{{ al.num }}</span>
+                                <span>{{ al.icon }}</span>
+                            </span>
+                            <span class="text-[10px] text-slate-400">{{ al.purpose }}</span>
+                        </div>
+                        <h3 class="text-sm font-extrabold text-white pt-1">{{ al.layer }}</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-1 pt-2 border-t border-slate-800/70">
+                        {% for t in al.tools %}
+                        <a href="/genai-agentic-tools/?q={{ t|urlencode }}" class="text-[10px] font-medium px-2 py-0.5 rounded-md bg-slate-900 hover:bg-fuchsia-600/20 text-slate-300 hover:text-white border border-slate-800 hover:border-fuchsia-500/40 transition-colors">
+                            {{ t }}
+                        </a>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
     </div>
 </section>
 
 <script>
+    function switchGenaiView(view) {
+        const v1 = document.getElementById('view-genai-blueprint');
+        const v2 = document.getElementById('view-genai-agent-stack');
+        const t1 = document.getElementById('tab-genai-blueprint');
+        const t2 = document.getElementById('tab-genai-agent-stack');
+        if (!v1 || !v2) return;
+        const isBlueprint = view === 'blueprint';
+        v1.classList.toggle('hidden', !isBlueprint);
+        v2.classList.toggle('hidden', isBlueprint);
+        if (t1 && t2) {
+            t1.classList.toggle('bg-purple-600', isBlueprint);
+            t1.classList.toggle('text-white', isBlueprint);
+            t1.classList.toggle('text-slate-300', !isBlueprint);
+            t2.classList.toggle('bg-fuchsia-600', !isBlueprint);
+            t2.classList.toggle('text-white', !isBlueprint);
+            t2.classList.toggle('text-slate-300', isBlueprint);
+            t1.setAttribute('aria-selected', isBlueprint ? 'true' : 'false');
+            t2.setAttribute('aria-selected', !isBlueprint ? 'true' : 'false');
+        }
+    }
+
     let genaiBlueprintCollapsed = false;
     function toggleGenaiBlueprint() {
         const body = document.getElementById('genai-blueprint-body');

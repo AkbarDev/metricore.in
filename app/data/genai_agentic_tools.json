@@ -1,7 +1,7 @@
 {
     "metadata": {
         "title": "GenAI & Agentic Tools — Ecosystem & Sub-Category Directory",
-        "subtitle": "Curated Generative AI models, vector databases, agentic architectures, deployment engines, evaluation, observability, and security tooling from genai1.png.",
+        "subtitle": "Curated Generative AI models, agent frameworks, protocols, memory stores, deployment runtimes, observability, guardrails, and workflow patterns from genai1.png & genai2.png.",
         "last_verified": "2026-12-07"
     },
     "items": [
@@ -11,7 +11,12 @@
             "subcategory": "LLMs & Foundation Models",
             "tagline": "Stage 03 • Large Language Models",
             "description": "Frontier large language model family referenced in the Gen AI Zero to Production blueprint for reasoning, structured output, and tool calling.",
-            "capabilities": ["Zero-shot", "Few-shot", "Tool Calling", "Structured Output"],
+            "capabilities": [
+                "Zero-shot",
+                "Few-shot",
+                "Tool Calling",
+                "Structured Output"
+            ],
             "pricing": "Freemium / API",
             "license": "Proprietary"
         },
@@ -21,7 +26,12 @@
             "subcategory": "LLMs & Foundation Models",
             "tagline": "Stage 03 • Large Language Models",
             "description": "Large language model family referenced in the Gen AI Zero to Production blueprint for coding, long-context analysis, and MCP workflows.",
-            "capabilities": ["Chain of Thought", "Tool Calling", "MCP Ready", "Structured Output"],
+            "capabilities": [
+                "Chain of Thought",
+                "Tool Calling",
+                "MCP Ready",
+                "Structured Output"
+            ],
             "pricing": "Freemium / API",
             "license": "Proprietary"
         },
@@ -31,7 +41,12 @@
             "subcategory": "LLMs & Foundation Models",
             "tagline": "Stage 03 • Large Language Models",
             "description": "Multimodal large language model family referenced in the Gen AI Zero to Production blueprint across text, vision, audio, and video.",
-            "capabilities": ["Multimodal AI", "Tool Calling", "Long Context", "Prompt Caching"],
+            "capabilities": [
+                "Multimodal AI",
+                "Tool Calling",
+                "Long Context",
+                "Prompt Caching"
+            ],
             "pricing": "Free Tier / API",
             "license": "Proprietary"
         },
@@ -41,7 +56,12 @@
             "subcategory": "LLMs & Foundation Models",
             "tagline": "Stage 03 • Open-Weight LLMs",
             "description": "Open-weight large language model family suited for local serving, vLLM/Ollama deployment, and domain fine-tuning (LoRA/QLoRA).",
-            "capabilities": ["Open Weights", "LoRA / QLoRA", "vLLM", "Ollama"],
+            "capabilities": [
+                "Open Weights",
+                "LoRA / QLoRA",
+                "vLLM",
+                "Ollama"
+            ],
             "pricing": "Open Weights",
             "license": "Llama Community License"
         },
@@ -51,7 +71,12 @@
             "subcategory": "LLMs & Foundation Models",
             "tagline": "Stage 03 • Open-Weight & API LLMs",
             "description": "Efficient open-weight and hosted language models referenced for production serving, quantization, and agentic tool calling.",
-            "capabilities": ["Open Weights", "Quantization", "Tool Calling", "Fast Inference"],
+            "capabilities": [
+                "Open Weights",
+                "Quantization",
+                "Tool Calling",
+                "Fast Inference"
+            ],
             "pricing": "Open Weights / API",
             "license": "Apache-2.0 / Commercial"
         },
@@ -61,7 +86,12 @@
             "subcategory": "LLMs & Foundation Models",
             "tagline": "Stage 03 • Open-Weight LLMs",
             "description": "Open-weight multilingual and coding LLM family deployed across Ollama, vLLM, and Hugging Face pipelines.",
-            "capabilities": ["Open Weights", "Coding", "Fine-Tuning", "Local Serving"],
+            "capabilities": [
+                "Open Weights",
+                "Coding",
+                "Fine-Tuning",
+                "Local Serving"
+            ],
             "pricing": "Open Weights",
             "license": "Apache-2.0 / Qwen License"
         },
@@ -71,7 +101,12 @@
             "subcategory": "LLMs & Foundation Models",
             "tagline": "Stage 03 • Reasoning & Coding LLMs",
             "description": "High-efficiency reasoning and coding model family referenced in the Gen AI Zero to Production LLM layer.",
-            "capabilities": ["Chain of Thought", "Distillation", "Open Weights", "Coding"],
+            "capabilities": [
+                "Chain of Thought",
+                "Distillation",
+                "Open Weights",
+                "Coding"
+            ],
             "pricing": "Open Weights / API",
             "license": "MIT / Open Weights"
         },
@@ -81,7 +116,11 @@
             "subcategory": "LLMs & Foundation Models",
             "tagline": "Stage 03 • Large Language Models",
             "description": "Large language model referenced in Stage 03 of the Gen AI Zero to Production blueprint.",
-            "capabilities": ["Reasoning", "Real-Time Context", "Tool Calling"],
+            "capabilities": [
+                "Reasoning",
+                "Real-Time Context",
+                "Tool Calling"
+            ],
             "pricing": "Freemium / API",
             "license": "Proprietary"
         },
@@ -91,7 +130,12 @@
             "subcategory": "Vector Databases",
             "tagline": "Stage 06 • Managed Vector Store",
             "description": "Managed vector database for storing and retrieving vector embeddings at scale in production RAG systems.",
-            "capabilities": ["Embeddings", "Retrieval", "Hybrid Search", "Scale"],
+            "capabilities": [
+                "Embeddings",
+                "Retrieval",
+                "Hybrid Search",
+                "Scale"
+            ],
             "pricing": "Free Tier / Paid",
             "license": "Proprietary Cloud"
         },
@@ -101,7 +145,12 @@
             "subcategory": "Vector Databases",
             "tagline": "Stage 06 • Vector Search Engine",
             "description": "High-performance open-source vector database for storing, filtering, and searching vector embeddings at scale.",
-            "capabilities": ["Hybrid Search", "Re-ranking", "Embeddings", "Self-Hosted"],
+            "capabilities": [
+                "Hybrid Search",
+                "Re-ranking",
+                "Embeddings",
+                "Self-Hosted"
+            ],
             "pricing": "Open Source / Cloud",
             "license": "Apache-2.0"
         },
@@ -111,7 +160,12 @@
             "subcategory": "Vector Databases",
             "tagline": "Stage 06 • AI-Native Vector Database",
             "description": "Open-source vector database supporting hybrid vector and keyword search for RAG and agent memory.",
-            "capabilities": ["Hybrid Search", "RAG", "Agent Memory", "Scale"],
+            "capabilities": [
+                "Hybrid Search",
+                "RAG",
+                "Agent Memory",
+                "Scale"
+            ],
             "pricing": "Open Source / Cloud",
             "license": "BSD-3-Clause"
         },
@@ -121,7 +175,12 @@
             "subcategory": "Vector Databases",
             "tagline": "Stage 06 • Embedding Database",
             "description": "Developer-friendly open-source embedding database for fast RAG prototyping and local vector retrieval.",
-            "capabilities": ["Embeddings", "Chunking", "Local Dev", "Python"],
+            "capabilities": [
+                "Embeddings",
+                "Chunking",
+                "Local Dev",
+                "Python"
+            ],
             "pricing": "Open Source",
             "license": "Apache-2.0"
         },
@@ -131,7 +190,12 @@
             "subcategory": "Vector Databases",
             "tagline": "Stage 06 • Distributed Vector Database",
             "description": "Distributed open-source vector database built for billion-scale similarity search and enterprise RAG.",
-            "capabilities": ["Billion-Scale", "Embeddings", "Hybrid Search", "Kubernetes"],
+            "capabilities": [
+                "Billion-Scale",
+                "Embeddings",
+                "Hybrid Search",
+                "Kubernetes"
+            ],
             "pricing": "Open Source / Cloud",
             "license": "Apache-2.0"
         },
@@ -141,7 +205,12 @@
             "subcategory": "Vector Databases",
             "tagline": "Stage 06 • PostgreSQL Vector Extension",
             "description": "Open-source vector similarity search extension for PostgreSQL, keeping embeddings alongside relational SQL data.",
-            "capabilities": ["SQL", "PostgreSQL", "Embeddings", "Hybrid Search"],
+            "capabilities": [
+                "SQL",
+                "PostgreSQL",
+                "Embeddings",
+                "Hybrid Search"
+            ],
             "pricing": "Open Source",
             "license": "PostgreSQL License"
         },
@@ -151,7 +220,12 @@
             "subcategory": "AI Agents & MCP",
             "tagline": "Stage 08 • Standardized Context & Tool Integrations",
             "description": "Open protocol standardizing how MCP Clients discover and connect to MCP Servers, tools, resources, and prompts.",
-            "capabilities": ["MCP Clients", "MCP Servers", "Tool Discovery", "Resources & Prompts"],
+            "capabilities": [
+                "MCP Clients",
+                "MCP Servers",
+                "Tool Discovery",
+                "Resources & Prompts"
+            ],
             "pricing": "Open Standard",
             "license": "MIT"
         },
@@ -161,7 +235,13 @@
             "subcategory": "AI Agents & MCP",
             "tagline": "Stage 07 & 09 • Autonomous Systems & Real-World Tools",
             "description": "Single and multi-agent architectures combining planning, memory, reflection, human-in-the-loop, and real-world tools (Search, Browser, Code Execution, DB, Email).",
-            "capabilities": ["Multi-Agent Systems", "Planning", "Memory", "Reflection", "Human-in-the-loop"],
+            "capabilities": [
+                "Multi-Agent Systems",
+                "Planning",
+                "Memory",
+                "Reflection",
+                "Human-in-the-loop"
+            ],
             "pricing": "Architecture Pattern",
             "license": "Ecosystem"
         },
@@ -171,7 +251,12 @@
             "subcategory": "Deployment & Serving",
             "tagline": "Stage 12 • Python API Serving",
             "description": "High-performance Python web framework used to ship GenAI APIs, streaming endpoints, and agent backends.",
-            "capabilities": ["Python", "REST APIs", "Streaming", "Production"],
+            "capabilities": [
+                "Python",
+                "REST APIs",
+                "Streaming",
+                "Production"
+            ],
             "pricing": "Open Source",
             "license": "MIT"
         },
@@ -181,7 +266,11 @@
             "subcategory": "Deployment & Serving",
             "tagline": "Stage 12 • Containerized AI Deployment",
             "description": "Containerization platform for packaging LLM services, MCP servers, and vector stores reproducibly.",
-            "capabilities": ["Containers", "Reproducibility", "CI/CD"],
+            "capabilities": [
+                "Containers",
+                "Reproducibility",
+                "CI/CD"
+            ],
             "pricing": "Freemium / Open Engine",
             "license": "Apache-2.0"
         },
@@ -191,7 +280,11 @@
             "subcategory": "Deployment & Serving",
             "tagline": "Stage 12 • Orchestrated Scaling",
             "description": "Container orchestration system for scaling GPU inference pods, vLLM workers, and distributed RAG services.",
-            "capabilities": ["Auto-scaling", "GPU Scheduling", "High Availability"],
+            "capabilities": [
+                "Auto-scaling",
+                "GPU Scheduling",
+                "High Availability"
+            ],
             "pricing": "Open Source",
             "license": "Apache-2.0"
         },
@@ -201,7 +294,12 @@
             "subcategory": "Deployment & Serving",
             "tagline": "Stage 12 • High-Throughput LLM Inference",
             "description": "Fast, memory-efficient open-source LLM serving engine supporting continuous batching, quantization, and OpenAI-compatible APIs.",
-            "capabilities": ["Batching", "Quantization", "Streaming", "High Throughput"],
+            "capabilities": [
+                "Batching",
+                "Quantization",
+                "Streaming",
+                "High Throughput"
+            ],
             "pricing": "Open Source",
             "license": "Apache-2.0"
         },
@@ -211,7 +309,12 @@
             "subcategory": "Deployment & Serving",
             "tagline": "Stage 12 • Local Model Runner",
             "description": "Lightweight local runtime for running Llama, Mistral, Qwen, and DeepSeek models on laptops and local servers.",
-            "capabilities": ["Local LLMs", "Quantization", "REST API", "Privacy"],
+            "capabilities": [
+                "Local LLMs",
+                "Quantization",
+                "REST API",
+                "Privacy"
+            ],
             "pricing": "Open Source",
             "license": "MIT"
         },
@@ -221,7 +324,12 @@
             "subcategory": "Deployment & Serving",
             "tagline": "Stage 12 • Model Hub & Inference",
             "description": "Open-source hub for Transformers, LoRA/QLoRA fine-tuning, datasets, and hosted model inference.",
-            "capabilities": ["Transformers", "LoRA / QLoRA", "SFT / DPO", "Model Hub"],
+            "capabilities": [
+                "Transformers",
+                "LoRA / QLoRA",
+                "SFT / DPO",
+                "Model Hub"
+            ],
             "pricing": "Freemium / Open Source",
             "license": "Apache-2.0"
         },
@@ -231,7 +339,11 @@
             "subcategory": "Evaluation",
             "tagline": "Stage 14 • RAG Evaluation Framework",
             "description": "Evaluation framework for measuring RAG faithfulness, answer relevance, and context recall.",
-            "capabilities": ["RAG Evaluation", "Faithfulness", "Context Precision"],
+            "capabilities": [
+                "RAG Evaluation",
+                "Faithfulness",
+                "Context Precision"
+            ],
             "pricing": "Open Source",
             "license": "Apache-2.0"
         },
@@ -241,7 +353,11 @@
             "subcategory": "Evaluation",
             "tagline": "Stage 14 • LLM Unit Testing",
             "description": "Open-source evaluation framework for unit-testing LLM prompts, RAG pipelines, and agent outputs.",
-            "capabilities": ["LLM Unit Tests", "RAG Evaluation", "CI/CD"],
+            "capabilities": [
+                "LLM Unit Tests",
+                "RAG Evaluation",
+                "CI/CD"
+            ],
             "pricing": "Open Source",
             "license": "Apache-2.0"
         },
@@ -251,7 +367,11 @@
             "subcategory": "Evaluation",
             "tagline": "Stage 14 • LLM Testing & Evaluation",
             "description": "Platform for evaluating, debugging, and regression-testing LLM chains and multi-step agents.",
-            "capabilities": ["Evaluation", "Tracing", "Prompt Testing"],
+            "capabilities": [
+                "Evaluation",
+                "Tracing",
+                "Prompt Testing"
+            ],
             "pricing": "Free Tier / Paid",
             "license": "Proprietary"
         },
@@ -261,7 +381,11 @@
             "subcategory": "Evaluation",
             "tagline": "Stage 14 • Prompt Testing & Red Teaming",
             "description": "Open-source CLI and framework for comparing prompts/models and running automated LLM security red-teaming.",
-            "capabilities": ["Prompt Testing", "Model Comparison", "Red Teaming"],
+            "capabilities": [
+                "Prompt Testing",
+                "Model Comparison",
+                "Red Teaming"
+            ],
             "pricing": "Open Source",
             "license": "MIT"
         },
@@ -271,7 +395,11 @@
             "subcategory": "Evaluation",
             "tagline": "Stage 14 • Benchmark & Eval Suite",
             "description": "Evaluation framework and benchmark registry for measuring LLM quality, safety, and reliability.",
-            "capabilities": ["Benchmarks", "Quality Metrics", "Safety Evals"],
+            "capabilities": [
+                "Benchmarks",
+                "Quality Metrics",
+                "Safety Evals"
+            ],
             "pricing": "Open Source",
             "license": "MIT"
         },
@@ -281,7 +409,11 @@
             "subcategory": "Observability",
             "tagline": "Stage 15 • Open-Source LLM Observability",
             "description": "Open-source LLM engineering platform for tracing agent runs, monitoring latency/cost, and managing prompts.",
-            "capabilities": ["Tracing", "Cost Monitoring", "Prompt Versioning"],
+            "capabilities": [
+                "Tracing",
+                "Cost Monitoring",
+                "Prompt Versioning"
+            ],
             "pricing": "Open Source / Cloud",
             "license": "MIT"
         },
@@ -291,7 +423,11 @@
             "subcategory": "Observability",
             "tagline": "Stage 15 • AI Tracing & RAG Debugging",
             "description": "Open-source AI observability tool for tracing LLM spans, inspecting embeddings, and debugging RAG retrieval.",
-            "capabilities": ["Tracing", "Embedding Analysis", "RAG Debugging"],
+            "capabilities": [
+                "Tracing",
+                "Embedding Analysis",
+                "RAG Debugging"
+            ],
             "pricing": "Open Source",
             "license": "Elastic License 2.0"
         },
@@ -301,7 +437,11 @@
             "subcategory": "Observability",
             "tagline": "Stage 15 • Experiment & Trace Tracking",
             "description": "Platform for tracking fine-tuning experiments (LoRA, SFT, DPO), evaluating prompts, and monitoring production traces.",
-            "capabilities": ["Experiment Tracking", "Fine-Tuning", "Tracing"],
+            "capabilities": [
+                "Experiment Tracking",
+                "Fine-Tuning",
+                "Tracing"
+            ],
             "pricing": "Freemium / Enterprise",
             "license": "Proprietary"
         },
@@ -311,7 +451,11 @@
             "subcategory": "Observability",
             "tagline": "Stage 15 • ML & LLM Lifecycle",
             "description": "Open-source platform for tracking LLM experiments, tracing agent pipelines, and managing model deployments.",
-            "capabilities": ["Tracing", "Model Registry", "Evaluation"],
+            "capabilities": [
+                "Tracing",
+                "Model Registry",
+                "Evaluation"
+            ],
             "pricing": "Open Source",
             "license": "Apache-2.0"
         },
@@ -321,8 +465,374 @@
             "subcategory": "Security & Guardrails",
             "tagline": "Stage 16 • Safe & Trusted AI Systems",
             "description": "Security layer encompassing Guardrails, PII Detection, Prompt Injection Defence, Content Moderation, and Authentication.",
-            "capabilities": ["Guardrails", "PII Detection", "Prompt Injection Defence", "Content Moderation", "Authentication"],
+            "capabilities": [
+                "Guardrails",
+                "PII Detection",
+                "Prompt Injection Defence",
+                "Content Moderation",
+                "Authentication"
+            ],
             "pricing": "Pattern / Ecosystem",
+            "license": "Ecosystem"
+        },
+        {
+            "slug": "langgraph",
+            "name": "LangGraph",
+            "subcategory": "Agent Frameworks",
+            "tagline": "AI Agent Tech Stack • Stateful Multi-Agent Orchestration",
+            "description": "Graph-based orchestration framework for building stateful, cyclical, and multi-actor AI agent workflows.",
+            "capabilities": [
+                "Stateful Graphs",
+                "Supervisor",
+                "Human-in-the-Loop",
+                "Checkpointing"
+            ],
+            "pricing": "Open Source",
+            "license": "MIT"
+        },
+        {
+            "slug": "langchain",
+            "name": "LangChain",
+            "subcategory": "Agent Frameworks",
+            "tagline": "AI Agent Tech Stack • Agent & LLM Application Framework",
+            "description": "Modular framework for chaining LLMs, tool calling, memory, and retrieval-augmented generation workflows.",
+            "capabilities": [
+                "Tool Calling",
+                "RAG Chains",
+                "Memory",
+                "Integrations"
+            ],
+            "pricing": "Open Source",
+            "license": "MIT"
+        },
+        {
+            "slug": "crewai",
+            "name": "CrewAI",
+            "subcategory": "Agent Frameworks",
+            "tagline": "AI Agent Tech Stack • Role-Playing Multi-Agent Teams",
+            "description": "Framework for orchestrating autonomous, role-based AI agent crews collaborating on complex tasks.",
+            "capabilities": [
+                "Multi-Agent Crews",
+                "Role Assignment",
+                "Task Delegation"
+            ],
+            "pricing": "Open Source / Enterprise",
+            "license": "MIT"
+        },
+        {
+            "slug": "autogen",
+            "name": "AutoGen",
+            "subcategory": "Agent Frameworks",
+            "tagline": "AI Agent Tech Stack • Multi-Agent Conversation Framework",
+            "description": "Microsoft-backed framework for building multi-agent systems that converse, execute code, and collaborate autonomously.",
+            "capabilities": [
+                "Multi-Agent Chat",
+                "Code Execution",
+                "Human-in-the-Loop"
+            ],
+            "pricing": "Open Source",
+            "license": "CC-BY-4.0 / MIT"
+        },
+        {
+            "slug": "semantic-kernel",
+            "name": "Semantic Kernel",
+            "subcategory": "Agent Frameworks",
+            "tagline": "AI Agent Tech Stack • Enterprise Agent SDK",
+            "description": "Lightweight SDK for integrating LLMs, planners, and plugins into C#, Python, and Java enterprise applications.",
+            "capabilities": [
+                "Planners",
+                "Plugins",
+                "C# / Python / Java",
+                "Memory"
+            ],
+            "pricing": "Open Source",
+            "license": "MIT"
+        },
+        {
+            "slug": "dspy",
+            "name": "DSPy",
+            "subcategory": "Agent Frameworks",
+            "tagline": "AI Agent Tech Stack • Programmatic Prompt & Pipeline Optimization",
+            "description": "Framework for programming and systematically optimizing LLM prompts and weights instead of manual prompt tweaking.",
+            "capabilities": [
+                "Prompt Optimization",
+                "Signatures",
+                "Compilers",
+                "RAG Pipelines"
+            ],
+            "pricing": "Open Source",
+            "license": "MIT"
+        },
+        {
+            "slug": "a2a-protocol",
+            "name": "A2A (Agent2Agent)",
+            "subcategory": "Protocols",
+            "tagline": "AI Agent Tech Stack • Inter-Agent Communication",
+            "description": "Open protocol enabling autonomous AI agents across different frameworks and vendors to discover and collaborate with each other.",
+            "capabilities": [
+                "Agent Discovery",
+                "Task Delegation",
+                "Cross-Vendor"
+            ],
+            "pricing": "Open Standard",
+            "license": "Apache-2.0"
+        },
+        {
+            "slug": "openapi-json-schema",
+            "name": "OpenAPI & JSON Schema",
+            "subcategory": "Protocols",
+            "tagline": "AI Agent Tech Stack • Structured Tool Contracts",
+            "description": "Standard API and schema specifications used by AI agents for reliable tool calling and structured JSON outputs.",
+            "capabilities": [
+                "Structured Output",
+                "Tool Schemas",
+                "REST Contracts"
+            ],
+            "pricing": "Open Standard",
+            "license": "Apache-2.0"
+        },
+        {
+            "slug": "grpc-webhooks",
+            "name": "gRPC & Webhooks",
+            "subcategory": "Protocols",
+            "tagline": "AI Agent Tech Stack • Event & RPC Transport",
+            "description": "High-performance RPC (gRPC) and event-driven Webhook protocols for connecting distributed agent services and triggers.",
+            "capabilities": [
+                "Streaming RPC",
+                "Event Triggers",
+                "Low Latency"
+            ],
+            "pricing": "Open Standard",
+            "license": "Apache-2.0"
+        },
+        {
+            "slug": "redis",
+            "name": "Redis",
+            "subcategory": "Memory & Knowledge Graphs",
+            "tagline": "AI Agent Tech Stack • Short-Term Memory & Vector Cache",
+            "description": "In-memory data store used by AI agents for fast session state, semantic caching, and real-time vector retrieval.",
+            "capabilities": [
+                "Agent Memory",
+                "Semantic Cache",
+                "Low Latency"
+            ],
+            "pricing": "Open Source / Cloud",
+            "license": "RSALv2 / SSPLv1"
+        },
+        {
+            "slug": "neo4j",
+            "name": "Neo4j",
+            "subcategory": "Memory & Knowledge Graphs",
+            "tagline": "AI Agent Tech Stack • GraphRAG & Knowledge Memory",
+            "description": "Graph database powering GraphRAG, entity relationship traversal, and structured long-term knowledge memory for agents.",
+            "capabilities": [
+                "GraphRAG",
+                "Knowledge Graphs",
+                "Entity Memory"
+            ],
+            "pricing": "Open Source / Cloud",
+            "license": "GPLv3 / Commercial"
+        },
+        {
+            "slug": "vercel",
+            "name": "Vercel",
+            "subcategory": "Deployment & Serving",
+            "tagline": "AI Agent Tech Stack • Edge & Streaming AI UI Runtime",
+            "description": "Cloud platform for deploying AI agent web apps, streaming chat interfaces, and serverless AI SDK endpoints.",
+            "capabilities": [
+                "Edge Functions",
+                "Streaming UI",
+                "AI SDK"
+            ],
+            "pricing": "Free Tier / Paid",
+            "license": "Proprietary Cloud"
+        },
+        {
+            "slug": "cloud-run",
+            "name": "Google Cloud Run",
+            "subcategory": "Deployment & Serving",
+            "tagline": "AI Agent Tech Stack • Serverless Container Runtime",
+            "description": "Fully managed serverless container platform for running auto-scaling AI agents, MCP servers, and FastAPI backends.",
+            "capabilities": [
+                "Serverless Containers",
+                "Auto-scaling",
+                "GPU Support"
+            ],
+            "pricing": "Free Tier / Pay-as-you-go",
+            "license": "Proprietary Cloud"
+        },
+        {
+            "slug": "serverless-lambda",
+            "name": "Serverless (AWS Lambda)",
+            "subcategory": "Deployment & Serving",
+            "tagline": "AI Agent Tech Stack • Event-Driven Agent Execution",
+            "description": "Event-driven serverless compute for running lightweight agent tools, webhook handlers, and scheduled workflows.",
+            "capabilities": [
+                "Event-Driven",
+                "Zero Idle Cost",
+                "Webhooks"
+            ],
+            "pricing": "Free Tier / Pay-per-use",
+            "license": "Proprietary Cloud"
+        },
+        {
+            "slug": "grafana",
+            "name": "Grafana",
+            "subcategory": "Observability",
+            "tagline": "AI Agent Tech Stack • Metrics & Latency Dashboards",
+            "description": "Observability platform for visualizing agent throughput, token usage, error rates, and system telemetry.",
+            "capabilities": [
+                "Dashboards",
+                "Alerting",
+                "Prometheus / OTel"
+            ],
+            "pricing": "Open Source / Cloud",
+            "license": "AGPL-3.0"
+        },
+        {
+            "slug": "opentelemetry",
+            "name": "OpenTelemetry",
+            "subcategory": "Observability",
+            "tagline": "AI Agent Tech Stack • Standardized Agent Tracing",
+            "description": "Vendor-neutral observability standard for instrumenting LLM calls, agent spans, and distributed tool execution.",
+            "capabilities": [
+                "Distributed Tracing",
+                "Spans",
+                "Vendor Neutral"
+            ],
+            "pricing": "Open Standard",
+            "license": "Apache-2.0"
+        },
+        {
+            "slug": "nemo-guardrails",
+            "name": "NeMo Guardrails",
+            "subcategory": "Security & Guardrails",
+            "tagline": "AI Agent Tech Stack • Programmable LLM Rails",
+            "description": "NVIDIA's open-source toolkit for adding programmable topical, safety, and jailbreak guardrails to LLM applications.",
+            "capabilities": [
+                "Topical Rails",
+                "Safety Checks",
+                "Colang"
+            ],
+            "pricing": "Open Source",
+            "license": "Apache-2.0"
+        },
+        {
+            "slug": "guardrails-ai",
+            "name": "Guardrails AI",
+            "subcategory": "Security & Guardrails",
+            "tagline": "AI Agent Tech Stack • Output Validation & Policy",
+            "description": "Open-source framework for validating LLM outputs against structural schemas, PII rules, and safety validators.",
+            "capabilities": [
+                "Output Validation",
+                "PII Detection",
+                "Structured Guarantees"
+            ],
+            "pricing": "Open Source",
+            "license": "Apache-2.0"
+        },
+        {
+            "slug": "pydantic",
+            "name": "Pydantic",
+            "subcategory": "Security & Guardrails",
+            "tagline": "AI Agent Tech Stack • Type-Safe Schema Validation",
+            "description": "Python data validation library powering structured LLM outputs, agent tool schemas, and runtime type safety.",
+            "capabilities": [
+                "Schema Validation",
+                "Structured Output",
+                "Python"
+            ],
+            "pricing": "Open Source",
+            "license": "MIT"
+        },
+        {
+            "slug": "auth0",
+            "name": "Auth0",
+            "subcategory": "Security & Guardrails",
+            "tagline": "AI Agent Tech Stack • Agent & User Authentication",
+            "description": "Identity and access management platform for securing AI agent APIs, OAuth token delegation, and user permissions.",
+            "capabilities": [
+                "OAuth 2.0",
+                "RBAC",
+                "Token Delegation"
+            ],
+            "pricing": "Free Tier / Paid",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "hashicorp-vault",
+            "name": "HashiCorp Vault",
+            "subcategory": "Security & Guardrails",
+            "tagline": "AI Agent Tech Stack • Secrets & API Key Management",
+            "description": "Secrets management platform for securely storing LLM API keys, database credentials, and agent service tokens.",
+            "capabilities": [
+                "Secrets Rotation",
+                "Access Control",
+                "Audit Logs"
+            ],
+            "pricing": "Open Source / Enterprise",
+            "license": "BSL 1.1"
+        },
+        {
+            "slug": "opa",
+            "name": "OPA (Open Policy Agent)",
+            "subcategory": "Security & Guardrails",
+            "tagline": "AI Agent Tech Stack • Policy-as-Code Authorization",
+            "description": "Open-source policy engine for enforcing fine-grained authorization rules on what tools and data AI agents can access.",
+            "capabilities": [
+                "Policy-as-Code",
+                "Rego",
+                "Tool Authorization"
+            ],
+            "pricing": "Open Source",
+            "license": "Apache-2.0"
+        },
+        {
+            "slug": "n8n",
+            "name": "n8n",
+            "subcategory": "Workflows & Channels",
+            "tagline": "AI Agent Tech Stack • Visual Agent & Automation Workflows",
+            "description": "Fair-code workflow automation platform combining visual node orchestration with AI agent chains, routers, and webhooks.",
+            "capabilities": [
+                "Visual Workflows",
+                "Router & Supervisor",
+                "400+ Integrations"
+            ],
+            "pricing": "Open Source / Cloud",
+            "license": "Sustainable Use License"
+        },
+        {
+            "slug": "agent-control-patterns",
+            "name": "Agent Control Flow Patterns",
+            "subcategory": "Workflows & Channels",
+            "tagline": "AI Agent Tech Stack • Planner, Router, Supervisor & Event Bus",
+            "description": "Core agentic control-flow building blocks: Planner, Router, Supervisor, Human-in-the-Loop, Scheduler, and Event Bus.",
+            "capabilities": [
+                "Planner",
+                "Router",
+                "Supervisor",
+                "Human-in-the-Loop",
+                "Scheduler",
+                "Event Bus"
+            ],
+            "pricing": "Architecture Pattern",
+            "license": "Ecosystem"
+        },
+        {
+            "slug": "agent-channels",
+            "name": "Agent Interaction Channels",
+            "subcategory": "Workflows & Channels",
+            "tagline": "AI Agent Tech Stack • Where Users Interact",
+            "description": "Omnichannel user interfaces for AI agents: Web App, Slack Bot, Discord, WhatsApp, Voice, and Email.",
+            "capabilities": [
+                "Web App",
+                "Slack Bot",
+                "Discord",
+                "WhatsApp",
+                "Voice",
+                "Email"
+            ],
+            "pricing": "Ecosystem",
             "license": "Ecosystem"
         }
     ]
