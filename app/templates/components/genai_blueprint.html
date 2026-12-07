@@ -1,0 +1,175 @@
+<!-- GEN AI ZERO TO PRODUCTION — Visual 16-Stage Architecture Blueprint (from genai1.png) -->
+<section aria-labelledby="genai-blueprint-heading" class="rounded-3xl bg-slate-900/80 border border-purple-500/30 shadow-2xl backdrop-blur-xl overflow-hidden">
+    <!-- Header Bar -->
+    <div class="p-5 sm:p-6 border-b border-slate-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="space-y-1">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/10 border border-purple-500/25 text-purple-300 text-[11px] font-bold">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span>Visual Architecture Map • 16 Stages</span>
+            </div>
+            <h2 id="genai-blueprint-heading" class="text-xl sm:text-2xl font-black text-white tracking-tight">
+                Gen AI Zero to Production Blueprint
+            </h2>
+            <p class="text-xs text-slate-400 max-w-3xl">
+                End-to-end visual guide to building, serving, evaluating, and securing GenAI &amp; Agentic systems — from foundations and RAG to MCP, deployment, and observability.
+            </p>
+        </div>
+
+        <button 
+            type="button"
+            onclick="toggleGenaiBlueprint()"
+            id="genai-blueprint-toggle-btn"
+            aria-expanded="true"
+            aria-controls="genai-blueprint-body"
+            class="self-start sm:self-auto px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer"
+        >
+            <span id="genai-blueprint-toggle-text">Collapse Blueprint</span>
+            <span id="genai-blueprint-toggle-icon" class="transition-transform duration-200">▴</span>
+        </button>
+    </div>
+
+    <!-- Collapsible Body -->
+    <div id="genai-blueprint-body" class="p-5 sm:p-6 space-y-6">
+
+        <!-- 1. Visual 4-Phase End-to-End Pipeline Graphic -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3" aria-label="4-Phase GenAI Pipeline Overview">
+            <button type="button" onclick="filterGenaiPhase('p1', this)" class="genai-phase-tab text-left p-3.5 rounded-2xl bg-indigo-500/10 hover:bg-indigo-500/20 border border-indigo-500/30 transition-all cursor-pointer group">
+                <div class="flex items-center justify-between text-[10px] font-mono font-bold text-indigo-300 uppercase">
+                    <span>Phase 1 • Stages 01–04</span>
+                    <span class="group-hover:translate-x-0.5 transition-transform">→</span>
+                </div>
+                <div class="text-sm font-extrabold text-white mt-1">Foundations &amp; Prompts</div>
+                <div class="mt-2 h-1.5 w-full rounded-full bg-slate-800 overflow-hidden">
+                    <div class="h-full w-full bg-gradient-to-r from-indigo-500 to-purple-500 rounded-full"></div>
+                </div>
+            </button>
+
+            <button type="button" onclick="filterGenaiPhase('p2', this)" class="genai-phase-tab text-left p-3.5 rounded-2xl bg-purple-500/10 hover:bg-purple-500/20 border border-purple-500/30 transition-all cursor-pointer group">
+                <div class="flex items-center justify-between text-[10px] font-mono font-bold text-purple-300 uppercase">
+                    <span>Phase 2 • Stages 05–10</span>
+                    <span class="group-hover:translate-x-0.5 transition-transform">→</span>
+                </div>
+                <div class="text-sm font-extrabold text-white mt-1">RAG, Agents &amp; MCP</div>
+                <div class="mt-2 h-1.5 w-full rounded-full bg-slate-800 overflow-hidden">
+                    <div class="h-full w-full bg-gradient-to-r from-purple-500 to-pink-500 rounded-full"></div>
+                </div>
+            </button>
+
+            <button type="button" onclick="filterGenaiPhase('p3', this)" class="genai-phase-tab text-left p-3.5 rounded-2xl bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 transition-all cursor-pointer group">
+                <div class="flex items-center justify-between text-[10px] font-mono font-bold text-emerald-300 uppercase">
+                    <span>Phase 3 • Stages 11–13</span>
+                    <span class="group-hover:translate-x-0.5 transition-transform">→</span>
+                </div>
+                <div class="text-sm font-extrabold text-white mt-1">Fine-Tuning &amp; Serving</div>
+                <div class="mt-2 h-1.5 w-full rounded-full bg-slate-800 overflow-hidden">
+                    <div class="h-full w-full bg-gradient-to-r from-emerald-500 to-teal-500 rounded-full"></div>
+                </div>
+            </button>
+
+            <button type="button" onclick="filterGenaiPhase('p4', this)" class="genai-phase-tab text-left p-3.5 rounded-2xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 transition-all cursor-pointer group">
+                <div class="flex items-center justify-between text-[10px] font-mono font-bold text-amber-300 uppercase">
+                    <span>Phase 4 • Stages 14–16</span>
+                    <span class="group-hover:translate-x-0.5 transition-transform">→</span>
+                </div>
+                <div class="text-sm font-extrabold text-white mt-1">Eval, Observability &amp; Trust</div>
+                <div class="mt-2 h-1.5 w-full rounded-full bg-slate-800 overflow-hidden">
+                    <div class="h-full w-full bg-gradient-to-r from-amber-500 to-rose-500 rounded-full"></div>
+                </div>
+            </button>
+        </div>
+
+        <!-- Show All Reset Bar -->
+        <div class="flex items-center justify-between text-xs">
+            <span id="genai-phase-label" class="font-bold text-slate-300">Showing all 16 architecture stages</span>
+            <button type="button" onclick="filterGenaiPhase('all', null)" class="text-purple-400 hover:text-purple-300 font-semibold underline cursor-pointer">
+                Show all 16 stages
+            </button>
+        </div>
+
+        <!-- 2. 16 Visual Stage Cards Grid -->
+        {% set stages = [
+            {"num": "01", "phase": "p1", "color": "indigo", "icon": "💻", "title": "Programming", "desc": "The foundation of everything", "items": ["Python", "SQL", "TypeScript", "Git & GitHub", "REST APIs"]},
+            {"num": "02", "phase": "p1", "color": "indigo", "icon": "🧠", "title": "AI Fundamentals", "desc": "Build strong conceptual understanding", "items": ["Machine Learning", "Deep Learning", "Transformers", "Tokenization", "Attention"]},
+            {"num": "03", "phase": "p1", "color": "indigo", "icon": "⚡", "title": "LLMs", "desc": "Work with modern large language models", "items": ["GPT", "Claude", "Gemini", "Llama", "Mistral", "Qwen", "DeepSeek", "Grok"]},
+            {"num": "04", "phase": "p1", "color": "indigo", "icon": "💬", "title": "Prompt Engineering", "desc": "Communicate effectively with LLMs", "items": ["Zero-shot", "Few-shot", "Chain of Thought", "Structured Output", "Tool Calling"]},
+            {"num": "05", "phase": "p2", "color": "purple", "icon": "🔍", "title": "RAG", "desc": "Give LLMs access to your data", "items": ["Chunking", "Embeddings", "Retrieval", "Re-ranking", "Hybrid Search", "Agentic RAG", "RAG Evaluation"]},
+            {"num": "06", "phase": "p2", "color": "purple", "icon": "🗄️", "title": "Vector Databases", "desc": "Store and retrieve vector embeddings at scale", "items": ["Pinecone", "Qdrant", "Weaviate", "Chroma", "Milvus", "pgvector"]},
+            {"num": "07", "phase": "p2", "color": "purple", "icon": "🤖", "title": "AI Agents", "desc": "Build intelligent and autonomous systems", "items": ["Single Agent", "Multi-Agent Systems", "Planning", "Memory", "Reflection", "Human-in-the-loop"]},
+            {"num": "08", "phase": "p2", "color": "purple", "icon": "🔌", "title": "MCP (Model Context Protocol)", "desc": "Standardize context & tool integrations", "items": ["MCP Clients", "MCP Servers", "Tool Discovery", "Resources & Prompts"]},
+            {"num": "09", "phase": "p2", "color": "purple", "icon": "🛠️", "title": "Tools", "desc": "Connect AI to the real world", "items": ["Search", "Browser", "Code Execution", "Database", "Email", "Calendar", "File System"]},
+            {"num": "10", "phase": "p2", "color": "purple", "icon": "🎨", "title": "Multimodal AI", "desc": "Go beyond text", "items": ["Vision", "Audio", "Speech", "Image Generation", "Video"]},
+            {"num": "11", "phase": "p3", "color": "emerald", "icon": "🎛️", "title": "Fine-Tuning", "desc": "Adapt models to your domain", "items": ["LoRA", "QLoRA", "SFT", "DPO", "RLHF", "Adapters"]},
+            {"num": "12", "phase": "p3", "color": "emerald", "icon": "🚀", "title": "Deployment", "desc": "Ship AI apps to the world", "items": ["FastAPI", "Docker", "Kubernetes", "vLLM", "Ollama", "Hugging Face"]},
+            {"num": "13", "phase": "p3", "color": "emerald", "icon": "⏱️", "title": "Optimization", "desc": "Cut cost and latency", "items": ["Prompt Caching", "Batching", "Model Routing", "Streaming", "Distillation", "Quantization"]},
+            {"num": "14", "phase": "p4", "color": "amber", "icon": "📊", "title": "Evaluation", "desc": "Measure quality, safety & reliability", "items": ["Ragas", "DeepEval", "LangSmith", "Promptfoo", "OpenAI Evals"]},
+            {"num": "15", "phase": "p4", "color": "amber", "icon": "👁️", "title": "Observability", "desc": "Monitor, trace & improve AI apps", "items": ["Langfuse", "Arize Phoenix", "Weights & Biases", "MLflow"]},
+            {"num": "16", "phase": "p4", "color": "amber", "icon": "🛡️", "title": "Security", "desc": "Build safe & trusted AI systems", "items": ["Guardrails", "PII Detection", "Prompt Injection Defence", "Content Moderation", "Authentication"]}
+        ] %}
+
+        <div id="genai-stages-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            {% for st in stages %}
+            <div class="genai-stage-card p-4 rounded-2xl bg-slate-950/80 border border-slate-800/90 hover:border-purple-500/40 transition-all flex flex-col justify-between space-y-3" data-phase="{{ st.phase }}">
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="inline-flex items-center gap-1.5 text-[10px] font-mono font-black px-2 py-0.5 rounded-lg bg-{{ st.color }}-500/15 text-{{ st.color }}-300 border border-{{ st.color }}-500/30">
+                            <span>{{ st.num }}</span>
+                            <span>{{ st.icon }}</span>
+                        </span>
+                        <span class="text-[9px] font-mono uppercase text-slate-500">Stage {{ st.num }}</span>
+                    </div>
+                    <div>
+                        <h3 class="text-sm font-extrabold text-white">{{ st.title }}</h3>
+                        <p class="text-[11px] text-slate-400 leading-snug mt-0.5">{{ st.desc }}</p>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap gap-1 pt-2 border-t border-slate-800/70">
+                    {% for item in st['items'] %}
+                    <a 
+                        href="/genai-agentic-tools/?q={{ item|urlencode }}"
+                        class="text-[10px] font-medium px-2 py-0.5 rounded-md bg-slate-900 hover:bg-purple-600/20 text-slate-300 hover:text-white border border-slate-800 hover:border-purple-500/40 transition-colors"
+                        title="Filter {{ item }} in GenAI &amp; Agentic Tools"
+                    >
+                        {{ item }}
+                    </a>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<script>
+    let genaiBlueprintCollapsed = false;
+    function toggleGenaiBlueprint() {
+        const body = document.getElementById('genai-blueprint-body');
+        const txt = document.getElementById('genai-blueprint-toggle-text');
+        const icon = document.getElementById('genai-blueprint-toggle-icon');
+        const btn = document.getElementById('genai-blueprint-toggle-btn');
+        if (!body) return;
+        genaiBlueprintCollapsed = !genaiBlueprintCollapsed;
+        body.classList.toggle('hidden', genaiBlueprintCollapsed);
+        if (txt) txt.textContent = genaiBlueprintCollapsed ? 'Expand Blueprint' : 'Collapse Blueprint';
+        if (icon) icon.style.transform = genaiBlueprintCollapsed ? 'rotate(180deg)' : 'rotate(0deg)';
+        if (btn) btn.setAttribute('aria-expanded', genaiBlueprintCollapsed ? 'false' : 'true');
+    }
+
+    function filterGenaiPhase(phase, tabEl) {
+        const cards = document.querySelectorAll('.genai-stage-card');
+        let count = 0;
+        cards.forEach(c => {
+            const match = phase === 'all' || c.getAttribute('data-phase') === phase;
+            c.classList.toggle('hidden', !match);
+            if (match) count++;
+        });
+        const label = document.getElementById('genai-phase-label');
+        if (label) {
+            label.textContent = phase === 'all'
+                ? 'Showing all 16 architecture stages'
+                : `Showing ${count} stages in selected phase`;
+        }
+        document.querySelectorAll('.genai-phase-tab').forEach(t => t.classList.remove('ring-2', 'ring-purple-400'));
+        if (tabEl) tabEl.classList.add('ring-2', 'ring-purple-400');
+    }
+</script>

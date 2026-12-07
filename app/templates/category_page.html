@@ -113,6 +113,10 @@
             </div>
         </div>
 
+        {% if active_category and active_category.slug == 'agents-workflows' %}
+            {% include "components/genai_blueprint.html" %}
+        {% endif %}
+
         <!-- ================= 3-5 TOP PICKS SPOTLIGHT SHELF ================= -->
         {% if top_picks and top_picks|length > 0 and not is_filtered %}
         <div class="space-y-4">
