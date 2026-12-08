@@ -46,6 +46,26 @@ from app.github_repo import (
     get_github_licenses,
     get_github_repo_metadata,
 )
+from app.ecom_globalsites import (
+    get_all_ecom_sites,
+    get_ecom_regions,
+    get_ecom_metadata,
+)
+from app.ai_knowledge_base import (
+    get_all_kb_items,
+    get_kb_topics,
+    get_kb_metadata,
+)
+from app.genai_agentic_tools import (
+    get_all_genai_tools,
+    get_genai_subcategories,
+    get_genai_metadata,
+)
+from app.ai_datastack import (
+    get_all_datastack_items,
+    get_datastack_subcategories,
+    get_datastack_metadata,
+)
 
 BASE_DIR = Path(__file__).resolve().parent
 
@@ -77,6 +97,10 @@ templates.env.globals["get_industry_stacks_nav"] = lambda: [
 ]
 templates.env.globals["get_google_categories_nav"] = get_google_categories
 templates.env.globals["get_github_categories_nav"] = get_github_categories
+templates.env.globals["get_ecom_regions_nav"] = get_ecom_regions
+templates.env.globals["get_kb_topics_nav"] = get_kb_topics
+templates.env.globals["get_genai_subcategories_nav"] = get_genai_subcategories
+templates.env.globals["get_datastack_subcategories_nav"] = get_datastack_subcategories
 
 # Data Loader
 DATA_FILE = BASE_DIR / "data" / "tools.json"
@@ -488,17 +512,51 @@ async def home(
     if len(featured_tools) < 8:
         featured_tools = all_tools[:8]
 
-    # Category pairs for benchmark comparison
+    # Category pairs for Side-by-Side Category Benchmarks (all possible Paid vs. Free pairs across All Categories)
     category_pairs = []
-    for cat in categories:
-        cat_tools = [t for t in all_tools if t.category == cat]
-        paid = next((t for t in cat_tools if t.pricing_type == "Paid"), None)
-        free = next((t for t in cat_tools if t.pricing_type == "Free"), None)
-        category_pairs.append({
-            "category": cat,
-            "paid": paid,
-            "free": free
-        })
+    by_id = {t.id: t for t in all_tools}
+    seen_benchmark_slugs = set()
+    for cat in get_shared_categories():
+        slug = cat["slug"]
+        if slug in seen_benchmark_slugs:
+            continue
+        seen_benchmark_slugs.add(slug)
+        cat_tools = [t for t in all_tools if t.top_category_slug == slug]
+        paid_tools = [t for t in cat_tools if t.pricing_type == "Paid"]
+        free_tools = [t for t in cat_tools if t.pricing_type == "Free"]
+        if not paid_tools or not free_tools:
+            continue
+
+        used_paid = set()
+        used_free = set()
+        matched = []
+
+        # 1. Explicit alternative_id matches first
+        for p in paid_tools:
+            if p.alternative_id and p.alternative_id in by_id:
+                alt = by_id[p.alternative_id]
+                if alt.pricing_type == "Free" and alt.top_category_slug == slug and alt.id not in used_free:
+                    matched.append((p, alt))
+                    used_paid.add(p.id)
+                    used_free.add(alt.id)
+
+        # 2. Pair remaining Paid and Free tools 1-to-1 within the category
+        rem_paid = [p for p in paid_tools if p.id not in used_paid]
+        rem_free = [f for f in free_tools if f.id not in used_free]
+        for p, f in zip(rem_paid, rem_free):
+            matched.append((p, f))
+
+        for p, f in matched:
+            category_pairs.append({
+                "slug": slug,
+                "category": cat["label"],
+                "icon": cat["icon"],
+                "paid": p,
+                "free": f,
+                "paid_count": len(paid_tools),
+                "free_count": len(free_tools),
+                "total_count": len(cat_tools),
+            })
 
     eval_tools = get_unified_eval_board_tools(all_tools) if is_eval_board else all_tools
 
@@ -898,6 +956,163 @@ async def autosuggest(
             "use_cases": [],
         })
 
+    if type == "ecom_globalsites":
+        ecom_sites = get_all_ecom_sites()
+        if cat_slug and cat_slug != "all":
+            ecom_sites = [s for s in ecom_sites if (s.get("region") or "").lower() == cat_slug.lower()]
+        matched_e = []
+        for s in ecom_sites:
+            haystack = " ".join([
+                s.get("name", ""),
+                s.get("region", ""),
+                s.get("model", ""),
+                s.get("description", ""),
+                " ".join(s.get("best_markets", [])),
+                " ".join(s.get("offerings", [])),
+            ]).lower()
+            if query in haystack:
+                matched_e.append({
+                    "id": s["slug"],
+                    "name": s["name"],
+                    "category": s.get("region", "Ecom GlobalSites"),
+                    "pricing_type": f"#{s.get('rank', '')}",
+                    "image_url": None,
+                    "url": f"/ecom-globalsites/?q={urllib.parse.quote(s['name'])}",
+                })
+        matched_e_regs = [
+            {
+                "slug": c["slug"],
+                "name": c["label"],
+                "icon": c["icon"],
+                "count": c["count"],
+                "url": f"/ecom-globalsites/?region={urllib.parse.quote(c['slug'])}",
+            }
+            for c in get_ecom_regions()
+            if query in c["label"].lower() or query in c["slug"].lower()
+        ][:5]
+        return JSONResponse({
+            "tools": matched_e[:6],
+            "categories": matched_e_regs,
+            "use_cases": [],
+        })
+
+    if type == "ai_knowledge_base":
+        kb_items = get_all_kb_items()
+        if cat_slug and cat_slug != "all":
+            kb_items = [i for i in kb_items if (i.get("topic") or "").lower() == cat_slug.lower()]
+        matched_kb = []
+        for i in kb_items:
+            haystack = " ".join([
+                i.get("title", ""),
+                i.get("topic", ""),
+                i.get("summary", ""),
+                " ".join(i.get("key_takeaways", [])),
+                " ".join(i.get("tags", [])),
+            ]).lower()
+            if query in haystack:
+                matched_kb.append({
+                    "id": i["slug"],
+                    "name": i["title"],
+                    "category": i.get("topic", "AI Knowledge Base"),
+                    "pricing_type": i.get("level", "Visual Guide"),
+                    "image_url": i.get("image_url"),
+                    "url": f"/ai-knowledge-base/?q={urllib.parse.quote(i['title'])}",
+                })
+        matched_kb_topics = [
+            {
+                "slug": t["slug"],
+                "name": t["label"],
+                "icon": t["icon"],
+                "count": t["count"],
+                "url": f"/ai-knowledge-base/?topic={urllib.parse.quote(t['slug'])}",
+            }
+            for t in get_kb_topics()
+            if query in t["label"].lower() or query in t["slug"].lower()
+        ][:5]
+        return JSONResponse({
+            "tools": matched_kb[:6],
+            "categories": matched_kb_topics,
+            "use_cases": [],
+        })
+
+    if type == "genai_agentic_tools":
+        g_items = get_all_genai_tools()
+        if cat_slug and cat_slug != "all":
+            g_items = [i for i in g_items if (i.get("subcategory") or "").lower() == cat_slug.lower()]
+        matched_ga = []
+        for i in g_items:
+            haystack = " ".join([
+                i.get("name", ""),
+                i.get("subcategory", ""),
+                i.get("tagline", ""),
+                i.get("description", ""),
+                " ".join(i.get("capabilities", [])),
+            ]).lower()
+            if query in haystack:
+                matched_ga.append({
+                    "id": i["slug"],
+                    "name": i["name"],
+                    "category": i.get("subcategory", "GenAI & Agentic Tools"),
+                    "pricing_type": i.get("pricing", "Ecosystem"),
+                    "image_url": None,
+                    "url": f"/genai-agentic-tools/?q={urllib.parse.quote(i['name'])}",
+                })
+        matched_ga_subs = [
+            {
+                "slug": s["slug"],
+                "name": s["label"],
+                "icon": s["icon"],
+                "count": s["count"],
+                "url": f"/genai-agentic-tools/?subcategory={urllib.parse.quote(s['slug'])}",
+            }
+            for s in get_genai_subcategories()
+            if query in s["label"].lower() or query in s["slug"].lower()
+        ][:5]
+        return JSONResponse({
+            "tools": matched_ga[:6],
+            "categories": matched_ga_subs,
+            "use_cases": [],
+        })
+
+    if type == "ai_datastack":
+        ds_items = get_all_datastack_items()
+        if cat_slug and cat_slug != "all":
+            ds_items = [i for i in ds_items if (i.get("subcategory") or "").lower() == cat_slug.lower()]
+        matched_ds = []
+        for i in ds_items:
+            haystack = " ".join([
+                i.get("name", ""),
+                i.get("subcategory", ""),
+                i.get("tagline", ""),
+                i.get("description", ""),
+                " ".join(i.get("capabilities", [])),
+            ]).lower()
+            if query in haystack:
+                matched_ds.append({
+                    "id": i["slug"],
+                    "name": i["name"],
+                    "category": i.get("subcategory", "AI datastack"),
+                    "pricing_type": i.get("pricing", "Data Stack"),
+                    "image_url": None,
+                    "url": f"/ai-datastack/?q={urllib.parse.quote(i['name'])}",
+                })
+        matched_ds_subs = [
+            {
+                "slug": s["slug"],
+                "name": s["label"],
+                "icon": s["icon"],
+                "count": s["count"],
+                "url": f"/ai-datastack/?subcategory={urllib.parse.quote(s['slug'])}",
+            }
+            for s in get_datastack_subcategories()
+            if query in s["label"].lower() or query in s["slug"].lower()
+        ][:5]
+        return JSONResponse({
+            "tools": matched_ds[:6],
+            "categories": matched_ds_subs,
+            "use_cases": [],
+        })
+
     # Default Tools Mode
     all_tools = load_tools()
     candidate_tools = all_tools
@@ -966,7 +1181,144 @@ async def search_page(
 ):
     query_str = validate_q(q)
     cat_slug = (cat or "all").strip()
-    search_type = type if type in {"tools", "stacks", "google_stack", "github_repo"} else "tools"
+    search_type = type if type in {"tools", "stacks", "google_stack", "github_repo", "ecom_globalsites", "ai_knowledge_base", "genai_agentic_tools", "ai_datastack"} else "tools"
+
+    if search_type == "ai_datastack":
+        all_items = get_all_datastack_items()
+        subcategories = get_datastack_subcategories()
+        filtered_items = all_items
+        selected_subcategory = None
+        if cat_slug and cat_slug != "all":
+            filtered_items = [i for i in filtered_items if (i.get("subcategory") or "").lower() == cat_slug.lower()]
+            selected_subcategory = cat_slug
+        if query_str:
+            ql = query_str.lower()
+            filtered_items = [
+                i for i in filtered_items
+                if ql in " ".join([
+                    i.get("name", ""),
+                    i.get("subcategory", ""),
+                    i.get("tagline", ""),
+                    i.get("description", ""),
+                    " ".join(i.get("capabilities", [])),
+                ]).lower()
+            ]
+        return templates.TemplateResponse(
+            request=request,
+            name="ai_datastack/index.html",
+            context={
+                "items": filtered_items,
+                "total_count": len(all_items),
+                "subcategories": subcategories,
+                "metadata": get_datastack_metadata(),
+                "selected_subcategory": selected_subcategory,
+                "search_query": query_str,
+                "active_category_slug": "ai-datastack",
+            },
+        )
+
+    if search_type == "genai_agentic_tools":
+        all_items = get_all_genai_tools()
+        subcategories = get_genai_subcategories()
+        filtered_items = all_items
+        selected_subcategory = None
+        if cat_slug and cat_slug != "all":
+            selected_subcategory = cat_slug
+            filtered_items = [i for i in filtered_items if (i.get("subcategory") or "").lower() == cat_slug.lower()]
+        if query_str:
+            ql = query_str.lower()
+            filtered_items = [
+                i for i in filtered_items
+                if ql in " ".join([
+                    i.get("name", ""),
+                    i.get("subcategory", ""),
+                    i.get("tagline", ""),
+                    i.get("description", ""),
+                    " ".join(i.get("capabilities", [])),
+                ]).lower()
+            ]
+        return templates.TemplateResponse(
+            request=request,
+            name="genai_agentic_tools/index.html",
+            context={
+                "items": filtered_items,
+                "total_count": len(all_items),
+                "subcategories": subcategories,
+                "metadata": get_genai_metadata(),
+                "selected_subcategory": selected_subcategory,
+                "search_query": query_str,
+                "active_category_slug": "genai-agentic-tools",
+            },
+        )
+
+    if search_type == "ai_knowledge_base":
+        all_items = get_all_kb_items()
+        topics = get_kb_topics()
+        filtered_items = all_items
+        selected_topic = None
+        if cat_slug and cat_slug != "all":
+            selected_topic = cat_slug
+            filtered_items = [i for i in filtered_items if (i.get("topic") or "").lower() == cat_slug.lower()]
+        if query_str:
+            ql = query_str.lower()
+            filtered_items = [
+                i for i in filtered_items
+                if ql in " ".join([
+                    i.get("title", ""),
+                    i.get("topic", ""),
+                    i.get("summary", ""),
+                    " ".join(i.get("key_takeaways", [])),
+                    " ".join(i.get("tags", [])),
+                ]).lower()
+            ]
+        return templates.TemplateResponse(
+            request=request,
+            name="ai_knowledge_base/index.html",
+            context={
+                "items": filtered_items,
+                "total_count": len(all_items),
+                "topics": topics,
+                "metadata": get_kb_metadata(),
+                "selected_topic": selected_topic,
+                "search_query": query_str,
+                "active_category_slug": "ai-knowledge-base",
+            },
+        )
+
+    if search_type == "ecom_globalsites":
+        all_sites = get_all_ecom_sites()
+        regions = get_ecom_regions()
+        filtered_sites = all_sites
+        selected_region = None
+        if cat_slug and cat_slug != "all":
+            selected_region = cat_slug
+            filtered_sites = [s for s in filtered_sites if (s.get("region") or "").lower() == cat_slug.lower()]
+        if query_str:
+            ql = query_str.lower()
+            filtered_sites = [
+                s for s in filtered_sites
+                if ql in " ".join([
+                    s.get("name", ""),
+                    s.get("region", ""),
+                    s.get("model", ""),
+                    s.get("description", ""),
+                    " ".join(s.get("best_markets", [])),
+                    " ".join(s.get("offerings", [])),
+                ]).lower()
+            ]
+        return templates.TemplateResponse(
+            request=request,
+            name="ecom_globalsites/index.html",
+            context={
+                "sites": filtered_sites,
+                "total_count": len(all_sites),
+                "regions": regions,
+                "metadata": get_ecom_metadata(),
+                "selected_region": selected_region,
+                "search_query": query_str,
+                "active_category_slug": "ecom-globalsites",
+            },
+        )
 
     if search_type == "google_stack":
         g_tools = get_all_google_tools()
@@ -1263,6 +1615,159 @@ async def industry_use_case_detail(
             "is_preview": is_preview,
             "show_filters_row": False,
             "active_category_slug": "industry-tool-stacks",
+        },
+    )
+
+# ================= AI DATASTACK ROUTES =================
+@app.get("/ai-datastack/", response_class=HTMLResponse)
+async def ai_datastack_overview(
+    request: Request,
+    subcategory: Optional[str] = None,
+    q: Optional[str] = None,
+):
+    all_items = get_all_datastack_items()
+    subcategories = get_datastack_subcategories()
+    filtered_items = all_items
+    if subcategory and subcategory != "all":
+        filtered_items = [i for i in filtered_items if (i.get("subcategory") or "").lower() == subcategory.lower()]
+    if q:
+        ql = q.strip().lower()
+        filtered_items = [
+            i for i in filtered_items
+            if ql in " ".join([
+                i.get("name", ""),
+                i.get("subcategory", ""),
+                i.get("tagline", ""),
+                i.get("description", ""),
+                " ".join(i.get("capabilities", [])),
+            ]).lower()
+        ]
+    return templates.TemplateResponse(
+        request=request,
+        name="ai_datastack/index.html",
+        context={
+            "items": filtered_items,
+            "total_count": len(all_items),
+            "subcategories": subcategories,
+            "metadata": get_datastack_metadata(),
+            "selected_subcategory": subcategory,
+            "search_query": q or "",
+            "active_category_slug": "ai-datastack",
+        },
+    )
+
+# ================= GENAI & AGENTIC TOOLS ROUTES =================
+@app.get("/genai-agentic-tools/", response_class=HTMLResponse)
+async def genai_agentic_tools_overview(
+    request: Request,
+    subcategory: Optional[str] = None,
+    q: Optional[str] = None,
+):
+    all_items = get_all_genai_tools()
+    subcategories = get_genai_subcategories()
+    filtered_items = all_items
+    if subcategory:
+        filtered_items = [i for i in filtered_items if (i.get("subcategory") or "").lower() == subcategory.lower()]
+    if q:
+        ql = q.strip().lower()
+        filtered_items = [
+            i for i in filtered_items
+            if ql in " ".join([
+                i.get("name", ""),
+                i.get("subcategory", ""),
+                i.get("tagline", ""),
+                i.get("description", ""),
+                " ".join(i.get("capabilities", [])),
+            ]).lower()
+        ]
+    return templates.TemplateResponse(
+        request=request,
+        name="genai_agentic_tools/index.html",
+        context={
+            "items": filtered_items,
+            "total_count": len(all_items),
+            "subcategories": subcategories,
+            "metadata": get_genai_metadata(),
+            "selected_subcategory": subcategory,
+            "search_query": q or "",
+            "active_category_slug": "genai-agentic-tools",
+        },
+    )
+
+# ================= AI KNOWLEDGE BASE ROUTES =================
+@app.get("/ai-knowledge-base/", response_class=HTMLResponse)
+async def ai_knowledge_base_overview(
+    request: Request,
+    topic: Optional[str] = None,
+    q: Optional[str] = None,
+):
+    all_items = get_all_kb_items()
+    topics = get_kb_topics()
+    filtered_items = all_items
+    if topic:
+        filtered_items = [i for i in filtered_items if (i.get("topic") or "").lower() == topic.lower()]
+    if q:
+        ql = q.strip().lower()
+        filtered_items = [
+            i for i in filtered_items
+            if ql in " ".join([
+                i.get("title", ""),
+                i.get("topic", ""),
+                i.get("summary", ""),
+                " ".join(i.get("key_takeaways", [])),
+                " ".join(i.get("tags", [])),
+            ]).lower()
+        ]
+    return templates.TemplateResponse(
+        request=request,
+        name="ai_knowledge_base/index.html",
+        context={
+            "items": filtered_items,
+            "total_count": len(all_items),
+            "topics": topics,
+            "metadata": get_kb_metadata(),
+            "selected_topic": topic,
+            "search_query": q or "",
+            "active_category_slug": "ai-knowledge-base",
+        },
+    )
+
+# ================= ECOM GLOBALSITES ROUTES =================
+@app.get("/ecom-globalsites/", response_class=HTMLResponse)
+async def ecom_globalsites_overview(
+    request: Request,
+    region: Optional[str] = None,
+    q: Optional[str] = None,
+):
+    all_sites = get_all_ecom_sites()
+    regions = get_ecom_regions()
+    filtered_sites = all_sites
+    if region:
+        filtered_sites = [s for s in filtered_sites if (s.get("region") or "").lower() == region.lower()]
+    if q:
+        ql = q.strip().lower()
+        filtered_sites = [
+            s for s in filtered_sites
+            if ql in " ".join([
+                s.get("name", ""),
+                s.get("region", ""),
+                s.get("model", ""),
+                s.get("description", ""),
+                " ".join(s.get("best_markets", [])),
+                " ".join(s.get("offerings", [])),
+            ]).lower()
+        ]
+    return templates.TemplateResponse(
+        request=request,
+        name="ecom_globalsites/index.html",
+        context={
+            "sites": filtered_sites,
+            "total_count": len(all_sites),
+            "regions": regions,
+            "metadata": get_ecom_metadata(),
+            "selected_region": region,
+            "search_query": q or "",
+            "active_category_slug": "ecom-globalsites",
         },
     )
 

@@ -1,0 +1,58 @@
+{
+    "metadata": {
+        "title": "AI datastack — Modern Data & AI Infrastructure Directory",
+        "subtitle": "Curated data engineering, lakehouse, ETL, vector storage, orchestration, BI, and governance tools organized by sub-department.",
+        "last_verified": "2026-12-08"
+    },
+    "subcategories": [
+        {
+            "slug": "Data Ingestion & ETL",
+            "label": "Data Ingestion & ETL",
+            "icon": "📥",
+            "description": "Connectors, CDC replication, streaming ingestion, and real-time data pipelines."
+        },
+        {
+            "slug": "Warehouses & Lakehouses",
+            "label": "Warehouses & Lakehouses",
+            "icon": "🏛️",
+            "description": "Cloud data warehouses, Apache Iceberg/Delta lakehouses, and analytical query engines."
+        },
+        {
+            "slug": "Transformation & Modeling",
+            "label": "Transformation & Modeling",
+            "icon": "🔄",
+            "description": "SQL/Python data modeling, dataframe engines, and analytics engineering."
+        },
+        {
+            "slug": "Vector & Feature Stores",
+            "label": "Vector & Feature Stores",
+            "icon": "🗄️",
+            "description": "Embedding databases, hybrid retrieval stores, and ML feature platforms."
+        },
+        {
+            "slug": "Orchestration & Scheduling",
+            "label": "Orchestration & Scheduling",
+            "icon": "⚙️",
+            "description": "DAG schedulers, asset-aware orchestrators, and automated pipeline runners."
+        },
+        {
+            "slug": "BI & Analytics",
+            "label": "BI & Analytics",
+            "icon": "📊",
+            "description": "Self-serve dashboards, semantic layers, notebooks, and natural-language BI."
+        },
+        {
+            "slug": "Quality & Governance",
+            "label": "Quality & Governance",
+            "icon": "🛡️",
+            "description": "Data quality testing, observability, lineage tracking, and metadata catalogs."
+        },
+        {
+            "slug": "MLOps & AI Data Prep",
+            "label": "MLOps & AI Data Prep",
+            "icon": "🤖",
+            "description": "Dataset versioning, data labeling, synthetic data, and AI training pipelines."
+        }
+    ],
+    "items": []
+}

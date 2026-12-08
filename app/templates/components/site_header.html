@@ -64,6 +64,62 @@
                     </div>
                     <span>→</span>
                 </a>
+                <a 
+                    href="/ecom-globalsites/"
+                    class="flex items-center gap-2.5 p-2 rounded-xl bg-gradient-to-r from-amber-500/10 to-orange-500/10 hover:from-amber-500/20 hover:to-orange-500/20 border border-amber-500/25 text-xs text-amber-300 hover:text-white font-bold transition-all"
+                >
+                    <span class="text-sm">🛒</span>
+                    <div class="flex-1">
+                        <div class="flex items-center gap-1.5">
+                            <span>ecom_globalsites</span>
+                            <span class="text-[9px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-200 font-mono">TOP 20</span>
+                        </div>
+                        <div class="text-[10px] text-amber-300/80 font-normal">Global e-commerce platforms & markets</div>
+                    </div>
+                    <span>→</span>
+                </a>
+                <a 
+                    href="/ai-knowledge-base/"
+                    class="flex items-center gap-2.5 p-2 rounded-xl bg-gradient-to-r from-cyan-500/10 to-sky-500/10 hover:from-cyan-500/20 hover:to-sky-500/20 border border-cyan-500/25 text-xs text-cyan-300 hover:text-white font-bold transition-all"
+                >
+                    <span class="text-sm">🧠</span>
+                    <div class="flex-1">
+                        <div class="flex items-center gap-1.5">
+                            <span>AI Knowledge Base</span>
+                            <span class="text-[9px] px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-200 font-mono">VISUAL</span>
+                        </div>
+                        <div class="text-[10px] text-cyan-300/80 font-normal">Graphical AI guides & diagrams</div>
+                    </div>
+                    <span>→</span>
+                </a>
+                <a 
+                    href="/genai-agentic-tools/"
+                    class="flex items-center gap-2.5 p-2 rounded-xl bg-gradient-to-r from-fuchsia-500/10 to-purple-500/10 hover:from-fuchsia-500/20 hover:to-purple-500/20 border border-fuchsia-500/25 text-xs text-fuchsia-300 hover:text-white font-bold transition-all"
+                >
+                    <span class="text-sm">🤖</span>
+                    <div class="flex-1">
+                        <div class="flex items-center gap-1.5">
+                            <span>GenAI &amp; Agentic Tools</span>
+                            <span class="text-[9px] px-1.5 py-0.5 rounded bg-fuchsia-500/20 text-fuchsia-200 font-mono">AGENTS</span>
+                        </div>
+                        <div class="text-[10px] text-fuchsia-300/80 font-normal">GenAI &amp; autonomous agent ecosystem</div>
+                    </div>
+                    <span>→</span>
+                </a>
+                <a 
+                    href="/ai-datastack/"
+                    class="flex items-center gap-2.5 p-2 rounded-xl bg-gradient-to-r from-sky-500/10 to-cyan-500/10 hover:from-sky-500/20 hover:to-cyan-500/20 border border-sky-500/25 text-xs text-sky-300 hover:text-white font-bold transition-all"
+                >
+                    <span class="text-sm">🗄️</span>
+                    <div class="flex-1">
+                        <div class="flex items-center gap-1.5">
+                            <span>AI datastack</span>
+                            <span class="text-[9px] px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-200 font-mono">DATA</span>
+                        </div>
+                        <div class="text-[10px] text-sky-300/80 font-normal">Data engineering, lakehouses &amp; AI infra</div>
+                    </div>
+                    <span>→</span>
+                </a>
             </div>
         </div>
 
@@ -114,11 +170,14 @@
                             <button type="button" onclick="clearTypeahead()" class="text-slate-500 hover:text-slate-300 px-1 text-xs">✕</button>
                         </div>
 
-                        <!-- a2) Collapsible Primary Category Sections (All categories, Industry Stack, Google AI Stack, Git openrepo) -->
+                        <!-- a2) Collapsible Primary Category Sections (All categories, Industry Stack, Google AI Stack, Git openrepo, ecom_globalsites) -->
                         {% set grouped = get_grouped_categories() %}
                         {% set ind_stacks = get_industry_stacks_nav() %}
                         {% set google_cats = get_google_categories_nav() %}
                         {% set git_cats = get_github_categories_nav() %}
+                        {% set ecom_regions = get_ecom_regions_nav() %}
+                        {% set kb_topics = get_kb_topics_nav() %}
+                        {% set genai_subs = get_genai_subcategories_nav() %}
 
                         <div class="overflow-y-auto flex-1 max-h-[56vh] divide-y divide-slate-800/80" aria-label="Primary Category Sections">
                             <!-- 1. All categories (Expanded by default) -->
@@ -332,6 +391,183 @@
                                     {% endfor %}
                                 </div>
                             </div>
+
+                            <!-- 5. ecom_globalsites (Collapsible) -->
+                            <div class="bg-slate-950/30">
+                                <div class="flex items-center justify-between px-3 py-2 bg-slate-950/60 gap-2">
+                                    <a href="/ecom-globalsites/" class="flex items-center gap-2 text-xs font-extrabold text-amber-300 hover:text-white transition-colors">
+                                        <span>🛒</span>
+                                        <span>ecom_globalsites</span>
+                                    </a>
+                                    <div class="flex items-center gap-1.5">
+                                        <button
+                                            type="button"
+                                            onclick="selectPrimarySearchScope('ecom_globalsites', 'all', 'ecom_globalsites', '🛒')"
+                                            class="px-2 py-1 rounded-lg bg-amber-500/10 hover:bg-amber-500/25 border border-amber-500/25 text-[10px] font-bold text-amber-300 hover:text-white cursor-pointer transition-colors"
+                                            title="Bind search bar to ecom_globalsites"
+                                        >
+                                            🔍 Search
+                                        </button>
+                                        <button 
+                                            type="button"
+                                            onclick="toggleHeaderCatSection('sec-ecom-globalsites', this)"
+                                            aria-expanded="false"
+                                            aria-controls="sec-ecom-globalsites"
+                                            class="inline-flex items-center gap-1.5 px-2 py-1 rounded-lg bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/25 text-[10px] font-mono text-amber-300 cursor-pointer"
+                                        >
+                                            <span>{{ ecom_regions|length }} regions</span>
+                                            <span class="sec-arrow transition-transform duration-200">▾</span>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div id="sec-ecom-globalsites" class="hidden p-2.5 grid grid-cols-1 sm:grid-cols-2 gap-1.5 border-t border-slate-800/60">
+                                    {% for er in ecom_regions %}
+                                    <a href="/ecom-globalsites/?region={{ er.slug|urlencode }}" class="cat-option flex items-center justify-between p-2 rounded-xl hover:bg-slate-800 text-slate-300 hover:text-white transition-colors" data-label="{{ er.label }}">
+                                        <span class="flex items-center gap-2 truncate">
+                                            <span>{{ er.icon }}</span>
+                                            <span class="truncate font-medium">{{ er.label }}</span>
+                                        </span>
+                                        <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-950 text-amber-300 border border-amber-500/20 flex-shrink-0">{{ er.count }}</span>
+                                    </a>
+                                    {% endfor %}
+                                </div>
+                            </div>
+
+                            <!-- 6. AI Knowledge Base (Collapsible) -->
+                            <div class="bg-slate-950/30">
+                                <div class="flex items-center justify-between px-3 py-2 bg-slate-950/60 gap-2">
+                                    <a href="/ai-knowledge-base/" class="flex items-center gap-2 text-xs font-extrabold text-cyan-300 hover:text-white transition-colors">
+                                        <span>🧠</span>
+                                        <span>AI Knowledge Base</span>
+                                    </a>
+                                    <div class="flex items-center gap-1.5">
+                                        <button
+                                            type="button"
+                                            onclick="selectPrimarySearchScope('ai_knowledge_base', 'all', 'AI Knowledge Base', '🧠')"
+                                            class="px-2 py-1 rounded-lg bg-cyan-500/10 hover:bg-cyan-500/25 border border-cyan-500/25 text-[10px] font-bold text-cyan-300 hover:text-white cursor-pointer transition-colors"
+                                            title="Bind search bar to AI Knowledge Base"
+                                        >
+                                            🔍 Search
+                                        </button>
+                                        <button 
+                                            type="button"
+                                            onclick="toggleHeaderCatSection('sec-ai-knowledge-base', this)"
+                                            aria-expanded="false"
+                                            aria-controls="sec-ai-knowledge-base"
+                                            class="inline-flex items-center gap-1.5 px-2 py-1 rounded-lg bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/25 text-[10px] font-mono text-cyan-300 cursor-pointer"
+                                        >
+                                            <span>{{ kb_topics|length }} topics</span>
+                                            <span class="sec-arrow transition-transform duration-200">▾</span>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div id="sec-ai-knowledge-base" class="hidden p-2.5 grid grid-cols-1 sm:grid-cols-2 gap-1.5 border-t border-slate-800/60">
+                                    {% if kb_topics %}
+                                        {% for kt in kb_topics %}
+                                        <a href="/ai-knowledge-base/?topic={{ kt.slug|urlencode }}" class="cat-option flex items-center justify-between p-2 rounded-xl hover:bg-slate-800 text-slate-300 hover:text-white transition-colors" data-label="{{ kt.label }}">
+                                            <span class="flex items-center gap-2 truncate">
+                                                <span>{{ kt.icon }}</span>
+                                                <span class="truncate font-medium">{{ kt.label }}</span>
+                                            </span>
+                                            <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-950 text-cyan-300 border border-cyan-500/20 flex-shrink-0">{{ kt.count }}</span>
+                                        </a>
+                                        {% endfor %}
+                                    {% else %}
+                                        <a href="/ai-knowledge-base/" class="col-span-2 p-2 rounded-xl hover:bg-slate-800 text-cyan-300 text-[11px] font-medium text-center">
+                                            Open AI Knowledge Base →
+                                        </a>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <!-- 7. GenAI & Agentic Tools (Collapsible) -->
+                            <div class="bg-slate-950/30">
+                                <div class="flex items-center justify-between px-3 py-2 bg-slate-950/60 gap-2">
+                                    <a href="/genai-agentic-tools/" class="flex items-center gap-2 text-xs font-extrabold text-fuchsia-300 hover:text-white transition-colors">
+                                        <span>🤖</span>
+                                        <span>GenAI &amp; Agentic Tools</span>
+                                    </a>
+                                    <div class="flex items-center gap-1.5">
+                                        <button
+                                            type="button"
+                                            onclick="selectPrimarySearchScope('genai_agentic_tools', 'all', 'GenAI & Agentic Tools', '🤖')"
+                                            class="px-2 py-1 rounded-lg bg-fuchsia-500/10 hover:bg-fuchsia-500/25 border border-fuchsia-500/25 text-[10px] font-bold text-fuchsia-300 hover:text-white cursor-pointer transition-colors"
+                                            title="Bind search bar to GenAI & Agentic Tools"
+                                        >
+                                            🔍 Search
+                                        </button>
+                                        <button 
+                                            type="button"
+                                            onclick="toggleHeaderCatSection('sec-genai-agentic', this)"
+                                            aria-expanded="false"
+                                            aria-controls="sec-genai-agentic"
+                                            class="inline-flex items-center gap-1.5 px-2 py-1 rounded-lg bg-fuchsia-500/10 hover:bg-fuchsia-500/20 border border-fuchsia-500/25 text-[10px] font-mono text-fuchsia-300 cursor-pointer"
+                                        >
+                                            <span>{{ genai_subs|length }} subcats</span>
+                                            <span class="sec-arrow transition-transform duration-200">▾</span>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div id="sec-genai-agentic" class="hidden p-2.5 grid grid-cols-1 sm:grid-cols-2 gap-1.5 border-t border-slate-800/60">
+                                    {% if genai_subs %}
+                                        {% for gs in genai_subs %}
+                                        <a href="/genai-agentic-tools/?subcategory={{ gs.slug|urlencode }}" class="cat-option flex items-center justify-between p-2 rounded-xl hover:bg-slate-800 text-slate-300 hover:text-white transition-colors" data-label="{{ gs.label }}">
+                                            <span class="flex items-center gap-2 truncate">
+                                                <span>{{ gs.icon }}</span>
+                                                <span class="truncate font-medium">{{ gs.label }}</span>
+                                            </span>
+                                            <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-950 text-fuchsia-300 border border-fuchsia-500/20 flex-shrink-0">{{ gs.count }}</span>
+                                        </a>
+                                        {% endfor %}
+                                    {% else %}
+                                        <a href="/genai-agentic-tools/" class="col-span-2 p-2 rounded-xl hover:bg-slate-800 text-fuchsia-300 text-[11px] font-medium text-center">
+                                            Open GenAI &amp; Agentic Tools →
+                                        </a>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <!-- 8. AI datastack (Collapsible) -->
+                            {% set ds_subs = get_datastack_subcategories_nav() %}
+                            <div class="bg-slate-950/30">
+                                <div class="flex items-center justify-between px-3 py-2 bg-slate-950/60 gap-2">
+                                    <a href="/ai-datastack/" class="flex items-center gap-2 text-xs font-extrabold text-sky-300 hover:text-white transition-colors">
+                                        <span>🗄️</span>
+                                        <span>AI datastack</span>
+                                    </a>
+                                    <div class="flex items-center gap-1.5">
+                                        <button
+                                            type="button"
+                                            onclick="selectPrimarySearchScope('ai_datastack', 'all', 'AI datastack', '🗄️')"
+                                            class="px-2 py-1 rounded-lg bg-sky-500/10 hover:bg-sky-500/25 border border-sky-500/25 text-[10px] font-bold text-sky-300 hover:text-white cursor-pointer transition-colors"
+                                            title="Bind search bar to AI datastack"
+                                        >
+                                            🔍 Search
+                                        </button>
+                                        <button 
+                                            type="button"
+                                            onclick="toggleHeaderCatSection('sec-ai-datastack', this)"
+                                            aria-expanded="false"
+                                            aria-controls="sec-ai-datastack"
+                                            class="inline-flex items-center gap-1.5 px-2 py-1 rounded-lg bg-sky-500/10 hover:bg-sky-500/20 border border-sky-500/25 text-[10px] font-mono text-sky-300 cursor-pointer"
+                                        >
+                                            <span>{{ ds_subs|length }} depts</span>
+                                            <span class="sec-arrow transition-transform duration-200">▾</span>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div id="sec-ai-datastack" class="hidden p-2.5 grid grid-cols-1 sm:grid-cols-2 gap-1.5 border-t border-slate-800/60">
+                                    {% for ds in ds_subs %}
+                                    <a href="/ai-datastack/?subcategory={{ ds.slug|urlencode }}" class="cat-option flex items-center justify-between p-2 rounded-xl hover:bg-slate-800 text-slate-300 hover:text-white transition-colors" data-label="{{ ds.label }}">
+                                        <span class="flex items-center gap-2 truncate">
+                                            <span>{{ ds.icon }}</span>
+                                            <span class="truncate font-medium">{{ ds.label }}</span>
+                                        </span>
+                                        <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-950 text-sky-300 border border-sky-500/20 flex-shrink-0">{{ ds.count }}</span>
+                                    </a>
+                                    {% endfor %}
+                                </div>
+                            </div>
                         </div>
 
                         <!-- c) Footer Links: Reset | Google AI Stack | Git openrepo | Industry Stacks -> -->
@@ -354,6 +590,30 @@
                                 >
                                     <span>🐙</span>
                                     <span>Git openrepo</span>
+                                </a>
+                                <span class="text-slate-700">•</span>
+                                <a 
+                                    href="/ecom-globalsites/"
+                                    class="inline-flex items-center gap-1 text-xs font-bold text-amber-400 hover:text-amber-300 transition-colors"
+                                >
+                                    <span>🛒</span>
+                                    <span>ecom_globalsites</span>
+                                </a>
+                                <span class="text-slate-700">•</span>
+                                <a 
+                                    href="/ai-knowledge-base/"
+                                    class="inline-flex items-center gap-1 text-xs font-bold text-cyan-400 hover:text-cyan-300 transition-colors"
+                                >
+                                    <span>🧠</span>
+                                    <span>AI Knowledge Base</span>
+                                </a>
+                                <span class="text-slate-700">•</span>
+                                <a 
+                                    href="/genai-agentic-tools/"
+                                    class="inline-flex items-center gap-1 text-xs font-bold text-fuchsia-400 hover:text-fuchsia-300 transition-colors"
+                                >
+                                    <span>🤖</span>
+                                    <span>GenAI &amp; Agentic</span>
                                 </a>
                                 <span class="text-slate-700">•</span>
                                 <a 
@@ -782,6 +1042,20 @@
             if (dt) dt.value = 'github_repo';
             if (mt) mt.value = 'github_repo';
             applyCategoryState('all', 'Git openrepo', '🐙', false);
+        } else if (path.startsWith('/ai-datastack')) {
+            currentMode = 'ai_datastack';
+            const dt = document.getElementById('desktop-type-input');
+            const mt = document.getElementById('mobile-type-input');
+            if (dt) dt.value = 'ai_datastack';
+            if (mt) mt.value = 'ai_datastack';
+            applyCategoryState('all', 'AI datastack', '🗄️', false);
+        } else if (path.startsWith('/genai-agentic-tools')) {
+            currentMode = 'genai_agentic_tools';
+            const dt = document.getElementById('desktop-type-input');
+            const mt = document.getElementById('mobile-type-input');
+            if (dt) dt.value = 'genai_agentic_tools';
+            if (mt) mt.value = 'genai_agentic_tools';
+            applyCategoryState('all', 'GenAI & Agentic Tools', '🤖', false);
         } else if (path.startsWith('/industry-tool-stacks')) {
             currentMode = 'stacks';
             const dt = document.getElementById('desktop-type-input');
@@ -962,6 +1236,10 @@
             placeholder = slug && slug !== 'all' ? `Search ${label} in Google AI Stack...` : `Search Google AI Stack tools & limits...`;
         } else if (currentMode === 'github_repo') {
             placeholder = slug && slug !== 'all' ? `Search ${label} in Git openrepo...` : `Search Git openrepo repositories & topics...`;
+        } else if (currentMode === 'ai_datastack') {
+            placeholder = slug && slug !== 'all' ? `Search ${label} in AI datastack...` : `Search AI datastack tools & sub-departments...`;
+        } else if (currentMode === 'genai_agentic_tools') {
+            placeholder = slug && slug !== 'all' ? `Search ${label} in GenAI & Agentic Tools...` : `Search GenAI & Agentic tools...`;
         } else if (slug && slug !== 'all') {
             placeholder = `Search ${label} tools...`;
         }
@@ -1225,6 +1503,10 @@
                 ? 'Google AI Stack'
                 : currentMode === 'github_repo'
                 ? 'Git openrepo'
+                : currentMode === 'ai_datastack'
+                ? 'AI datastack'
+                : currentMode === 'genai_agentic_tools'
+                ? 'GenAI & Agentic Tools'
                 : 'AI Tools';
             g.appendChild(gTitle);
 
@@ -1245,7 +1527,7 @@
                 } else {
                     const icon = document.createElement('span');
                     icon.className = 'text-base flex-shrink-0';
-                    icon.textContent = currentMode === 'stacks' ? '💼' : currentMode === 'google_stack' ? '✨' : currentMode === 'github_repo' ? '🐙' : '⚡';
+                    icon.textContent = currentMode === 'stacks' ? '💼' : currentMode === 'google_stack' ? '✨' : currentMode === 'github_repo' ? '🐙' : currentMode === 'ai_datastack' ? '🗄️' : currentMode === 'genai_agentic_tools' ? '🤖' : '⚡';
                     left.appendChild(icon);
                 }
 
