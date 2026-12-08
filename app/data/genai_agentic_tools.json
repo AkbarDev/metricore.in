@@ -3788,6 +3788,174 @@
             ],
             "pricing": "Open Source / Cloud",
             "license": "MIT"
+        },
+        {
+            "slug": "youtube-ads",
+            "name": "YouTube Ads",
+            "subcategory": "Social Media",
+            "tagline": "Performance Marketing • Advertising",
+            "description": "Drive awareness and conversions with video ads before, during, or after YouTube content.",
+            "capabilities": [
+                "Advertising",
+                "Social Media",
+                "Performance Marketing"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "linkedin-ads",
+            "name": "LinkedIn Ads",
+            "subcategory": "Social Media",
+            "tagline": "Performance Marketing • Advertising",
+            "description": "Target professionals and decision-makers with B2B-focused ad campaigns.",
+            "capabilities": [
+                "Advertising",
+                "Social Media",
+                "Performance Marketing"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "tiktok-ads",
+            "name": "TikTok Ads",
+            "subcategory": "Social Media",
+            "tagline": "Performance Marketing • Advertising",
+            "description": "Reach highly engaged audiences with short-form video ads that convert.",
+            "capabilities": [
+                "Advertising",
+                "Social Media",
+                "Performance Marketing"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "microsoft-ads",
+            "name": "Microsoft Ads",
+            "subcategory": "Social Media",
+            "tagline": "Performance Marketing • Advertising",
+            "description": "Advertise on Bing, Yahoo, and Microsoft properties with cost-effective search and audience reach.",
+            "capabilities": [
+                "Advertising",
+                "Social Media",
+                "Performance Marketing"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "conversion-api",
+            "name": "Conversion API",
+            "subcategory": "Social Media",
+            "tagline": "Performance Marketing • Tracking",
+            "description": "Improve data accuracy by sending server-side conversion events directly to ad platforms.",
+            "capabilities": [
+                "Tracking",
+                "Social Media",
+                "Performance Marketing"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "threads",
+            "name": "Threads",
+            "subcategory": "Social Media",
+            "tagline": "Performance Marketing • Social Advertising",
+            "description": "Build brand awareness and engage niche audiences with authentic social conversations and ads.",
+            "capabilities": [
+                "Social Advertising",
+                "Social Media",
+                "Performance Marketing"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "snapchat-ads",
+            "name": "Snapchat Ads",
+            "subcategory": "Social Media",
+            "tagline": "Performance Marketing • Advertising",
+            "description": "Reach younger mobile-first audiences with immersive full-screen AR and video ads.",
+            "capabilities": [
+                "Advertising",
+                "Social Media",
+                "Performance Marketing"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "pinterest-ads",
+            "name": "Pinterest Ads",
+            "subcategory": "Social Media",
+            "tagline": "Performance Marketing • Advertising",
+            "description": "Inspire and convert high-intent shoppers with visual discovery ads on Pinterest.",
+            "capabilities": [
+                "Advertising",
+                "Social Media",
+                "Performance Marketing"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "shopify",
+            "name": "Shopify",
+            "subcategory": "Social Media",
+            "tagline": "Performance Marketing • E-commerce",
+            "description": "Create, manage, and scale online stores with marketing, social commerce, and analytics integrations.",
+            "capabilities": [
+                "E-commerce",
+                "Social Media",
+                "Performance Marketing"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "hubspot",
+            "name": "HubSpot",
+            "subcategory": "Social Media",
+            "tagline": "Performance Marketing • CRM & Automation",
+            "description": "CRM, lead management, and full-funnel marketing automation platform.",
+            "capabilities": [
+                "CRM & Automation",
+                "Social Media",
+                "Performance Marketing"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "supermetrics",
+            "name": "Supermetrics",
+            "subcategory": "Social Media",
+            "tagline": "Performance Marketing • Reporting",
+            "description": "Pull marketing data from multiple ad and social platforms to build automated reports.",
+            "capabilities": [
+                "Reporting",
+                "Social Media",
+                "Performance Marketing"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "looker-studio",
+            "name": "Looker Studio",
+            "subcategory": "Social Media",
+            "tagline": "Performance Marketing • Reporting",
+            "description": "Visualize marketing data, create interactive dashboards, and share actionable insights.",
+            "capabilities": [
+                "Reporting",
+                "Social Media",
+                "Performance Marketing"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
         }
     ]
 }
