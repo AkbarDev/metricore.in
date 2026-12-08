@@ -23731,5 +23731,60 @@
     "price_last_checked": null,
     "price_source_url": null,
     "facts_source_url": null
+  },
+  {
+    "id": "clipchamp",
+    "name": "Clipchamp",
+    "category": "Video Editing",
+    "pricing_type": "Free",
+    "price_display": "$0/mo",
+    "free_tier_details": "Listed under Non-Paid AI Tools on reference screenshot (aug1.1_2026.png); specific tier limits need verification.",
+    "free_tier_limit": "Needs verification",
+    "description": "Browser-based AI video editor by Microsoft with text-to-speech, auto-captions, templates, and timeline editing.",
+    "url": "https://clipchamp.com",
+    "image_url": null,
+    "image_alt": "Clipchamp placeholder preview",
+    "alternative_id": null,
+    "founded_year": null,
+    "founders": null,
+    "country_name": null,
+    "country_flag": null,
+    "github_stars": null,
+    "operational_status": "Active",
+    "total_funding": null,
+    "relevancy_2026": "Tier 2 Specialized",
+    "eval_api_readiness": null,
+    "eval_license_risk": null,
+    "eval_compliance": null,
+    "eval_scalability": null,
+    "eval_recency": null,
+    "eval_ecosystem": null,
+    "modality_type": "Video",
+    "eval_latency": null,
+    "eval_accuracy_tier": null,
+    "top_category_slug": "video-animation",
+    "top_category_name": "Video & Animation",
+    "tagline": "AI video editor with auto-captions and text-to-speech",
+    "tags": [
+      "Free",
+      "Video Editor",
+      "Auto Captions"
+    ],
+    "platforms": [
+      "Web",
+      "Desktop"
+    ],
+    "pricing_tier": "Free",
+    "is_top_pick": false,
+    "use_cases": [
+      "Video editing",
+      "Auto-captions",
+      "Social video creation"
+    ],
+    "rating": null,
+    "reviews_count": null,
+    "price_last_checked": null,
+    "price_source_url": null,
+    "facts_source_url": null
   }
 ]
