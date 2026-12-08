@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+
+{% block title %}Ecom GlobalSites — Top 20 Global Online Selling Platforms & Offerings | Metricore{% endblock %}
+{% block meta_description %}Explore the top 20 global e-commerce marketplaces and selling platforms, their best target countries/markets, and main product offerings.{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-10">
+
+    <!-- ================= HERO HEADER ================= -->
+    <section class="relative rounded-3xl border border-slate-800/80 bg-gradient-to-br from-slate-900/90 via-slate-950 to-amber-950/20 p-6 sm:p-10 overflow-hidden shadow-2xl">
+        <div class="absolute -top-24 -right-24 w-72 h-72 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div class="space-y-3 max-w-2xl">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/25 text-xs font-bold text-amber-300">
+                    <span>🛒</span>
+                    <span>GLOBAL E-COMMERCE DIRECTORY</span>
+                </div>
+                <h1 class="text-3xl sm:text-4xl font-black text-white tracking-tight">
+                    Ecom <span class="bg-gradient-to-r from-amber-300 via-orange-300 to-rose-300 bg-clip-text text-transparent">GlobalSites</span>
+                </h1>
+                <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                    Top {{ sites|length }} global online selling platforms, their strongest country markets, and core product offerings across North America, Europe, Asia-Pacific, Latin America, and MEA.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-3 gap-3 sm:gap-4 flex-shrink-0">
+                <div class="p-4 rounded-2xl bg-slate-900/80 border border-slate-800 text-center">
+                    <div class="text-2xl font-black text-amber-300 font-mono">{{ total_count }}</div>
+                    <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold mt-1">Platforms</div>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-900/80 border border-slate-800 text-center">
+                    <div class="text-2xl font-black text-emerald-300 font-mono">{{ regions|length }}</div>
+                    <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold mt-1">Regions</div>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-900/80 border border-slate-800 text-center">
+                    <div class="text-2xl font-black text-purple-300 font-mono">2026</div>
+                    <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold mt-1">Verified</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= FILTERS (REGION + SEARCH) ================= -->
+    <section class="space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="flex flex-wrap items-center gap-2">
+                <a href="/ecom-globalsites/"
+                   class="px-3.5 py-2 rounded-xl text-xs font-bold border transition-all {% if not selected_region %}bg-amber-500/20 text-amber-200 border-amber-500/40{% else %}bg-slate-900 text-slate-300 border-slate-800 hover:bg-slate-800{% endif %}">
+                    All Regions ({{ total_count }})
+                </a>
+                {% for reg in regions %}
+                <a href="/ecom-globalsites/?region={{ reg.slug|urlencode }}{% if search_query %}&q={{ search_query|urlencode }}{% endif %}"
+                   class="px-3.5 py-2 rounded-xl text-xs font-bold border transition-all {% if selected_region == reg.slug %}bg-amber-500/20 text-amber-200 border-amber-500/40{% else %}bg-slate-900 text-slate-300 border-slate-800 hover:bg-slate-800{% endif %}">
+                    {{ reg.icon }} {{ reg.label }} ({{ reg.count }})
+                </a>
+                {% endfor %}
+            </div>
+
+            <form method="GET" action="/ecom-globalsites/" class="flex items-center gap-2 w-full md:w-80">
+                {% if selected_region %}
+                <input type="hidden" name="region" value="{{ selected_region }}">
+                {% endif %}
+                <input type="text"
+                       name="q"
+                       value="{{ search_query }}"
+                       placeholder="Filter platform, country, offering..."
+                       class="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-800 focus:border-amber-500 text-xs text-white placeholder-slate-400 focus:outline-none">
+                <button type="submit" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold transition-colors cursor-pointer">
+                    Filter
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- ================= PLATFORMS GRID ================= -->
+    {% if sites %}
+    <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {% for site in sites %}
+        <article class="rounded-3xl border border-slate-800/80 bg-slate-900/50 hover:border-amber-500/40 p-6 flex flex-col justify-between gap-5 transition-all hover:shadow-xl">
+            <div class="space-y-4">
+                <div class="flex items-start justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-sm font-black text-amber-300 font-mono flex-shrink-0">
+                            #{{ "%02d"|format(site.rank) }}
+                        </div>
+                        <div>
+                            <h2 class="text-lg font-black text-white leading-tight">{{ site.name }}</h2>
+                            <span class="text-[11px] font-semibold text-amber-300/90">{{ site.model }}</span>
+                        </div>
+                    </div>
+                    <span class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-slate-950 text-slate-300 border border-slate-800 flex-shrink-0">
+                        {{ site.region }}
+                    </span>
+                </div>
+
+                <p class="text-xs text-slate-300 leading-relaxed">{{ site.description }}</p>
+
+                <div class="space-y-2">
+                    <div class="text-[10px] uppercase tracking-wider font-bold text-slate-400">Best Country / Market</div>
+                    <div class="flex flex-wrap gap-1.5">
+                        {% for market in site.best_markets %}
+                        <span class="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">
+                            {{ market }}
+                        </span>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <div class="space-y-2">
+                    <div class="text-[10px] uppercase tracking-wider font-bold text-slate-400">Main Offerings & Categories</div>
+                    <div class="flex flex-wrap gap-1.5">
+                        {% for offering in site.offerings %}
+                        <span class="text-[11px] font-medium px-2.5 py-1 rounded-lg bg-slate-950 text-slate-300 border border-slate-800">
+                            {{ offering }}
+                        </span>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between">
+                <span class="text-[11px] text-slate-500 font-mono">Rank #{{ site.rank }}</span>
+                <a href="{{ site.url }}" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-200 border border-amber-500/30 text-xs font-bold transition-colors">
+                    <span>Visit Platform</span>
+                    <span>↗</span>
+                </a>
+            </div>
+        </article>
+        {% endfor %}
+    </section>
+    {% else %}
+    <div class="rounded-3xl border border-dashed border-slate-800 bg-slate-900/30 p-12 text-center space-y-3">
+        <div class="text-3xl">🛒</div>
+        <h2 class="text-lg font-bold text-white">No platforms match your filter</h2>
+        <p class="text-xs text-slate-400">Try clearing the region or keyword filter to see all 20 global e-commerce platforms.</p>
+        <a href="/ecom-globalsites/" class="inline-block px-4 py-2 rounded-xl bg-amber-500/20 text-amber-200 border border-amber-500/30 text-xs font-bold">
+            Reset Filters
+        </a>
+    </div>
+    {% endif %}
+
+</div>
+{% endblock %}
+

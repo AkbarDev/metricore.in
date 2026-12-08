@@ -1,0 +1,231 @@
+{
+    "metadata": {
+        "title": "Ecom GlobalSites — Top 20 Global Online Selling Platforms",
+        "subtitle": "Global e-commerce marketplaces, best target countries/markets, and main product offerings.",
+        "source": "aipng_stack/july 24.1_2026.pdf",
+        "last_verified": "2026-12-07"
+    },
+    "sites": [
+        {
+            "rank": 1,
+            "slug": "amazon",
+            "name": "Amazon",
+            "region": "North America & Europe",
+            "best_markets": ["USA", "Germany", "UK"],
+            "offerings": ["General products", "Electronics", "Home", "Beauty"],
+            "model": "Global Marketplace & FBA",
+            "url": "https://www.amazon.com",
+            "description": "World's largest online marketplace with Fulfillment by Amazon (FBA) logistics across North America and Europe."
+        },
+        {
+            "rank": 2,
+            "slug": "shopify",
+            "name": "Shopify",
+            "region": "North America & Oceania",
+            "best_markets": ["USA", "Canada", "Australia"],
+            "offerings": ["DTC brands", "Dropshipping", "Private label"],
+            "model": "SaaS Storefront Platform",
+            "url": "https://www.shopify.com",
+            "description": "Leading direct-to-consumer e-commerce platform for building standalone brand storefronts, dropshipping, and private label stores."
+        },
+        {
+            "rank": 3,
+            "slug": "ebay",
+            "name": "eBay",
+            "region": "North America & Europe",
+            "best_markets": ["USA", "UK", "Germany"],
+            "offerings": ["Used products", "Electronics", "Auto parts"],
+            "model": "Auction & Fixed-Price Marketplace",
+            "url": "https://www.ebay.com",
+            "description": "Global C2C and B2C marketplace known for refurbished electronics, collectibles, used goods, and automotive parts."
+        },
+        {
+            "rank": 4,
+            "slug": "walmart",
+            "name": "Walmart",
+            "region": "North America & Oceania",
+            "best_markets": ["USA"],
+            "offerings": ["General products", "Home", "Electronics"],
+            "model": "Omnichannel Retail Marketplace",
+            "url": "https://www.walmart.com",
+            "description": "Major US omnichannel retail marketplace connecting third-party sellers with Walmart's online and in-store fulfillment network."
+        },
+        {
+            "rank": 5,
+            "slug": "etsy",
+            "name": "Etsy",
+            "region": "North America & Europe",
+            "best_markets": ["USA", "UK", "Canada"],
+            "offerings": ["Handmade", "Crafts", "Jewelry", "Personalized products"],
+            "model": "Niche Creative Marketplace",
+            "url": "https://www.etsy.com",
+            "description": "Curated global marketplace specializing in handmade goods, vintage items, craft supplies, jewelry, and custom personalized gifts."
+        },
+        {
+            "rank": 6,
+            "slug": "tiktok-shop",
+            "name": "TikTok Shop",
+            "region": "North America & Europe",
+            "best_markets": ["USA", "UK", "Germany"],
+            "offerings": ["Viral products", "Beauty", "Fashion", "Gadgets"],
+            "model": "Social Commerce",
+            "url": "https://shop.tiktok.com",
+            "description": "In-app social commerce platform enabling creators and brands to sell viral beauty, fashion, and gadget products via short video and live streams."
+        },
+        {
+            "rank": 7,
+            "slug": "aliexpress",
+            "name": "AliExpress",
+            "region": "Global Cross-Border",
+            "best_markets": ["USA", "Europe", "Brazil"],
+            "offerings": ["Low-cost products", "Dropshipping"],
+            "model": "Cross-Border B2C Marketplace",
+            "url": "https://www.aliexpress.com",
+            "description": "Alibaba's global cross-border retail marketplace connecting international buyers and dropshippers directly with manufacturers."
+        },
+        {
+            "rank": 8,
+            "slug": "temu",
+            "name": "TEMU",
+            "region": "Global Cross-Border",
+            "best_markets": ["USA", "Europe"],
+            "offerings": ["Low-price consumer goods"],
+            "model": "Factory-Direct Value Marketplace",
+            "url": "https://www.temu.com",
+            "description": "Fast-growing cross-border marketplace offering ultra-competitive pricing on everyday consumer goods shipped direct from suppliers."
+        },
+        {
+            "rank": 9,
+            "slug": "shein",
+            "name": "SHEIN",
+            "region": "Global Cross-Border",
+            "best_markets": ["USA", "Europe", "Middle East"],
+            "offerings": ["Fashion", "Accessories", "Beauty"],
+            "model": "On-Demand Fashion Marketplace",
+            "url": "https://www.shein.com",
+            "description": "Global fast-fashion and beauty e-commerce powerhouse leveraging real-time demand-driven supply chains."
+        },
+        {
+            "rank": 10,
+            "slug": "lazada",
+            "name": "Lazada",
+            "region": "Asia-Pacific",
+            "best_markets": ["Singapore", "Thailand", "Malaysia"],
+            "offerings": ["Southeast Asia E-Commerce"],
+            "model": "Regional Marketplace",
+            "url": "https://www.lazada.com",
+            "description": "Leading Southeast Asian e-commerce platform backed by Alibaba with localized logistics across Singapore, Thailand, Malaysia, and neighboring markets."
+        },
+        {
+            "rank": 11,
+            "slug": "shopee",
+            "name": "Shopee",
+            "region": "Asia-Pacific",
+            "best_markets": ["Singapore", "Indonesia", "Philippines"],
+            "offerings": ["Fashion", "Beauty", "Consumer Goods"],
+            "model": "Mobile-First Regional Marketplace",
+            "url": "https://shopee.com",
+            "description": "Dominant mobile-first e-commerce platform across Southeast Asia and Taiwan for fashion, beauty, and everyday consumer goods."
+        },
+        {
+            "rank": 12,
+            "slug": "mercado-libre",
+            "name": "Mercado Libre",
+            "region": "Latin America",
+            "best_markets": ["Mexico", "Brazil", "Latin America"],
+            "offerings": ["General products", "Electronics"],
+            "model": "Regional Marketplace & Fintech",
+            "url": "https://www.mercadolibre.com",
+            "description": "Latin America's largest e-commerce and fintech ecosystem (Mercado Pago & Mercado Envios) serving Mexico, Brazil, and across LATAM."
+        },
+        {
+            "rank": 13,
+            "slug": "rakuten",
+            "name": "Rakuten",
+            "region": "Asia-Pacific",
+            "best_markets": ["Japan"],
+            "offerings": ["Electronics", "Fashion", "Lifestyle"],
+            "model": "Loyalty & Mall Marketplace",
+            "url": "https://www.rakuten.co.jp",
+            "description": "Japan's flagship e-commerce mall and loyalty-points ecosystem spanning electronics, fashion, lifestyle, and digital services."
+        },
+        {
+            "rank": 14,
+            "slug": "coupang",
+            "name": "Coupang",
+            "region": "Asia-Pacific",
+            "best_markets": ["South Korea"],
+            "offerings": ["Fast delivery", "Consumer products"],
+            "model": "Rocket Delivery Marketplace",
+            "url": "https://www.coupang.com",
+            "description": "South Korea's top e-commerce platform renowned for same-day and next-morning Rocket Delivery fulfillment."
+        },
+        {
+            "rank": 15,
+            "slug": "allegro",
+            "name": "Allegro",
+            "region": "Europe",
+            "best_markets": ["Poland", "Eastern Europe"],
+            "offerings": ["Electronics", "Home", "Fashion"],
+            "model": "Regional Marketplace",
+            "url": "https://allegro.pl",
+            "description": "Poland and Central/Eastern Europe's largest online marketplace covering electronics, home goods, and fashion."
+        },
+        {
+            "rank": 16,
+            "slug": "otto",
+            "name": "OTTO",
+            "region": "Europe",
+            "best_markets": ["Germany"],
+            "offerings": ["Fashion", "Home", "Lifestyle"],
+            "model": "Curated Retail Marketplace",
+            "url": "https://www.otto.de",
+            "description": "Major German e-commerce retailer and curated partner marketplace specializing in fashion, furniture, home, and lifestyle."
+        },
+        {
+            "rank": 17,
+            "slug": "zalando",
+            "name": "Zalando",
+            "region": "Europe",
+            "best_markets": ["Germany", "Europe"],
+            "offerings": ["Fashion", "Shoes", "Accessories"],
+            "model": "Vertical Fashion Platform",
+            "url": "https://www.zalando.com",
+            "description": "Europe's leading online fashion and footwear platform operating across Germany and 25+ European markets."
+        },
+        {
+            "rank": 18,
+            "slug": "noon",
+            "name": "Noon",
+            "region": "Middle East & Africa",
+            "best_markets": ["UAE", "Saudi Arabia"],
+            "offerings": ["Electronics", "Beauty", "Fashion"],
+            "model": "Regional Marketplace",
+            "url": "https://www.noon.com",
+            "description": "Middle East's homegrown digital marketplace serving UAE, Saudi Arabia, and Egypt across electronics, beauty, and fashion."
+        },
+        {
+            "rank": 19,
+            "slug": "jumia",
+            "name": "Jumia",
+            "region": "Middle East & Africa",
+            "best_markets": ["Nigeria", "Africa"],
+            "offerings": ["Electronics", "General products"],
+            "model": "Pan-African Marketplace",
+            "url": "https://www.jumia.com",
+            "description": "Leading pan-African e-commerce marketplace and logistics network connecting buyers in Nigeria and across Africa."
+        },
+        {
+            "rank": 20,
+            "slug": "flipkart",
+            "name": "Flipkart",
+            "region": "Asia-Pacific",
+            "best_markets": ["India"],
+            "offerings": ["Electronics", "Fashion", "Home"],
+            "model": "National Marketplace",
+            "url": "https://www.flipkart.com",
+            "description": "India's leading homegrown e-commerce marketplace for smartphones, electronics, fashion, and home essentials."
+        }
+    ]
+}
+

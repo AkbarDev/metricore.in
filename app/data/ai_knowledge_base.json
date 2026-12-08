@@ -1,0 +1,43 @@
+{
+    "metadata": {
+        "title": "AI Knowledge Base — Visual & Graphical AI Guides",
+        "subtitle": "Curated AI-based knowledge sharing with graphical diagrams, cheat sheets, and visual breakdowns for rapid understanding.",
+        "last_verified": "2026-12-07"
+    },
+    "items": [
+        {
+            "slug": "prompt-engineering-basics",
+            "title": "Prompt Engineering Basics: The 5-Part Formula",
+            "topic": "Prompt Engineering",
+            "level": "Foundational",
+            "image_url": "/static/images/kb/prompt_engine.png",
+            "summary": "Prompt Engineering is the practice of writing clear, structured instructions so AI generates accurate and useful responses—communicating clearly rather than tricking the model.",
+            "formula_steps": [
+                {"label": "Role", "detail": "Who should the AI act as?"},
+                {"label": "Task", "detail": "What should it do?"},
+                {"label": "Context", "detail": "What background info is needed?"},
+                {"label": "Constraints", "detail": "Any rules or limitations?"},
+                {"label": "Output Format", "detail": "How should the answer be returned?"}
+            ],
+            "comparison": {
+                "weak_label": "Weak Prompt",
+                "weak_example": "Explain AI.",
+                "weak_note": "Vague, unclear, too general.",
+                "strong_label": "Strong Prompt",
+                "strong_example": "Explain Retrieval-Augmented Generation (RAG) to a backend developer in under 150 words with a real-world example.",
+                "strong_note": "Specific, focused, and outcome-driven."
+            },
+            "key_takeaways": [
+                "Better Prompt = Better Output: response quality depends directly on instruction clarity.",
+                "Avoid common mistakes: being too vague, omitting context, mixing unrelated questions, skipping output format, or missing constraints.",
+                "Core applications: AI Chatbots, Code Generation, Content Creation, Data Analysis (SQL/reports), AI Agents, and RAG Applications."
+            ],
+            "tags": [
+                "prompt-engineering",
+                "role-task-context",
+                "llm-basics",
+                "cheat-sheet"
+            ]
+        }
+    ]
+}

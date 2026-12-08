@@ -343,52 +343,107 @@
 
                 <!-- Collapsible Grid Container (Collapsed by Default) -->
                 <div id="benchmarks-collapsible-content" class="hidden space-y-6 pt-2">
+                    <!-- Category Filter Pills -->
+                    <div class="flex flex-wrap items-center gap-2" id="benchmark-cat-filters">
+                        <button
+                            type="button"
+                            onclick="filterBenchmarkCategory('all', this)"
+                            class="benchmark-filter-btn px-3 py-1.5 rounded-xl bg-purple-600 text-white text-xs font-bold border border-purple-500 transition-all cursor-pointer"
+                        >
+                            All ({{ category_pairs|length }})
+                        </button>
+                        {% set seen_filter_cats = namespace(slugs=[]) %}
+                        {% for item in category_pairs %}
+                            {% if item.slug not in seen_filter_cats.slugs %}
+                                {% set _ = seen_filter_cats.slugs.append(item.slug) %}
+                                <button
+                                    type="button"
+                                    onclick="filterBenchmarkCategory('{{ item.slug }}', this)"
+                                    class="benchmark-filter-btn px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white text-xs font-bold border border-slate-800 transition-all cursor-pointer"
+                                >
+                                    {{ item.icon }} {{ item.category }}
+                                </button>
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+
                     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                         {% for item in category_pairs %}
-                            <div class="rounded-3xl border border-slate-800/80 bg-slate-900/40 p-5 space-y-4 hover:border-slate-700 transition-all hover:shadow-xl">
-                                <div class="flex items-center justify-between border-b border-slate-800/80 pb-3">
-                                    <span class="text-xs font-black uppercase tracking-wider text-purple-400 flex items-center gap-2">
-                                        <span class="w-5 h-5 rounded-md bg-purple-500/20 text-purple-300 text-[10px] flex items-center justify-center font-bold">
-                                            {{ "%02d"|format(loop.index) }}
+                            <div data-benchmark-cat="{{ item.slug }}" class="benchmark-pair-card rounded-3xl border border-slate-800/80 bg-slate-900/40 p-5 space-y-4 hover:border-slate-700 transition-all hover:shadow-xl flex flex-col justify-between">
+                                <div class="space-y-4">
+                                    <div class="flex items-center justify-between border-b border-slate-800/80 pb-3 gap-2">
+                                        <a href="/ai-tools/{{ item.slug }}/" class="text-xs font-black uppercase tracking-wider text-purple-400 hover:text-purple-300 flex items-center gap-2 transition-colors truncate">
+                                            <span class="w-5 h-5 rounded-md bg-purple-500/20 text-purple-300 text-[10px] flex items-center justify-center font-bold flex-shrink-0">
+                                                {{ "%02d"|format(loop.index) }}
+                                            </span>
+                                            <span class="truncate">{{ item.icon }} {{ item.category }}</span>
+                                        </a>
+                                        <span class="text-[10px] text-slate-400 font-mono flex-shrink-0">
+                                            <span class="text-rose-400">{{ item.paid_count }}P</span> / <span class="text-emerald-400">{{ item.free_count }}F</span>
                                         </span>
-                                        {{ item.category }}
-                                    </span>
-                                    <span class="text-[10px] text-slate-500 font-mono">PAIR #{{ loop.index }}</span>
+                                    </div>
+
+                                    <!-- Paid Tool Row -->
+                                    {% if item.paid %}
+                                    <div class="p-3 rounded-2xl bg-slate-950/70 border border-rose-500/20 flex items-center justify-between gap-3 group hover:border-rose-500/40 transition-colors">
+                                        <div class="flex items-center gap-3 min-w-0">
+                                            {% if item.paid.image_url %}
+                                            <img src="{{ item.paid.image_url }}" alt="{{ item.paid.name }}" class="w-10 h-10 rounded-xl object-cover border border-slate-800 flex-shrink-0">
+                                            {% else %}
+                                            <div class="w-10 h-10 rounded-xl bg-rose-500/15 border border-rose-500/30 flex items-center justify-center text-xs font-black text-rose-300 flex-shrink-0">
+                                                {{ item.paid.name[0]|upper }}
+                                            </div>
+                                            {% endif %}
+                                            <div class="min-w-0">
+                                                <div class="flex items-center gap-1.5">
+                                                    <span class="text-[9px] uppercase font-bold px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 flex-shrink-0">Paid</span>
+                                                    <a href="/tool/{{ item.paid.id }}" class="text-xs font-bold text-white hover:text-purple-300 truncate">{{ item.paid.name }}</a>
+                                                </div>
+                                                <div class="text-[10px] text-slate-400 mt-0.5 truncate">{{ item.paid.free_tier_limit }}</div>
+                                            </div>
+                                        </div>
+                                        <span class="text-xs font-black text-rose-400 font-mono flex-shrink-0">{{ item.paid.price_display }}</span>
+                                    </div>
+                                    {% else %}
+                                    <div class="p-3 rounded-2xl bg-slate-950/40 border border-dashed border-slate-800 text-[11px] text-slate-500 text-center">
+                                        No paid-only entry in this category yet
+                                    </div>
+                                    {% endif %}
+
+                                    <!-- Free Alternative Row -->
+                                    {% if item.free %}
+                                    <div class="p-3 rounded-2xl bg-slate-950/70 border border-emerald-500/20 flex items-center justify-between gap-3 group hover:border-emerald-500/40 transition-colors">
+                                        <div class="flex items-center gap-3 min-w-0">
+                                            {% if item.free.image_url %}
+                                            <img src="{{ item.free.image_url }}" alt="{{ item.free.name }}" class="w-10 h-10 rounded-xl object-cover border border-slate-800 flex-shrink-0">
+                                            {% else %}
+                                            <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-xs font-black text-emerald-300 flex-shrink-0">
+                                                {{ item.free.name[0]|upper }}
+                                            </div>
+                                            {% endif %}
+                                            <div class="min-w-0">
+                                                <div class="flex items-center gap-1.5">
+                                                    <span class="text-[9px] uppercase font-bold px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 flex-shrink-0">Free</span>
+                                                    <a href="/tool/{{ item.free.id }}" class="text-xs font-bold text-white hover:text-emerald-300 truncate">{{ item.free.name }}</a>
+                                                </div>
+                                                <div class="text-[10px] text-slate-400 mt-0.5 truncate">{{ item.free.free_tier_limit }}</div>
+                                            </div>
+                                        </div>
+                                        <span class="text-xs font-black text-emerald-400 font-mono flex-shrink-0">$0/mo</span>
+                                    </div>
+                                    {% else %}
+                                    <div class="p-3 rounded-2xl bg-slate-950/40 border border-dashed border-slate-800 text-[11px] text-slate-500 text-center">
+                                        No freemium alternative cataloged yet
+                                    </div>
+                                    {% endif %}
                                 </div>
 
-                                <!-- Paid Tool Row -->
-                                {% if item.paid %}
-                                <div class="p-3 rounded-2xl bg-slate-950/70 border border-rose-500/20 flex items-center justify-between gap-3 group hover:border-rose-500/40 transition-colors">
-                                    <div class="flex items-center gap-3">
-                                        <img src="{{ item.paid.image_url }}" alt="{{ item.paid.name }}" class="w-10 h-10 rounded-xl object-cover border border-slate-800">
-                                        <div>
-                                            <div class="flex items-center gap-1.5">
-                                                <span class="text-[9px] uppercase font-bold px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300">Paid</span>
-                                                <a href="/tool/{{ item.paid.id }}" class="text-xs font-bold text-white hover:text-purple-300">{{ item.paid.name }}</a>
-                                            </div>
-                                            <div class="text-[10px] text-slate-400 mt-0.5">{{ item.paid.free_tier_limit }}</div>
-                                        </div>
-                                    </div>
-                                    <span class="text-xs font-black text-rose-400 font-mono">{{ item.paid.price_display }}</span>
+                                <div class="pt-2 border-t border-slate-800/60 flex items-center justify-between text-[11px]">
+                                    <span class="text-slate-500">{{ item.total_count }} tools in category</span>
+                                    <a href="/ai-tools/{{ item.slug }}/" class="font-bold text-purple-400 hover:text-purple-300 transition-colors">
+                                        Compare all →
+                                    </a>
                                 </div>
-                                {% endif %}
-
-                                <!-- Free Alternative Row -->
-                                {% if item.free %}
-                                <div class="p-3 rounded-2xl bg-slate-950/70 border border-emerald-500/20 flex items-center justify-between gap-3 group hover:border-emerald-500/40 transition-colors">
-                                    <div class="flex items-center gap-3">
-                                        <img src="{{ item.free.image_url }}" alt="{{ item.free.name }}" class="w-10 h-10 rounded-xl object-cover border border-slate-800">
-                                        <div>
-                                            <div class="flex items-center gap-1.5">
-                                                <span class="text-[9px] uppercase font-bold px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300">Free</span>
-                                                <a href="/tool/{{ item.free.id }}" class="text-xs font-bold text-white hover:text-emerald-300">{{ item.free.name }}</a>
-                                            </div>
-                                            <div class="text-[10px] text-slate-400 mt-0.5">{{ item.free.free_tier_limit }}</div>
-                                        </div>
-                                    </div>
-                                    <span class="text-xs font-black text-emerald-400 font-mono">$0/mo</span>
-                                </div>
-                                {% endif %}
                             </div>
                         {% endfor %}
                     </div>
@@ -434,6 +489,24 @@
                         if (btn) btn.setAttribute('aria-expanded', 'false');
                         try { sessionStorage.removeItem('benchmarks_open'); } catch(e){}
                     }
+                }
+
+                function filterBenchmarkCategory(slug, btn) {
+                    document.querySelectorAll('.benchmark-filter-btn').forEach(b => {
+                        b.classList.remove('bg-purple-600', 'text-white', 'border-purple-500');
+                        b.classList.add('bg-slate-900', 'text-slate-300', 'border-slate-800');
+                    });
+                    if (btn) {
+                        btn.classList.remove('bg-slate-900', 'text-slate-300', 'border-slate-800');
+                        btn.classList.add('bg-purple-600', 'text-white', 'border-purple-500');
+                    }
+                    document.querySelectorAll('.benchmark-pair-card').forEach(card => {
+                        if (slug === 'all' || card.getAttribute('data-benchmark-cat') === slug) {
+                            card.classList.remove('hidden');
+                        } else {
+                            card.classList.add('hidden');
+                        }
+                    });
                 }
 
                 // Restore open state within session if user expanded it previously

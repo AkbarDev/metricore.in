@@ -114,6 +114,16 @@ TAXONOMY_DEFINITIONS: List[Dict] = [
         "use_cases": ["Code autocompletion", "Multi-file coding", "Code refactoring", "Bug fixing", "CLI automation"],
         "stack_function": "Product & Operations",
     },
+    {
+        "slug": "stock-media",
+        "label": "Stock Media & Assets",
+        "icon": "🖼️",
+        "group": "department",
+        "parent": None,
+        "sort_order": 10,
+        "description": "Royalty-free stock photography, vector libraries, textures & creative visual assets.",
+        "use_cases": ["Stock photos", "Royalty-free vectors", "Creative assets"],
+    },
 
     # ================= TOOL TYPES =================
     {

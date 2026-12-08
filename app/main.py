@@ -61,11 +61,6 @@ from app.genai_agentic_tools import (
     get_genai_subcategories,
     get_genai_metadata,
 )
-from app.ai_datastack import (
-    get_all_datastack_items,
-    get_datastack_subcategories,
-    get_datastack_metadata,
-)
 
 BASE_DIR = Path(__file__).resolve().parent
 
@@ -100,7 +95,6 @@ templates.env.globals["get_github_categories_nav"] = get_github_categories
 templates.env.globals["get_ecom_regions_nav"] = get_ecom_regions
 templates.env.globals["get_kb_topics_nav"] = get_kb_topics
 templates.env.globals["get_genai_subcategories_nav"] = get_genai_subcategories
-templates.env.globals["get_datastack_subcategories_nav"] = get_datastack_subcategories
 
 # Data Loader
 DATA_FILE = BASE_DIR / "data" / "tools.json"
@@ -1074,45 +1068,6 @@ async def autosuggest(
             "use_cases": [],
         })
 
-    if type == "ai_datastack":
-        ds_items = get_all_datastack_items()
-        if cat_slug and cat_slug != "all":
-            ds_items = [i for i in ds_items if (i.get("subcategory") or "").lower() == cat_slug.lower()]
-        matched_ds = []
-        for i in ds_items:
-            haystack = " ".join([
-                i.get("name", ""),
-                i.get("subcategory", ""),
-                i.get("tagline", ""),
-                i.get("description", ""),
-                " ".join(i.get("capabilities", [])),
-            ]).lower()
-            if query in haystack:
-                matched_ds.append({
-                    "id": i["slug"],
-                    "name": i["name"],
-                    "category": i.get("subcategory", "AI datastack"),
-                    "pricing_type": i.get("pricing", "Data Stack"),
-                    "image_url": None,
-                    "url": f"/ai-datastack/?q={urllib.parse.quote(i['name'])}",
-                })
-        matched_ds_subs = [
-            {
-                "slug": s["slug"],
-                "name": s["label"],
-                "icon": s["icon"],
-                "count": s["count"],
-                "url": f"/ai-datastack/?subcategory={urllib.parse.quote(s['slug'])}",
-            }
-            for s in get_datastack_subcategories()
-            if query in s["label"].lower() or query in s["slug"].lower()
-        ][:5]
-        return JSONResponse({
-            "tools": matched_ds[:6],
-            "categories": matched_ds_subs,
-            "use_cases": [],
-        })
-
     # Default Tools Mode
     all_tools = load_tools()
     candidate_tools = all_tools
@@ -1181,41 +1136,7 @@ async def search_page(
 ):
     query_str = validate_q(q)
     cat_slug = (cat or "all").strip()
-    search_type = type if type in {"tools", "stacks", "google_stack", "github_repo", "ecom_globalsites", "ai_knowledge_base", "genai_agentic_tools", "ai_datastack"} else "tools"
-
-    if search_type == "ai_datastack":
-        all_items = get_all_datastack_items()
-        subcategories = get_datastack_subcategories()
-        filtered_items = all_items
-        selected_subcategory = None
-        if cat_slug and cat_slug != "all":
-            filtered_items = [i for i in filtered_items if (i.get("subcategory") or "").lower() == cat_slug.lower()]
-            selected_subcategory = cat_slug
-        if query_str:
-            ql = query_str.lower()
-            filtered_items = [
-                i for i in filtered_items
-                if ql in " ".join([
-                    i.get("name", ""),
-                    i.get("subcategory", ""),
-                    i.get("tagline", ""),
-                    i.get("description", ""),
-                    " ".join(i.get("capabilities", [])),
-                ]).lower()
-            ]
-        return templates.TemplateResponse(
-            request=request,
-            name="ai_datastack/index.html",
-            context={
-                "items": filtered_items,
-                "total_count": len(all_items),
-                "subcategories": subcategories,
-                "metadata": get_datastack_metadata(),
-                "selected_subcategory": selected_subcategory,
-                "search_query": query_str,
-                "active_category_slug": "ai-datastack",
-            },
-        )
+    search_type = type if type in {"tools", "stacks", "google_stack", "github_repo", "ecom_globalsites", "ai_knowledge_base", "genai_agentic_tools"} else "tools"
 
     if search_type == "genai_agentic_tools":
         all_items = get_all_genai_tools()
@@ -1615,44 +1536,6 @@ async def industry_use_case_detail(
             "is_preview": is_preview,
             "show_filters_row": False,
             "active_category_slug": "industry-tool-stacks",
-        },
-    )
-
-# ================= AI DATASTACK ROUTES =================
-@app.get("/ai-datastack/", response_class=HTMLResponse)
-async def ai_datastack_overview(
-    request: Request,
-    subcategory: Optional[str] = None,
-    q: Optional[str] = None,
-):
-    all_items = get_all_datastack_items()
-    subcategories = get_datastack_subcategories()
-    filtered_items = all_items
-    if subcategory and subcategory != "all":
-        filtered_items = [i for i in filtered_items if (i.get("subcategory") or "").lower() == subcategory.lower()]
-    if q:
-        ql = q.strip().lower()
-        filtered_items = [
-            i for i in filtered_items
-            if ql in " ".join([
-                i.get("name", ""),
-                i.get("subcategory", ""),
-                i.get("tagline", ""),
-                i.get("description", ""),
-                " ".join(i.get("capabilities", [])),
-            ]).lower()
-        ]
-    return templates.TemplateResponse(
-        request=request,
-        name="ai_datastack/index.html",
-        context={
-            "items": filtered_items,
-            "total_count": len(all_items),
-            "subcategories": subcategories,
-            "metadata": get_datastack_metadata(),
-            "selected_subcategory": subcategory,
-            "search_query": q or "",
-            "active_category_slug": "ai-datastack",
         },
     )
 

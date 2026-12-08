@@ -77,3 +77,4 @@ def get_github_licenses() -> List[str]:
         if lic and lic not in licenses:
             licenses.append(lic)
     return licenses
+
