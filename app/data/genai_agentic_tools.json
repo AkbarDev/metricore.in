@@ -1538,7 +1538,7 @@
         {
             "slug": "copy-ai",
             "name": "Copy.ai",
-            "subcategory": "Social Media",
+            "subcategory": "Social and Digital Ads Media",
             "tagline": "Social Media Stack • Writing Tools",
             "description": "AI copywriting and GTM content generator for social posts, ads, and marketing campaigns.",
             "capabilities": [
@@ -1552,7 +1552,7 @@
         {
             "slug": "rytr",
             "name": "Rytr",
-            "subcategory": "Social Media",
+            "subcategory": "Social and Digital Ads Media",
             "tagline": "Social Media Stack • Writing Tools",
             "description": "AI writing assistant for drafting social media captions, blog outlines, and ad copy.",
             "capabilities": [
@@ -1566,7 +1566,7 @@
         {
             "slug": "jasper-ai",
             "name": "Jasper AI",
-            "subcategory": "Social Media",
+            "subcategory": "Social and Digital Ads Media",
             "tagline": "Social Media Stack • Writing Tools",
             "description": "Enterprise AI marketing copilot for brand-consistent social content and campaign copy.",
             "capabilities": [
@@ -1580,7 +1580,7 @@
         {
             "slug": "notion-ai",
             "name": "Notion AI",
-            "subcategory": "Social Media",
+            "subcategory": "Social and Digital Ads Media",
             "tagline": "Social Media Stack • Writing Tools",
             "description": "Integrated AI workspace assistant for drafting, summarizing, and organizing social content calendars.",
             "capabilities": [
@@ -1594,7 +1594,7 @@
         {
             "slug": "chatgpt-4",
             "name": "ChatGPT-4",
-            "subcategory": "Social Media",
+            "subcategory": "Social and Digital Ads Media",
             "tagline": "Social Media Stack • Writing Tools",
             "description": "Multimodal conversational AI model for ideation, social scripting, and content repurposing.",
             "capabilities": [
@@ -1608,7 +1608,7 @@
         {
             "slug": "surfer-seo",
             "name": "Surfer SEO",
-            "subcategory": "Social Media",
+            "subcategory": "Social and Digital Ads Media",
             "tagline": "Social Media Stack • SEO Tools",
             "description": "Content intelligence and on-page SEO platform for optimizing search-driven social and blog traffic.",
             "capabilities": [
@@ -1622,7 +1622,7 @@
         {
             "slug": "clearscope",
             "name": "Clearscope",
-            "subcategory": "Social Media",
+            "subcategory": "Social and Digital Ads Media",
             "tagline": "Social Media Stack • SEO Tools",
             "description": "Content optimization platform for improving organic search relevance and topic coverage.",
             "capabilities": [
@@ -1636,7 +1636,7 @@
         {
             "slug": "seo-gpt",
             "name": "SEO GPT",
-            "subcategory": "Social Media",
+            "subcategory": "Social and Digital Ads Media",
             "tagline": "Social Media Stack • SEO Tools",
             "description": "AI-powered SEO content generator for metadata, keyword-targeted copy, and search snippets.",
             "capabilities": [
@@ -1650,7 +1650,7 @@
         {
             "slug": "rankiq",
             "name": "RankIQ",
-            "subcategory": "Social Media",
+            "subcategory": "Social and Digital Ads Media",
             "tagline": "Social Media Stack • SEO Tools",
             "description": "AI SEO toolset for discovering low-competition keywords and optimizing blog content.",
             "capabilities": [
@@ -1664,7 +1664,7 @@
         {
             "slug": "frase",
             "name": "Frase",
-            "subcategory": "Social Media",
+            "subcategory": "Social and Digital Ads Media",
             "tagline": "Social Media Stack • SEO Tools",
             "description": "AI SEO research and writing assistant for content briefs and SERP-aligned articles.",
             "capabilities": [
@@ -1678,7 +1678,7 @@
         {
             "slug": "durable",
             "name": "Durable",
-            "subcategory": "Social Media",
+            "subcategory": "Social and Digital Ads Media",
             "tagline": "Social Media Stack • Startup Tools",
             "description": "AI website builder and business launch platform for solopreneurs and small teams.",
             "capabilities": [
@@ -1692,7 +1692,7 @@
         {
             "slug": "10web",
             "name": "10Web",
-            "subcategory": "Social Media",
+            "subcategory": "Social and Digital Ads Media",
             "tagline": "Social Media Stack • Startup Tools",
             "description": "AI-powered WordPress website builder, hosting, and page speed optimization platform.",
             "capabilities": [
@@ -1706,7 +1706,7 @@
         {
             "slug": "zyro-ai",
             "name": "Zyro AI",
-            "subcategory": "Social Media",
+            "subcategory": "Social and Digital Ads Media",
             "tagline": "Social Media Stack • Startup Tools",
             "description": "AI website builder with branding, heatmap, and content generation tools for startups.",
             "capabilities": [
@@ -1720,7 +1720,7 @@
         {
             "slug": "mixo-io",
             "name": "Mixo.io",
-            "subcategory": "Social Media",
+            "subcategory": "Social and Digital Ads Media",
             "tagline": "Social Media Stack • Startup Tools",
             "description": "AI landing page generator for rapidly launching and validating startup ideas.",
             "capabilities": [
@@ -1734,7 +1734,7 @@
         {
             "slug": "pitchbob-io",
             "name": "PitchBob.io",
-            "subcategory": "Social Media",
+            "subcategory": "Social and Digital Ads Media",
             "tagline": "Social Media Stack • Startup Tools",
             "description": "AI startup pitch deck and business plan co-pilot for founders.",
             "capabilities": [
@@ -1748,7 +1748,7 @@
         {
             "slug": "motion",
             "name": "Motion",
-            "subcategory": "Social Media",
+            "subcategory": "Social and Digital Ads Media",
             "tagline": "Social Media Stack • Productive Tools",
             "description": "AI calendar and task scheduler that automatically time-blocks daily work.",
             "capabilities": [
@@ -1762,7 +1762,7 @@
         {
             "slug": "clickup-ai",
             "name": "ClickUp AI",
-            "subcategory": "Social Media",
+            "subcategory": "Social and Digital Ads Media",
             "tagline": "Social Media Stack • Productive Tools",
             "description": "AI project management assistant for summarizing threads, generating tasks, and drafting docs.",
             "capabilities": [
@@ -1776,7 +1776,7 @@
         {
             "slug": "taskade-ai",
             "name": "Taskade AI",
-            "subcategory": "Social Media",
+            "subcategory": "Social and Digital Ads Media",
             "tagline": "Social Media Stack • Productive Tools",
             "description": "Collaborative AI workspace with autonomous agents, mind maps, and task workflows.",
             "capabilities": [
@@ -1790,7 +1790,7 @@
         {
             "slug": "otter-ai",
             "name": "Otter.ai",
-            "subcategory": "Social Media",
+            "subcategory": "Social and Digital Ads Media",
             "tagline": "Social Media Stack • Productive Tools",
             "description": "AI meeting assistant for real-time transcription, summaries, and action items.",
             "capabilities": [
@@ -1804,7 +1804,7 @@
         {
             "slug": "looka",
             "name": "Looka",
-            "subcategory": "Social Media",
+            "subcategory": "Social and Digital Ads Media",
             "tagline": "Social Media Stack • Logo Generator Tools",
             "description": "AI logo maker and brand identity kit generator for social profiles and businesses.",
             "capabilities": [
@@ -1818,7 +1818,7 @@
         {
             "slug": "brandmark",
             "name": "Brandmark",
-            "subcategory": "Social Media",
+            "subcategory": "Social and Digital Ads Media",
             "tagline": "Social Media Stack • Logo Generator Tools",
             "description": "AI logo and brand design generator creating scalable vector marks and color palettes.",
             "capabilities": [
@@ -1832,7 +1832,7 @@
         {
             "slug": "zoviz",
             "name": "Zoviz",
-            "subcategory": "Social Media",
+            "subcategory": "Social and Digital Ads Media",
             "tagline": "Social Media Stack • Logo Generator Tools",
             "description": "AI logo and brand kit platform for creating icons, social assets, and guidelines.",
             "capabilities": [
@@ -1846,7 +1846,7 @@
         {
             "slug": "logoai",
             "name": "LogoAI",
-            "subcategory": "Social Media",
+            "subcategory": "Social and Digital Ads Media",
             "tagline": "Social Media Stack • Logo Generator Tools",
             "description": "Automated AI logo design and brand identity builder for startups and creators.",
             "capabilities": [
@@ -1860,7 +1860,7 @@
         {
             "slug": "designs-ai",
             "name": "Designs.ai",
-            "subcategory": "Social Media",
+            "subcategory": "Social and Digital Ads Media",
             "tagline": "Social Media Stack • Logo Generator Tools",
             "description": "Creative AI suite for logos, social graphics, videos, and voiceovers.",
             "capabilities": [
@@ -1874,7 +1874,7 @@
         {
             "slug": "pictory-ai",
             "name": "Pictory AI",
-            "subcategory": "Social Media",
+            "subcategory": "Social and Digital Ads Media",
             "tagline": "Social Media Stack • Video Generator Tools",
             "description": "AI video generator that turns scripts and blog posts into short-form social videos.",
             "capabilities": [
@@ -1888,7 +1888,7 @@
         {
             "slug": "invideo-ai",
             "name": "InVideo AI",
-            "subcategory": "Social Media",
+            "subcategory": "Social and Digital Ads Media",
             "tagline": "Social Media Stack • Video Generator Tools",
             "description": "Text-to-video AI platform for generating scripted, voiced social media reels and explainers.",
             "capabilities": [
@@ -1902,7 +1902,7 @@
         {
             "slug": "synthesia",
             "name": "Synthesia",
-            "subcategory": "Social Media",
+            "subcategory": "Social and Digital Ads Media",
             "tagline": "Social Media Stack • Video Generator Tools",
             "description": "AI avatar video platform for creating studio-quality presenter videos from text.",
             "capabilities": [
@@ -1916,7 +1916,7 @@
         {
             "slug": "runway",
             "name": "Runway",
-            "subcategory": "Social Media",
+            "subcategory": "Social and Digital Ads Media",
             "tagline": "Social Media Stack • Video Generator Tools",
             "description": "Generative AI video creation and editing suite for visual storytelling and effects.",
             "capabilities": [
@@ -1930,7 +1930,7 @@
         {
             "slug": "colossyan",
             "name": "Colossyan",
-            "subcategory": "Social Media",
+            "subcategory": "Social and Digital Ads Media",
             "tagline": "Social Media Stack • Video Generator Tools",
             "description": "AI video creation platform with digital presenters for training and social explainers.",
             "capabilities": [
@@ -2644,7 +2644,7 @@
         {
             "slug": "canva-ai",
             "name": "Canva AI",
-            "subcategory": "Social Media",
+            "subcategory": "Social and Digital Ads Media",
             "tagline": "Social & Digital Marketing • AI Graphics",
             "description": "AI-powered design suite for generating social posts, ad creatives, and brand templates.",
             "capabilities": [
@@ -2658,7 +2658,7 @@
         {
             "slug": "midjourney",
             "name": "Midjourney",
-            "subcategory": "Social Media",
+            "subcategory": "Social and Digital Ads Media",
             "tagline": "Social & Digital Marketing • AI Graphics",
             "description": "Generative AI image studio for producing high-craft visual concepts, ad creatives, and branding assets.",
             "capabilities": [
@@ -2672,7 +2672,7 @@
         {
             "slug": "capcut",
             "name": "CapCut",
-            "subcategory": "Social Media",
+            "subcategory": "Social and Digital Ads Media",
             "tagline": "Social & Digital Marketing • AI Video Creation & Editing",
             "description": "AI video editor for short-form reels, auto-captions, UGC ads, and social templates.",
             "capabilities": [
@@ -2686,7 +2686,7 @@
         {
             "slug": "veo",
             "name": "Veo",
-            "subcategory": "Social Media",
+            "subcategory": "Social and Digital Ads Media",
             "tagline": "Social & Digital Marketing • AI Video Creation & Editing",
             "description": "Google DeepMind generative video model for creating high-definition social and ad video clips.",
             "capabilities": [
@@ -2700,7 +2700,7 @@
         {
             "slug": "kling",
             "name": "Kling",
-            "subcategory": "Social Media",
+            "subcategory": "Social and Digital Ads Media",
             "tagline": "Social & Digital Marketing • AI Video Creation & Editing",
             "description": "Generative AI video platform for realistic motion clips and short-form video ads.",
             "capabilities": [
@@ -2714,7 +2714,7 @@
         {
             "slug": "heygen",
             "name": "HeyGen",
-            "subcategory": "Social Media",
+            "subcategory": "Social and Digital Ads Media",
             "tagline": "Social & Digital Marketing • AI Video Creation & Editing",
             "description": "AI avatar and video localization platform for scalable UGC-style presenter videos and reels.",
             "capabilities": [
@@ -2728,7 +2728,7 @@
         {
             "slug": "meta-ads-manager",
             "name": "Meta Ads Manager",
-            "subcategory": "Social Media",
+            "subcategory": "Social and Digital Ads Media",
             "tagline": "Social & Digital Marketing • Meta Ads",
             "description": "Campaign management platform for running, targeting, and optimizing Facebook and Instagram ads.",
             "capabilities": [
@@ -2742,7 +2742,7 @@
         {
             "slug": "meta-pixel",
             "name": "Meta Pixel",
-            "subcategory": "Social Media",
+            "subcategory": "Social and Digital Ads Media",
             "tagline": "Social & Digital Marketing • Meta Ads",
             "description": "Conversion tracking and audience retargeting snippet for measuring Meta ad performance.",
             "capabilities": [
@@ -2756,7 +2756,7 @@
         {
             "slug": "meta-ai",
             "name": "Meta AI",
-            "subcategory": "Social Media",
+            "subcategory": "Social and Digital Ads Media",
             "tagline": "Social & Digital Marketing • Meta Ads",
             "description": "Meta's AI assistant and creative optimization layer for ad variations, copy, and audience targeting.",
             "capabilities": [
@@ -2770,7 +2770,7 @@
         {
             "slug": "meta-ads-library",
             "name": "Meta Ads Library",
-            "subcategory": "Social Media",
+            "subcategory": "Social and Digital Ads Media",
             "tagline": "Social & Digital Marketing • Meta Ads",
             "description": "Public ad transparency archive for researching competitor Facebook and Instagram ad creatives.",
             "capabilities": [
@@ -2784,7 +2784,7 @@
         {
             "slug": "ahrefs",
             "name": "Ahrefs",
-            "subcategory": "Social Media",
+            "subcategory": "Social and Digital Ads Media",
             "tagline": "Social & Digital Marketing • SEO + AEO",
             "description": "SEO intelligence suite for keyword research, backlink audits, and organic traffic growth.",
             "capabilities": [
@@ -2798,7 +2798,7 @@
         {
             "slug": "google-search-console",
             "name": "Google Search Console",
-            "subcategory": "Social Media",
+            "subcategory": "Social and Digital Ads Media",
             "tagline": "Social & Digital Marketing • SEO + AEO",
             "description": "Free Google tool for monitoring search indexing, impressions, clicks, and technical SEO health.",
             "capabilities": [
@@ -2812,7 +2812,7 @@
         {
             "slug": "semrush",
             "name": "Semrush",
-            "subcategory": "Social Media",
+            "subcategory": "Social and Digital Ads Media",
             "tagline": "Social & Digital Marketing • SEO + AEO",
             "description": "All-in-one digital marketing and SEO platform for keyword tracking, site audits, and competitive research.",
             "capabilities": [
@@ -2826,7 +2826,7 @@
         {
             "slug": "perplexity",
             "name": "Perplexity",
-            "subcategory": "Social Media",
+            "subcategory": "Social and Digital Ads Media",
             "tagline": "Social & Digital Marketing • SEO + AEO",
             "description": "AI answer engine used for research and Answer Engine Optimization (AEO) visibility tracking.",
             "capabilities": [
@@ -2840,7 +2840,7 @@
         {
             "slug": "gohighlevel",
             "name": "GoHighLevel",
-            "subcategory": "Social Media",
+            "subcategory": "Social and Digital Ads Media",
             "tagline": "Social & Digital Marketing • Marketing Automation & Funnels",
             "description": "All-in-one agency CRM, funnel builder, and multi-channel marketing automation platform.",
             "capabilities": [
@@ -2854,7 +2854,7 @@
         {
             "slug": "framer",
             "name": "Framer",
-            "subcategory": "Social Media",
+            "subcategory": "Social and Digital Ads Media",
             "tagline": "Social & Digital Marketing • Funnel & Landing Pages",
             "description": "Interactive web design and publishing platform with AI layout generation for high-converting landing pages.",
             "capabilities": [
@@ -2868,7 +2868,7 @@
         {
             "slug": "wordpress",
             "name": "WordPress",
-            "subcategory": "Social Media",
+            "subcategory": "Social and Digital Ads Media",
             "tagline": "Social & Digital Marketing • Funnel & Landing Pages",
             "description": "Flexible CMS and website platform powering content marketing blogs, funnels, and landing pages.",
             "capabilities": [
@@ -2882,7 +2882,7 @@
         {
             "slug": "unbounce",
             "name": "Unbounce",
-            "subcategory": "Social Media",
+            "subcategory": "Social and Digital Ads Media",
             "tagline": "Social & Digital Marketing • Funnel & Landing Pages",
             "description": "AI-assisted landing page builder with Smart Traffic optimization and A/B testing.",
             "capabilities": [
@@ -2896,7 +2896,7 @@
         {
             "slug": "manychat",
             "name": "ManyChat",
-            "subcategory": "Social Media",
+            "subcategory": "Social and Digital Ads Media",
             "tagline": "Social & Digital Marketing • AI Chatbots & Messaging",
             "description": "Chat marketing automation platform for Instagram DMs, WhatsApp, Facebook Messenger, and SMS.",
             "capabilities": [
@@ -2910,7 +2910,7 @@
         {
             "slug": "whatsapp-api",
             "name": "WhatsApp API",
-            "subcategory": "Social Media",
+            "subcategory": "Social and Digital Ads Media",
             "tagline": "Social & Digital Marketing • AI Chatbots & Messaging",
             "description": "Official WhatsApp Business API for automated customer support, lead nurturing, and broadcast flows.",
             "capabilities": [
@@ -2924,7 +2924,7 @@
         {
             "slug": "mailchimp",
             "name": "Mailchimp",
-            "subcategory": "Social Media",
+            "subcategory": "Social and Digital Ads Media",
             "tagline": "Social & Digital Marketing • Email Marketing",
             "description": "Email marketing and lifecycle automation platform for newsletters, segments, and retention campaigns.",
             "capabilities": [
@@ -2938,7 +2938,7 @@
         {
             "slug": "google-ads",
             "name": "Google Ads",
-            "subcategory": "Social Media",
+            "subcategory": "Social and Digital Ads Media",
             "tagline": "Social & Digital Marketing • Google Ads & Performance",
             "description": "Search, Shopping, Display, and YouTube advertising platform for high-intent customer acquisition.",
             "capabilities": [
@@ -2952,7 +2952,7 @@
         {
             "slug": "ga4",
             "name": "GA4",
-            "subcategory": "Social Media",
+            "subcategory": "Social and Digital Ads Media",
             "tagline": "Social & Digital Marketing • Google Ads & Performance",
             "description": "Google Analytics 4 event-based analytics platform for tracking conversions and attribution.",
             "capabilities": [
@@ -2966,7 +2966,7 @@
         {
             "slug": "google-tag-manager",
             "name": "Google Tag Manager",
-            "subcategory": "Social Media",
+            "subcategory": "Social and Digital Ads Media",
             "tagline": "Social & Digital Marketing • Google Ads & Performance",
             "description": "Tag management system for deploying ad pixels, analytics events, and conversion tracking without code changes.",
             "capabilities": [
@@ -2980,7 +2980,7 @@
         {
             "slug": "google-merchant-center",
             "name": "Google Merchant Center",
-            "subcategory": "Social Media",
+            "subcategory": "Social and Digital Ads Media",
             "tagline": "Social & Digital Marketing • Google Ads & Performance",
             "description": "Product feed management platform for running Google Shopping campaigns and free product listings.",
             "capabilities": [
@@ -3792,7 +3792,7 @@
         {
             "slug": "youtube-ads",
             "name": "YouTube Ads",
-            "subcategory": "Social Media",
+            "subcategory": "Social and Digital Ads Media",
             "tagline": "Performance Marketing • Advertising",
             "description": "Drive awareness and conversions with video ads before, during, or after YouTube content.",
             "capabilities": [
@@ -3806,7 +3806,7 @@
         {
             "slug": "linkedin-ads",
             "name": "LinkedIn Ads",
-            "subcategory": "Social Media",
+            "subcategory": "Social and Digital Ads Media",
             "tagline": "Performance Marketing • Advertising",
             "description": "Target professionals and decision-makers with B2B-focused ad campaigns.",
             "capabilities": [
@@ -3820,7 +3820,7 @@
         {
             "slug": "tiktok-ads",
             "name": "TikTok Ads",
-            "subcategory": "Social Media",
+            "subcategory": "Social and Digital Ads Media",
             "tagline": "Performance Marketing • Advertising",
             "description": "Reach highly engaged audiences with short-form video ads that convert.",
             "capabilities": [
@@ -3834,7 +3834,7 @@
         {
             "slug": "microsoft-ads",
             "name": "Microsoft Ads",
-            "subcategory": "Social Media",
+            "subcategory": "Social and Digital Ads Media",
             "tagline": "Performance Marketing • Advertising",
             "description": "Advertise on Bing, Yahoo, and Microsoft properties with cost-effective search and audience reach.",
             "capabilities": [
@@ -3848,7 +3848,7 @@
         {
             "slug": "conversion-api",
             "name": "Conversion API",
-            "subcategory": "Social Media",
+            "subcategory": "Social and Digital Ads Media",
             "tagline": "Performance Marketing • Tracking",
             "description": "Improve data accuracy by sending server-side conversion events directly to ad platforms.",
             "capabilities": [
@@ -3862,7 +3862,7 @@
         {
             "slug": "threads",
             "name": "Threads",
-            "subcategory": "Social Media",
+            "subcategory": "Social and Digital Ads Media",
             "tagline": "Performance Marketing • Social Advertising",
             "description": "Build brand awareness and engage niche audiences with authentic social conversations and ads.",
             "capabilities": [
@@ -3876,7 +3876,7 @@
         {
             "slug": "snapchat-ads",
             "name": "Snapchat Ads",
-            "subcategory": "Social Media",
+            "subcategory": "Social and Digital Ads Media",
             "tagline": "Performance Marketing • Advertising",
             "description": "Reach younger mobile-first audiences with immersive full-screen AR and video ads.",
             "capabilities": [
@@ -3890,7 +3890,7 @@
         {
             "slug": "pinterest-ads",
             "name": "Pinterest Ads",
-            "subcategory": "Social Media",
+            "subcategory": "Social and Digital Ads Media",
             "tagline": "Performance Marketing • Advertising",
             "description": "Inspire and convert high-intent shoppers with visual discovery ads on Pinterest.",
             "capabilities": [
@@ -3904,7 +3904,7 @@
         {
             "slug": "shopify",
             "name": "Shopify",
-            "subcategory": "Social Media",
+            "subcategory": "Social and Digital Ads Media",
             "tagline": "Performance Marketing • E-commerce",
             "description": "Create, manage, and scale online stores with marketing, social commerce, and analytics integrations.",
             "capabilities": [
@@ -3918,7 +3918,7 @@
         {
             "slug": "hubspot",
             "name": "HubSpot",
-            "subcategory": "Social Media",
+            "subcategory": "Social and Digital Ads Media",
             "tagline": "Performance Marketing • CRM & Automation",
             "description": "CRM, lead management, and full-funnel marketing automation platform.",
             "capabilities": [
@@ -3932,7 +3932,7 @@
         {
             "slug": "supermetrics",
             "name": "Supermetrics",
-            "subcategory": "Social Media",
+            "subcategory": "Social and Digital Ads Media",
             "tagline": "Performance Marketing • Reporting",
             "description": "Pull marketing data from multiple ad and social platforms to build automated reports.",
             "capabilities": [
@@ -3946,7 +3946,7 @@
         {
             "slug": "looker-studio",
             "name": "Looker Studio",
-            "subcategory": "Social Media",
+            "subcategory": "Social and Digital Ads Media",
             "tagline": "Performance Marketing • Reporting",
             "description": "Visualize marketing data, create interactive dashboards, and share actionable insights.",
             "capabilities": [
