@@ -3606,6 +3606,188 @@
             ],
             "pricing": "Open Source / Cloud",
             "license": "Apache-2.0"
+        },
+        {
+            "slug": "anthropic-mcp",
+            "name": "Anthropic MCP",
+            "subcategory": "AI Agents & MCP",
+            "tagline": "Anthropic Model Context Protocol",
+            "description": "Official Anthropic specification, reference servers, and Claude MCP integrations for connecting AI to external tools.",
+            "capabilities": [
+                "MCP Protocol",
+                "Reference Servers",
+                "Claude Integration"
+            ],
+            "pricing": "Open Source",
+            "license": "MIT"
+        },
+        {
+            "slug": "openai-mcp",
+            "name": "OpenAI MCP",
+            "subcategory": "AI Agents & MCP",
+            "tagline": "OpenAI Model Context Protocol Support",
+            "description": "OpenAI Agents SDK and Responses API support for connecting to remote and local MCP tool servers.",
+            "capabilities": [
+                "Remote MCP",
+                "Agents SDK",
+                "Tool Calling"
+            ],
+            "pricing": "Open Source / API",
+            "license": "MIT"
+        },
+        {
+            "slug": "cloudflare-mcp",
+            "name": "Cloudflare MCP",
+            "subcategory": "AI Agents & MCP",
+            "tagline": "Remote Edge MCP Servers on Workers",
+            "description": "Serverless remote MCP servers hosted on Cloudflare Workers with built-in OAuth and global edge routing.",
+            "capabilities": [
+                "Remote MCP",
+                "Cloudflare Workers",
+                "OAuth"
+            ],
+            "pricing": "Freemium / Cloud",
+            "license": "MIT"
+        },
+        {
+            "slug": "composio-mcp",
+            "name": "Composio MCP",
+            "subcategory": "AI Agents & MCP",
+            "tagline": "Managed 250+ App MCP Servers",
+            "description": "Managed MCP server platform providing pre-authenticated tool integrations for GitHub, Slack, Linear, and SaaS apps.",
+            "capabilities": [
+                "250+ Integrations",
+                "Managed Auth",
+                "MCP Gateway"
+            ],
+            "pricing": "Freemium / Cloud",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "zapier-mcp",
+            "name": "Zapier MCP",
+            "subcategory": "AI Agents & MCP",
+            "tagline": "8,000+ App Actions via MCP",
+            "description": "Managed MCP endpoint exposing Zapier's 8,000+ app actions directly to AI agents and IDEs.",
+            "capabilities": [
+                "8000+ Apps",
+                "Managed Auth",
+                "Workflow Actions"
+            ],
+            "pricing": "Freemium / Paid",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "mastra",
+            "name": "Mastra",
+            "subcategory": "Agent Frameworks",
+            "tagline": "TypeScript AI Agent Framework",
+            "description": "Open-source TypeScript agent framework by the Gatsby team with workflows, RAG, evals, and memory.",
+            "capabilities": [
+                "TypeScript",
+                "Workflows",
+                "Evals & Memory"
+            ],
+            "pricing": "Open Source",
+            "license": "Apache 2.0"
+        },
+        {
+            "slug": "agno",
+            "name": "Agno",
+            "subcategory": "Agent Frameworks",
+            "tagline": "Lightweight Multi-Agent Python Framework",
+            "description": "Fast, model-agnostic Python framework (formerly Phidata) for building multimodal agents with memory and tools.",
+            "capabilities": [
+                "Fast Runtime",
+                "Multi-Agent",
+                "Memory & Tools"
+            ],
+            "pricing": "Open Source",
+            "license": "MPL 2.0"
+        },
+        {
+            "slug": "jina-ai",
+            "name": "Jina AI",
+            "subcategory": "Embeddings",
+            "tagline": "Multimodal & Long-Context Embeddings",
+            "description": "High-accuracy multimodal embeddings (jina-embeddings-v3), rerankers, and Reader API for web-to-markdown RAG.",
+            "capabilities": [
+                "Long Context",
+                "Multimodal",
+                "Reranker"
+            ],
+            "pricing": "Open Weights / API",
+            "license": "Apache 2.0"
+        },
+        {
+            "slug": "hiddenlayer",
+            "name": "HiddenLayer",
+            "subcategory": "Security & Guardrails",
+            "tagline": "AI Model & Runtime Threat Detection",
+            "description": "Enterprise AI security platform protecting ML models and LLMs from adversarial attacks, tampering, and exfiltration.",
+            "capabilities": [
+                "Adversarial Defense",
+                "Model Scanning",
+                "Runtime Security"
+            ],
+            "pricing": "Enterprise",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "robust-intelligence",
+            "name": "Robust Intelligence",
+            "subcategory": "Security & Guardrails",
+            "tagline": "AI Firewall & Red Teaming",
+            "description": "Cisco-backed AI validation and firewall platform for automated red teaming and real-time guardrail enforcement.",
+            "capabilities": [
+                "AI Firewall",
+                "Automated Red Teaming",
+                "Compliance"
+            ],
+            "pricing": "Enterprise",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "langmem",
+            "name": "LangMem",
+            "subcategory": "Memory & Knowledge Graphs",
+            "tagline": "LangChain Long-Term Agent Memory SDK",
+            "description": "SDK for managing semantic, episodic, and procedural long-term memory in LangGraph and LLM agents.",
+            "capabilities": [
+                "Semantic Memory",
+                "Episodic Memory",
+                "Prompt Optimization"
+            ],
+            "pricing": "Open Source",
+            "license": "MIT"
+        },
+        {
+            "slug": "cognee",
+            "name": "Cognee",
+            "subcategory": "Memory & Knowledge Graphs",
+            "tagline": "ECL Pipeline Knowledge Graph Memory",
+            "description": "Open-source memory engine transforming raw documents into interconnected knowledge graphs and vector stores for AI agents.",
+            "capabilities": [
+                "Knowledge Graphs",
+                "Graph + Vector",
+                "ECL Pipelines"
+            ],
+            "pricing": "Open Source",
+            "license": "Apache 2.0"
+        },
+        {
+            "slug": "activepieces",
+            "name": "Activepieces",
+            "subcategory": "Workflows & Channels",
+            "tagline": "Open-Source No-Code AI Automation",
+            "description": "Open-source workflow automation platform with AI pieces, human-in-the-loop approvals, and self-hosting.",
+            "capabilities": [
+                "Open Source",
+                "AI Pieces",
+                "Self-Hostable"
+            ],
+            "pricing": "Open Source / Cloud",
+            "license": "MIT"
         }
     ]
 }
