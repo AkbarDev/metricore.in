@@ -834,6 +834,706 @@
             ],
             "pricing": "Ecosystem",
             "license": "Ecosystem"
+        },
+        {
+            "slug": "technical-seo-auditor",
+            "name": "Technical SEO Auditor",
+            "subcategory": "SEO Agents",
+            "tagline": "B2B AI SEO Agent • Technical SEO",
+            "description": "Audits crawlability, indexation, site health, and technical SEO issues across B2B websites.",
+            "capabilities": [
+                "Technical SEO",
+                "B2B SEO",
+                "Autonomous Agent"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "crawl-budget-optimizer",
+            "name": "Crawl Budget Optimizer",
+            "subcategory": "SEO Agents",
+            "tagline": "B2B AI SEO Agent • Technical SEO",
+            "description": "Analyzes bot crawl logs and URL parameters to maximize search engine crawl efficiency.",
+            "capabilities": [
+                "Technical SEO",
+                "B2B SEO",
+                "Autonomous Agent"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "indexation-checker",
+            "name": "Indexation Checker",
+            "subcategory": "SEO Agents",
+            "tagline": "B2B AI SEO Agent • Technical SEO",
+            "description": "Monitors indexed pages, noindex directives, and coverage anomalies in search engines.",
+            "capabilities": [
+                "Technical SEO",
+                "B2B SEO",
+                "Autonomous Agent"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "site-architecture-planner",
+            "name": "Site Architecture Planner",
+            "subcategory": "SEO Agents",
+            "tagline": "B2B AI SEO Agent • Technical SEO",
+            "description": "Designs shallow, logical URL hierarchies and topic hub structures for B2B sites.",
+            "capabilities": [
+                "Technical SEO",
+                "B2B SEO",
+                "Autonomous Agent"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "internal-linking-strategist",
+            "name": "Internal Linking Strategist",
+            "subcategory": "SEO Agents",
+            "tagline": "B2B AI SEO Agent • Technical SEO",
+            "description": "Identifies high-authority internal link opportunities and fixes orphan pages.",
+            "capabilities": [
+                "Technical SEO",
+                "B2B SEO",
+                "Autonomous Agent"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "page-speed-analyzer",
+            "name": "Page Speed Analyzer",
+            "subcategory": "SEO Agents",
+            "tagline": "B2B AI SEO Agent • Technical SEO",
+            "description": "Diagnoses render-blocking assets, payload sizes, and server latency affecting load speed.",
+            "capabilities": [
+                "Technical SEO",
+                "B2B SEO",
+                "Autonomous Agent"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "core-web-vitals-agent",
+            "name": "Core Web Vitals Agent",
+            "subcategory": "SEO Agents",
+            "tagline": "B2B AI SEO Agent • Technical SEO",
+            "description": "Tracks LCP, INP, and CLS metrics and recommends targeted front-end optimizations.",
+            "capabilities": [
+                "Technical SEO",
+                "B2B SEO",
+                "Autonomous Agent"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "redirect-fixer",
+            "name": "Redirect Fixer",
+            "subcategory": "SEO Agents",
+            "tagline": "B2B AI SEO Agent • Technical SEO",
+            "description": "Detects redirect chains, loops, and broken 301/302 mappings for clean link equity.",
+            "capabilities": [
+                "Technical SEO",
+                "B2B SEO",
+                "Autonomous Agent"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "xml-sitemap-builder",
+            "name": "XML Sitemap Builder",
+            "subcategory": "SEO Agents",
+            "tagline": "B2B AI SEO Agent • Technical SEO",
+            "description": "Generates, validates, and segments clean XML sitemaps for large B2B sites.",
+            "capabilities": [
+                "Technical SEO",
+                "B2B SEO",
+                "Autonomous Agent"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "schema-markup-agent",
+            "name": "Schema Markup Agent",
+            "subcategory": "SEO Agents",
+            "tagline": "B2B AI SEO Agent • Technical SEO",
+            "description": "Creates and validates JSON-LD structured data for products, FAQs, articles, and organizations.",
+            "capabilities": [
+                "Technical SEO",
+                "B2B SEO",
+                "Autonomous Agent"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "log-file-analyzer",
+            "name": "Log File Analyzer",
+            "subcategory": "SEO Agents",
+            "tagline": "B2B AI SEO Agent • Technical SEO",
+            "description": "Parses server access logs to uncover search bot behavior, errors, and crawl traps.",
+            "capabilities": [
+                "Technical SEO",
+                "B2B SEO",
+                "Autonomous Agent"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "canonical-tag-reviewer",
+            "name": "Canonical Tag Reviewer",
+            "subcategory": "SEO Agents",
+            "tagline": "B2B AI SEO Agent • Technical SEO",
+            "description": "Verifies rel=canonical tags to prevent duplicate content dilution across URLs.",
+            "capabilities": [
+                "Technical SEO",
+                "B2B SEO",
+                "Autonomous Agent"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "hreflang-validator",
+            "name": "hreflang Validator",
+            "subcategory": "SEO Agents",
+            "tagline": "B2B AI SEO Agent • Technical SEO",
+            "description": "Audits international hreflang annotations and regional language targeting.",
+            "capabilities": [
+                "Technical SEO",
+                "B2B SEO",
+                "Autonomous Agent"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "mobile-seo-checker",
+            "name": "Mobile SEO Checker",
+            "subcategory": "SEO Agents",
+            "tagline": "B2B AI SEO Agent • Technical SEO",
+            "description": "Evaluates mobile usability, viewport rendering, and mobile-first indexing readiness.",
+            "capabilities": [
+                "Technical SEO",
+                "B2B SEO",
+                "Autonomous Agent"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "robots-txt-optimizer",
+            "name": "Robots.txt Optimizer",
+            "subcategory": "SEO Agents",
+            "tagline": "B2B AI SEO Agent • Technical SEO",
+            "description": "Reviews and refines robots.txt directives to control crawler access safely.",
+            "capabilities": [
+                "Technical SEO",
+                "B2B SEO",
+                "Autonomous Agent"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "seo-brief-builder",
+            "name": "SEO Brief Builder",
+            "subcategory": "SEO Agents",
+            "tagline": "B2B AI SEO Agent • Keyword & Intent SEO",
+            "description": "Produces structured content briefs with target keywords, headings, and competitor benchmarks.",
+            "capabilities": [
+                "Keyword & Intent SEO",
+                "B2B SEO",
+                "Autonomous Agent"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "keyword-research-agent",
+            "name": "Keyword Research Agent",
+            "subcategory": "SEO Agents",
+            "tagline": "B2B AI SEO Agent • Keyword & Intent SEO",
+            "description": "Discovers high-intent B2B keywords, search volumes, and long-tail opportunities.",
+            "capabilities": [
+                "Keyword & Intent SEO",
+                "B2B SEO",
+                "Autonomous Agent"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "keyword-clustering-agent",
+            "name": "Keyword Clustering Agent",
+            "subcategory": "SEO Agents",
+            "tagline": "B2B AI SEO Agent • Keyword & Intent SEO",
+            "description": "Groups semantically related keywords into unified page-level topic clusters.",
+            "capabilities": [
+                "Keyword & Intent SEO",
+                "B2B SEO",
+                "Autonomous Agent"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "search-intent-mapper",
+            "name": "Search Intent Mapper",
+            "subcategory": "SEO Agents",
+            "tagline": "B2B AI SEO Agent • Keyword & Intent SEO",
+            "description": "Classifies queries by informational, commercial, and transactional intent for funnel alignment.",
+            "capabilities": [
+                "Keyword & Intent SEO",
+                "B2B SEO",
+                "Autonomous Agent"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "serp-analyzer",
+            "name": "SERP Analyzer",
+            "subcategory": "SEO Agents",
+            "tagline": "B2B AI SEO Agent • Keyword & Intent SEO",
+            "description": "Evaluates top-ranking search results, SERP features, and ranking difficulty.",
+            "capabilities": [
+                "Keyword & Intent SEO",
+                "B2B SEO",
+                "Autonomous Agent"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "competitor-gap-analyst",
+            "name": "Competitor Gap Analyst",
+            "subcategory": "SEO Agents",
+            "tagline": "B2B AI SEO Agent • Keyword & Intent SEO",
+            "description": "Uncovers high-value keywords and topics where B2B competitors rank and you do not.",
+            "capabilities": [
+                "Keyword & Intent SEO",
+                "B2B SEO",
+                "Autonomous Agent"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "topic-authority-planner",
+            "name": "Topic Authority Planner",
+            "subcategory": "SEO Agents",
+            "tagline": "B2B AI SEO Agent • Keyword & Intent SEO",
+            "description": "Plans pillar-and-cluster roadmaps to build domain-level topical authority.",
+            "capabilities": [
+                "Keyword & Intent SEO",
+                "B2B SEO",
+                "Autonomous Agent"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "content-gap-finder",
+            "name": "Content Gap Finder",
+            "subcategory": "SEO Agents",
+            "tagline": "B2B AI SEO Agent • On-Page & Content SEO",
+            "description": "Identifies missing subtopics, questions, and depth gaps in existing or planned content.",
+            "capabilities": [
+                "On-Page & Content SEO",
+                "B2B SEO",
+                "Autonomous Agent"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "content-optimizer",
+            "name": "Content Optimizer",
+            "subcategory": "SEO Agents",
+            "tagline": "B2B AI SEO Agent • On-Page & Content SEO",
+            "description": "Scores and refines drafts for semantic coverage, readability, and target keyword usage.",
+            "capabilities": [
+                "On-Page & Content SEO",
+                "B2B SEO",
+                "Autonomous Agent"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "on-page-seo-agent",
+            "name": "On-Page SEO Agent",
+            "subcategory": "SEO Agents",
+            "tagline": "B2B AI SEO Agent • On-Page & Content SEO",
+            "description": "Audits page-level SEO elements including headings, URLs, alt text, and internal links.",
+            "capabilities": [
+                "On-Page & Content SEO",
+                "B2B SEO",
+                "Autonomous Agent"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "title-and-meta-optimizer",
+            "name": "Title & Meta Optimizer",
+            "subcategory": "SEO Agents",
+            "tagline": "B2B AI SEO Agent • On-Page & Content SEO",
+            "description": "Generates high-CTR title tags and meta descriptions within SERP pixel limits.",
+            "capabilities": [
+                "On-Page & Content SEO",
+                "B2B SEO",
+                "Autonomous Agent"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "header-structure-agent",
+            "name": "Header Structure Agent",
+            "subcategory": "SEO Agents",
+            "tagline": "B2B AI SEO Agent • On-Page & Content SEO",
+            "description": "Organizes H1-H3 heading hierarchies for scannability and semantic clarity.",
+            "capabilities": [
+                "On-Page & Content SEO",
+                "B2B SEO",
+                "Autonomous Agent"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "seo-copywriting-agent",
+            "name": "SEO Copywriting Agent",
+            "subcategory": "SEO Agents",
+            "tagline": "B2B AI SEO Agent • On-Page & Content SEO",
+            "description": "Drafts search-optimized B2B landing pages, guides, and comparison articles.",
+            "capabilities": [
+                "On-Page & Content SEO",
+                "B2B SEO",
+                "Autonomous Agent"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "faq-snippet-builder",
+            "name": "FAQ Snippet Builder",
+            "subcategory": "SEO Agents",
+            "tagline": "B2B AI SEO Agent • On-Page & Content SEO",
+            "description": "Crafts concise Q&A blocks structured to win featured snippets and FAQ rich results.",
+            "capabilities": [
+                "On-Page & Content SEO",
+                "B2B SEO",
+                "Autonomous Agent"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "entity-optimization-agent",
+            "name": "Entity Optimization Agent",
+            "subcategory": "SEO Agents",
+            "tagline": "B2B AI SEO Agent • On-Page & Content SEO",
+            "description": "Enriches content with named entities and semantic relationships for knowledge graph alignment.",
+            "capabilities": [
+                "On-Page & Content SEO",
+                "B2B SEO",
+                "Autonomous Agent"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "topical-map-builder",
+            "name": "Topical Map Builder",
+            "subcategory": "SEO Agents",
+            "tagline": "B2B AI SEO Agent • On-Page & Content SEO",
+            "description": "Maps comprehensive multi-level topic trees covering an entire B2B niche.",
+            "capabilities": [
+                "On-Page & Content SEO",
+                "B2B SEO",
+                "Autonomous Agent"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "eeat-signal-planner",
+            "name": "EEAT Signal Planner",
+            "subcategory": "SEO Agents",
+            "tagline": "B2B AI SEO Agent • On-Page & Content SEO",
+            "description": "Strengthens Experience, Expertise, Authoritativeness, and Trustworthiness signals on pages.",
+            "capabilities": [
+                "On-Page & Content SEO",
+                "B2B SEO",
+                "Autonomous Agent"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "link-prospecting-agent",
+            "name": "Link Prospecting Agent",
+            "subcategory": "SEO Agents",
+            "tagline": "B2B AI SEO Agent • Link Building & PR",
+            "description": "Finds relevant industry publications, resource pages, and authoritative outreach targets.",
+            "capabilities": [
+                "Link Building & PR",
+                "B2B SEO",
+                "Autonomous Agent"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "backlink-opportunity-finder",
+            "name": "Backlink Opportunity Finder",
+            "subcategory": "SEO Agents",
+            "tagline": "B2B AI SEO Agent • Link Building & PR",
+            "description": "Analyzes competitor backlink profiles to surface replicable high-authority link sources.",
+            "capabilities": [
+                "Link Building & PR",
+                "B2B SEO",
+                "Autonomous Agent"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "outreach-email-writer",
+            "name": "Outreach Email Writer",
+            "subcategory": "SEO Agents",
+            "tagline": "B2B AI SEO Agent • Link Building & PR",
+            "description": "Drafts personalized link-building and digital PR outreach pitches.",
+            "capabilities": [
+                "Link Building & PR",
+                "B2B SEO",
+                "Autonomous Agent"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "broken-link-builder",
+            "name": "Broken Link Builder",
+            "subcategory": "SEO Agents",
+            "tagline": "B2B AI SEO Agent • Link Building & PR",
+            "description": "Finds dead outbound links on target domains and suggests replacement resources.",
+            "capabilities": [
+                "Link Building & PR",
+                "B2B SEO",
+                "Autonomous Agent"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "digital-pr-angle-builder",
+            "name": "Digital PR Angle Builder",
+            "subcategory": "SEO Agents",
+            "tagline": "B2B AI SEO Agent • Link Building & PR",
+            "description": "Develops data-driven story angles and hooks to earn editorial press coverage.",
+            "capabilities": [
+                "Link Building & PR",
+                "B2B SEO",
+                "Autonomous Agent"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "local-seo-optimizer",
+            "name": "Local SEO Optimizer",
+            "subcategory": "SEO Agents",
+            "tagline": "B2B AI SEO Agent • Local SEO",
+            "description": "Improves local pack rankings, NAP consistency, and regional search visibility.",
+            "capabilities": [
+                "Local SEO",
+                "B2B SEO",
+                "Autonomous Agent"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "gbp-profile-manager",
+            "name": "GBP Profile Manager",
+            "subcategory": "SEO Agents",
+            "tagline": "B2B AI SEO Agent • Local SEO",
+            "description": "Optimizes Google Business Profile categories, posts, services, and attributes.",
+            "capabilities": [
+                "Local SEO",
+                "B2B SEO",
+                "Autonomous Agent"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "review-response-agent",
+            "name": "Review Response Agent",
+            "subcategory": "SEO Agents",
+            "tagline": "B2B AI SEO Agent • Local SEO",
+            "description": "Drafts timely, on-brand responses to customer reviews across local directories.",
+            "capabilities": [
+                "Local SEO",
+                "B2B SEO",
+                "Autonomous Agent"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "location-page-builder",
+            "name": "Location Page Builder",
+            "subcategory": "SEO Agents",
+            "tagline": "B2B AI SEO Agent • Local SEO",
+            "description": "Creates unique, localized landing pages for multi-location B2B service areas.",
+            "capabilities": [
+                "Local SEO",
+                "B2B SEO",
+                "Autonomous Agent"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "ai-search-visibility-auditor",
+            "name": "AI Search Visibility Auditor",
+            "subcategory": "SEO Agents",
+            "tagline": "B2B AI SEO Agent • AI Search & GEO",
+            "description": "Measures brand visibility and share of voice across AI answer engines and LLMs.",
+            "capabilities": [
+                "AI Search & GEO",
+                "B2B SEO",
+                "Autonomous Agent"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "citation-readiness-agent",
+            "name": "Citation Readiness Agent",
+            "subcategory": "SEO Agents",
+            "tagline": "B2B AI SEO Agent • AI Search & GEO",
+            "description": "Structures original data, stats, and claims so AI engines cite your brand.",
+            "capabilities": [
+                "AI Search & GEO",
+                "B2B SEO",
+                "Autonomous Agent"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "extractability-optimizer",
+            "name": "Extractability Optimizer",
+            "subcategory": "SEO Agents",
+            "tagline": "B2B AI SEO Agent • AI Search & GEO",
+            "description": "Formats key takeaways, tables, and definitions for clean LLM extraction.",
+            "capabilities": [
+                "AI Search & GEO",
+                "B2B SEO",
+                "Autonomous Agent"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "answer-engine-optimizer",
+            "name": "Answer Engine Optimizer",
+            "subcategory": "SEO Agents",
+            "tagline": "B2B AI SEO Agent • AI Search & GEO",
+            "description": "Optimizes content for Answer Engine Optimization (AEO) and generative search results.",
+            "capabilities": [
+                "AI Search & GEO",
+                "B2B SEO",
+                "Autonomous Agent"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "seo-reporting-agent",
+            "name": "SEO Reporting Agent",
+            "subcategory": "SEO Agents",
+            "tagline": "B2B AI SEO Agent • SEO Analytics & Strategy",
+            "description": "Automates executive SEO performance reports across traffic, rankings, and pipeline.",
+            "capabilities": [
+                "SEO Analytics & Strategy",
+                "B2B SEO",
+                "Autonomous Agent"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "rank-tracker-analyst",
+            "name": "Rank Tracker Analyst",
+            "subcategory": "SEO Agents",
+            "tagline": "B2B AI SEO Agent • SEO Analytics & Strategy",
+            "description": "Monitors keyword position movements, volatility, and SERP feature wins.",
+            "capabilities": [
+                "SEO Analytics & Strategy",
+                "B2B SEO",
+                "Autonomous Agent"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "organic-conversion-analyzer",
+            "name": "Organic Conversion Analyzer",
+            "subcategory": "SEO Agents",
+            "tagline": "B2B AI SEO Agent • SEO Analytics & Strategy",
+            "description": "Connects organic search landing pages to demo requests, signups, and revenue.",
+            "capabilities": [
+                "SEO Analytics & Strategy",
+                "B2B SEO",
+                "Autonomous Agent"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "seo-experiment-planner",
+            "name": "SEO Experiment Planner",
+            "subcategory": "SEO Agents",
+            "tagline": "B2B AI SEO Agent • SEO Analytics & Strategy",
+            "description": "Designs controlled SEO split tests for titles, templates, and internal linking.",
+            "capabilities": [
+                "SEO Analytics & Strategy",
+                "B2B SEO",
+                "Autonomous Agent"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "seo-strategy-lead",
+            "name": "SEO Strategy Lead",
+            "subcategory": "SEO Agents",
+            "tagline": "B2B AI SEO Agent • SEO Analytics & Strategy",
+            "description": "Synthesizes technical, content, and authority initiatives into a prioritized B2B roadmap.",
+            "capabilities": [
+                "SEO Analytics & Strategy",
+                "B2B SEO",
+                "Autonomous Agent"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
         }
     ]
 }
