@@ -1940,6 +1940,706 @@
             ],
             "pricing": "Needs verification",
             "license": "Proprietary"
+        },
+        {
+            "slug": "cohere",
+            "name": "Cohere",
+            "subcategory": "LLMs & Foundation Models",
+            "tagline": "Enterprise LLM & Embeddings",
+            "description": "Enterprise-focused foundation models (Command series), RAG rerankers, and multilingual embeddings.",
+            "capabilities": [
+                "Enterprise LLM",
+                "Rerank",
+                "Tool Calling"
+            ],
+            "pricing": "Freemium / API",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "llamaindex",
+            "name": "LlamaIndex",
+            "subcategory": "RAG & Retrieval",
+            "tagline": "Data Framework for LLM Apps",
+            "description": "Leading data framework for ingesting, indexing, and querying private data with LLMs and RAG agents.",
+            "capabilities": [
+                "Data Connectors",
+                "Indexing",
+                "Agentic RAG"
+            ],
+            "pricing": "Open Source / Cloud",
+            "license": "MIT"
+        },
+        {
+            "slug": "haystack",
+            "name": "Haystack",
+            "subcategory": "RAG & Retrieval",
+            "tagline": "End-to-End NLP & RAG Framework",
+            "description": "Modular open-source AI orchestration framework by deepset for production RAG pipelines and search.",
+            "capabilities": [
+                "Pipelines",
+                "Hybrid Search",
+                "Document Stores"
+            ],
+            "pricing": "Open Source",
+            "license": "Apache 2.0"
+        },
+        {
+            "slug": "ragflow",
+            "name": "RAGFlow",
+            "subcategory": "RAG & Retrieval",
+            "tagline": "Deep Document Understanding RAG",
+            "description": "Open-source RAG engine combining deep document parsing with grounded citations and workflow templates.",
+            "capabilities": [
+                "Deep Doc Parsing",
+                "Grounded Citations",
+                "Open Source"
+            ],
+            "pricing": "Open Source",
+            "license": "Apache 2.0"
+        },
+        {
+            "slug": "graphrag",
+            "name": "GraphRAG",
+            "subcategory": "RAG & Retrieval",
+            "tagline": "Knowledge Graph RAG",
+            "description": "Microsoft Research approach combining knowledge graphs with retrieval-augmented generation for global reasoning.",
+            "capabilities": [
+                "Knowledge Graphs",
+                "Community Summaries",
+                "Global Search"
+            ],
+            "pricing": "Open Source",
+            "license": "MIT"
+        },
+        {
+            "slug": "unstructured",
+            "name": "Unstructured",
+            "subcategory": "RAG & Retrieval",
+            "tagline": "Document ETL for LLMs",
+            "description": "Data preprocessing and partitioning toolkit that turns PDFs, HTML, and docs into clean LLM-ready chunks.",
+            "capabilities": [
+                "PDF Parsing",
+                "Chunking",
+                "ETL Connectors"
+            ],
+            "pricing": "Open Source / API",
+            "license": "Apache 2.0"
+        },
+        {
+            "slug": "embedchain",
+            "name": "EmbedChain",
+            "subcategory": "RAG & Retrieval",
+            "tagline": "RAG & Memory Framework",
+            "description": "Framework for building RAG applications and personalized LLM memory pipelines over unstructured data.",
+            "capabilities": [
+                "Auto-Chunking",
+                "Vector Sync",
+                "Easy RAG"
+            ],
+            "pricing": "Open Source",
+            "license": "Apache 2.0"
+        },
+        {
+            "slug": "openai-embeddings",
+            "name": "OpenAI Embeddings",
+            "subcategory": "Embeddings",
+            "tagline": "Dense Text Embedding API",
+            "description": "High-dimensional text embedding models (text-embedding-3-small/large) for semantic search and RAG.",
+            "capabilities": [
+                "Semantic Search",
+                "RAG",
+                "Dimension Reduction"
+            ],
+            "pricing": "API Usage",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "cohere-embed",
+            "name": "Cohere Embed",
+            "subcategory": "Embeddings",
+            "tagline": "Multilingual & Multimodal Embeddings",
+            "description": "Enterprise embedding model supporting 100+ languages, compression, and text/image retrieval.",
+            "capabilities": [
+                "Multilingual",
+                "Int8/Binary",
+                "RAG Retrieval"
+            ],
+            "pricing": "Freemium / API",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "voyage-ai",
+            "name": "Voyage AI",
+            "subcategory": "Embeddings",
+            "tagline": "Domain-Specific Embeddings & Rerankers",
+            "description": "High-accuracy retrieval embeddings and rerankers specialized for code, legal, finance, and general RAG.",
+            "capabilities": [
+                "Code Retrieval",
+                "Legal/Finance",
+                "Rerankers"
+            ],
+            "pricing": "Freemium / API",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "sentence-transformers",
+            "name": "Sentence Transformers",
+            "subcategory": "Embeddings",
+            "tagline": "Open-Source Python Embedding Library",
+            "description": "Popular Hugging Face framework for computing dense vector representations of sentences, text, and images.",
+            "capabilities": [
+                "Local Inference",
+                "Fine-Tuning",
+                "Hugging Face"
+            ],
+            "pricing": "Open Source",
+            "license": "Apache 2.0"
+        },
+        {
+            "slug": "bge",
+            "name": "BGE",
+            "subcategory": "Embeddings",
+            "tagline": "BAAI General Embedding Models",
+            "description": "High-performing open-weight embedding and reranker model family (BGE-M3, BGE-Large) for multilingual RAG.",
+            "capabilities": [
+                "Open Weights",
+                "Multilingual",
+                "Hybrid Retrieval"
+            ],
+            "pricing": "Open Source",
+            "license": "MIT"
+        },
+        {
+            "slug": "google-vertex-ai-embeddings",
+            "name": "Google Vertex AI Embeddings",
+            "subcategory": "Embeddings",
+            "tagline": "Managed Multimodal & Text Embeddings",
+            "description": "Google Cloud managed embedding APIs supporting text and multimodal retrieval at enterprise scale.",
+            "capabilities": [
+                "Vertex AI",
+                "Multimodal",
+                "Enterprise Scale"
+            ],
+            "pricing": "Cloud Usage",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "azure-openai-embeddings",
+            "name": "Azure OpenAI Embeddings",
+            "subcategory": "Embeddings",
+            "tagline": "Enterprise Cloud Embedding Service",
+            "description": "Microsoft Azure-hosted OpenAI embedding models with VNet isolation, RBAC, and enterprise compliance.",
+            "capabilities": [
+                "Azure Security",
+                "Private Endpoints",
+                "RAG"
+            ],
+            "pricing": "Cloud Usage",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "mcp-sdk",
+            "name": "MCP SDK",
+            "subcategory": "AI Agents & MCP",
+            "tagline": "Official Model Context Protocol SDK",
+            "description": "Official TypeScript, Python, and multi-language SDKs for building MCP servers and clients.",
+            "capabilities": [
+                "MCP Protocol",
+                "Tools & Resources",
+                "Prompts"
+            ],
+            "pricing": "Open Source",
+            "license": "MIT"
+        },
+        {
+            "slug": "fastmcp",
+            "name": "FastMCP",
+            "subcategory": "AI Agents & MCP",
+            "tagline": "Pythonic MCP Server Framework",
+            "description": "High-level Python framework for rapidly building, testing, and deploying Model Context Protocol servers.",
+            "capabilities": [
+                "Python Decorators",
+                "Rapid MCP",
+                "CLI Tooling"
+            ],
+            "pricing": "Open Source",
+            "license": "Apache 2.0"
+        },
+        {
+            "slug": "mcp-registry",
+            "name": "MCP Registry",
+            "subcategory": "AI Agents & MCP",
+            "tagline": "Centralized MCP Server Discovery",
+            "description": "Directory and registry for discovering, verifying, and installing Model Context Protocol servers.",
+            "capabilities": [
+                "Server Discovery",
+                "Metadata",
+                "Ecosystem"
+            ],
+            "pricing": "Open Source",
+            "license": "MIT"
+        },
+        {
+            "slug": "github-mcp-server",
+            "name": "GitHub MCP Server",
+            "subcategory": "AI Agents & MCP",
+            "tagline": "Official GitHub MCP Integration",
+            "description": "Model Context Protocol server enabling AI agents to read repos, issues, PRs, and code search on GitHub.",
+            "capabilities": [
+                "Repos & PRs",
+                "Code Search",
+                "Issue Triage"
+            ],
+            "pricing": "Open Source",
+            "license": "MIT"
+        },
+        {
+            "slug": "slack-mcp-server",
+            "name": "Slack MCP Server",
+            "subcategory": "AI Agents & MCP",
+            "tagline": "Slack Workspace MCP Integration",
+            "description": "Model Context Protocol server for reading channels, posting messages, and searching Slack threads.",
+            "capabilities": [
+                "Channel History",
+                "Messaging",
+                "Thread Search"
+            ],
+            "pricing": "Open Source",
+            "license": "MIT"
+        },
+        {
+            "slug": "postgresql-mcp-server",
+            "name": "PostgreSQL MCP Server",
+            "subcategory": "AI Agents & MCP",
+            "tagline": "Read-Only Database MCP Server",
+            "description": "Model Context Protocol server allowing AI agents to inspect schemas and run safe SQL queries on PostgreSQL.",
+            "capabilities": [
+                "Schema Inspection",
+                "SQL Queries",
+                "Read-Only"
+            ],
+            "pricing": "Open Source",
+            "license": "MIT"
+        },
+        {
+            "slug": "google-drive-mcp-server",
+            "name": "Google Drive MCP Server",
+            "subcategory": "AI Agents & MCP",
+            "tagline": "Google Drive MCP Integration",
+            "description": "Model Context Protocol server for searching, reading, and listing files in Google Drive.",
+            "capabilities": [
+                "File Search",
+                "Docs/Sheets",
+                "Workspace"
+            ],
+            "pricing": "Open Source",
+            "license": "MIT"
+        },
+        {
+            "slug": "filesystem-mcp-server",
+            "name": "Filesystem MCP Server",
+            "subcategory": "AI Agents & MCP",
+            "tagline": "Local Filesystem MCP Server",
+            "description": "Model Context Protocol server providing sandboxed read/write/search access to local directories.",
+            "capabilities": [
+                "Local Files",
+                "Directory Sandboxing",
+                "File Edits"
+            ],
+            "pricing": "Open Source",
+            "license": "MIT"
+        },
+        {
+            "slug": "microsoft-presidio",
+            "name": "Microsoft Presidio",
+            "subcategory": "Security & Guardrails",
+            "tagline": "PII Detection & Anonymization",
+            "description": "Open-source SDK for detecting, redacting, and anonymizing sensitive PII across text and images.",
+            "capabilities": [
+                "PII Redaction",
+                "NER",
+                "GDPR/HIPAA"
+            ],
+            "pricing": "Open Source",
+            "license": "MIT"
+        },
+        {
+            "slug": "lakera-ai",
+            "name": "Lakera AI",
+            "subcategory": "Security & Guardrails",
+            "tagline": "Real-Time Prompt Injection Defense",
+            "description": "Low-latency AI security API protecting LLM applications from prompt injection, jailbreaks, and data leaks.",
+            "capabilities": [
+                "Prompt Injection",
+                "Jailbreak Defense",
+                "Low Latency"
+            ],
+            "pricing": "Freemium / Enterprise",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "prompt-security",
+            "name": "Prompt Security",
+            "subcategory": "Security & Guardrails",
+            "tagline": "Enterprise GenAI Security Platform",
+            "description": "End-to-end GenAI security for shadow AI discovery, prompt sanitization, and policy enforcement.",
+            "capabilities": [
+                "Shadow AI",
+                "DLP",
+                "Browser & API"
+            ],
+            "pricing": "Enterprise",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "protect-ai",
+            "name": "Protect AI",
+            "subcategory": "Security & Guardrails",
+            "tagline": "AI/ML Supply Chain & Model Security",
+            "description": "Security platform for scanning ML models, notebooks, and LLM apps against supply-chain vulnerabilities.",
+            "capabilities": [
+                "Model Scanning",
+                "LLM Guard",
+                "Supply Chain"
+            ],
+            "pricing": "Open Source / Enterprise",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "azure-ai-content-safety",
+            "name": "Azure AI Content Safety",
+            "subcategory": "Security & Guardrails",
+            "tagline": "Managed Moderation & Prompt Shields",
+            "description": "Azure service detecting harmful content, jailbreak attempts, and groundedness violations in LLM outputs.",
+            "capabilities": [
+                "Content Moderation",
+                "Prompt Shields",
+                "Enterprise"
+            ],
+            "pricing": "Cloud Usage",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "aws-bedrock-guardrails",
+            "name": "AWS Bedrock Guardrails",
+            "subcategory": "Security & Guardrails",
+            "tagline": "Managed Guardrails for Foundation Models",
+            "description": "AWS service enforcing topic blocks, PII redaction, and hallucination checks across Bedrock models.",
+            "capabilities": [
+                "Topic Filtering",
+                "PII Masking",
+                "Contextual Grounding"
+            ],
+            "pricing": "Cloud Usage",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "trulens",
+            "name": "TruLens",
+            "subcategory": "Observability",
+            "tagline": "LLM Evaluation & Tracing Toolkit",
+            "description": "Open-source library for evaluating RAG triad metrics (groundedness, relevance) and tracing LLM apps.",
+            "capabilities": [
+                "RAG Triad",
+                "Feedback Functions",
+                "Tracing"
+            ],
+            "pricing": "Open Source",
+            "license": "MIT"
+        },
+        {
+            "slug": "helicone",
+            "name": "Helicone",
+            "subcategory": "Observability",
+            "tagline": "Open-Source LLM Observability Gateway",
+            "description": "One-line proxy for logging LLM requests, tracking token costs, latency, caching, and prompt versions.",
+            "capabilities": [
+                "Cost Tracking",
+                "Gateway Caching",
+                "Prompt Logs"
+            ],
+            "pricing": "Open Source / Cloud",
+            "license": "Apache 2.0"
+        },
+        {
+            "slug": "mem0",
+            "name": "Mem0",
+            "subcategory": "Memory & Knowledge Graphs",
+            "tagline": "Adaptive Long-Term Memory Layer",
+            "description": "Self-improving memory layer for AI agents that extracts, stores, and retrieves personalized user context.",
+            "capabilities": [
+                "User Memory",
+                "Session State",
+                "Graph + Vector"
+            ],
+            "pricing": "Open Source / Cloud",
+            "license": "Apache 2.0"
+        },
+        {
+            "slug": "zep",
+            "name": "Zep",
+            "subcategory": "Memory & Knowledge Graphs",
+            "tagline": "Temporal Knowledge Graph Memory",
+            "description": "Long-term memory platform for AI assistants using temporal knowledge graphs and fact extraction.",
+            "capabilities": [
+                "Temporal KG",
+                "Fact Extraction",
+                "Chat History"
+            ],
+            "pricing": "Open Source / Cloud",
+            "license": "Apache 2.0"
+        },
+        {
+            "slug": "letta",
+            "name": "Letta",
+            "subcategory": "Memory & Knowledge Graphs",
+            "tagline": "Stateful Agents with OS-Style Memory",
+            "description": "Open-source framework (formerly MemGPT) for building stateful agents that manage their own tiered memory.",
+            "capabilities": [
+                "Self-Editing Memory",
+                "MemGPT",
+                "Stateful Agents"
+            ],
+            "pricing": "Open Source / Cloud",
+            "license": "Apache 2.0"
+        },
+        {
+            "slug": "langgraph-memory",
+            "name": "LangGraph Memory",
+            "subcategory": "Memory & Knowledge Graphs",
+            "tagline": "Checkpointed Thread & Store Memory",
+            "description": "Built-in short-term checkpointers and cross-thread long-term memory stores inside LangGraph.",
+            "capabilities": [
+                "Checkpointers",
+                "Cross-Thread Store",
+                "State Persistence"
+            ],
+            "pricing": "Open Source",
+            "license": "MIT"
+        },
+        {
+            "slug": "postgresql",
+            "name": "PostgreSQL",
+            "subcategory": "Memory & Knowledge Graphs",
+            "tagline": "Relational & Vector Agent Memory Store",
+            "description": "Battle-tested relational database widely used for agent session history, checkpoints, and pgvector memory.",
+            "capabilities": [
+                "ACID Transactions",
+                "JSONB",
+                "pgvector"
+            ],
+            "pricing": "Open Source",
+            "license": "PostgreSQL License"
+        },
+        {
+            "slug": "openai-agents-sdk",
+            "name": "OpenAI Agents SDK",
+            "subcategory": "Agent Frameworks",
+            "tagline": "Lightweight Multi-Agent Python SDK",
+            "description": "OpenAI's production-ready SDK for agent loops, handoffs, guardrails, and built-in tracing.",
+            "capabilities": [
+                "Handoffs",
+                "Guardrails",
+                "Built-in Tracing"
+            ],
+            "pricing": "Open Source",
+            "license": "MIT"
+        },
+        {
+            "slug": "pydanticai",
+            "name": "PydanticAI",
+            "subcategory": "Agent Frameworks",
+            "tagline": "Type-Safe Python Agent Framework",
+            "description": "Agent framework by the Pydantic team bringing strict type validation and dependency injection to LLM agents.",
+            "capabilities": [
+                "Type Safety",
+                "Structured Outputs",
+                "Model Agnostic"
+            ],
+            "pricing": "Open Source",
+            "license": "MIT"
+        },
+        {
+            "slug": "google-adk",
+            "name": "Google ADK",
+            "subcategory": "Agent Frameworks",
+            "tagline": "Google Agent Development Kit",
+            "description": "Modular framework for developing, evaluating, and deploying multi-agent systems optimized for Gemini.",
+            "capabilities": [
+                "Multi-Agent",
+                "Tool Ecosystem",
+                "Vertex AI Ready"
+            ],
+            "pricing": "Open Source",
+            "license": "Apache 2.0"
+        },
+        {
+            "slug": "aws-bedrock-agents",
+            "name": "AWS Bedrock Agents",
+            "subcategory": "Agent Frameworks",
+            "tagline": "Managed AWS Agent Orchestration",
+            "description": "Serverless AWS service enabling foundation models to execute multi-step tasks via APIs and knowledge bases.",
+            "capabilities": [
+                "Managed Runtime",
+                "Lambda Tools",
+                "Knowledge Bases"
+            ],
+            "pricing": "Cloud Usage",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "azure-ai-foundry-agent-service",
+            "name": "Azure AI Foundry Agent Service",
+            "subcategory": "Agent Frameworks",
+            "tagline": "Enterprise Managed Agent Runtime",
+            "description": "Microsoft Azure managed service for building, grounding, and scaling enterprise AI agents.",
+            "capabilities": [
+                "Azure Grounding",
+                "Enterprise RBAC",
+                "Tool Integration"
+            ],
+            "pricing": "Cloud Usage",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "zapier",
+            "name": "Zapier",
+            "subcategory": "Workflows & Channels",
+            "tagline": "No-Code App & AI Workflow Automation",
+            "description": "Automation platform connecting 7,000+ SaaS apps with AI steps, webhooks, and Zapier Central agents.",
+            "capabilities": [
+                "7000+ Integrations",
+                "AI Steps",
+                "No-Code"
+            ],
+            "pricing": "Freemium / Paid",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "make",
+            "name": "Make",
+            "subcategory": "Workflows & Channels",
+            "tagline": "Visual Scenario & AI Automation",
+            "description": "Visual drag-and-drop workflow builder for complex multi-branch API integrations and AI pipelines.",
+            "capabilities": [
+                "Visual Builder",
+                "HTTP/Webhooks",
+                "Data Routing"
+            ],
+            "pricing": "Freemium / Paid",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "microsoft-power-automate",
+            "name": "Microsoft Power Automate",
+            "subcategory": "Workflows & Channels",
+            "tagline": "Enterprise Microsoft 365 Automation",
+            "description": "Low-code cloud and desktop RPA automation platform tightly integrated with Microsoft 365 and Copilot.",
+            "capabilities": [
+                "M365 Native",
+                "Desktop RPA",
+                "AI Builder"
+            ],
+            "pricing": "Paid / Enterprise",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "temporal",
+            "name": "Temporal",
+            "subcategory": "Workflows & Channels",
+            "tagline": "Durable Execution Workflow Engine",
+            "description": "Fault-tolerant durable execution platform for long-running, retryable AI agent and microservice workflows.",
+            "capabilities": [
+                "Durable Execution",
+                "Retries",
+                "Long-Running"
+            ],
+            "pricing": "Open Source / Cloud",
+            "license": "MIT"
+        },
+        {
+            "slug": "apache-airflow",
+            "name": "Apache Airflow",
+            "subcategory": "Workflows & Channels",
+            "tagline": "Programmatic Data & ML Pipeline Orchestrator",
+            "description": "Industry-standard Python DAG orchestrator for scheduled ETL, embedding pipelines, and batch AI jobs.",
+            "capabilities": [
+                "Python DAGs",
+                "Batch Pipelines",
+                "Scheduling"
+            ],
+            "pricing": "Open Source",
+            "license": "Apache 2.0"
+        },
+        {
+            "slug": "prefect",
+            "name": "Prefect",
+            "subcategory": "Workflows & Channels",
+            "tagline": "Modern Python Workflow Orchestration",
+            "description": "Developer-friendly Python orchestration engine for resilient data, ML, and AI workflow execution.",
+            "capabilities": [
+                "Pythonic Flows",
+                "Observability",
+                "Hybrid Execution"
+            ],
+            "pricing": "Open Source / Cloud",
+            "license": "Apache 2.0"
+        },
+        {
+            "slug": "kestra",
+            "name": "Kestra",
+            "subcategory": "Workflows & Channels",
+            "tagline": "Declarative Event-Driven Orchestrator",
+            "description": "YAML-based and language-agnostic workflow orchestrator for data pipelines, microservices, and AI tasks.",
+            "capabilities": [
+                "Declarative YAML",
+                "Event-Driven",
+                "Plugin Ecosystem"
+            ],
+            "pricing": "Open Source / Enterprise",
+            "license": "Apache 2.0"
+        },
+        {
+            "slug": "pipedream",
+            "name": "Pipedream",
+            "subcategory": "Workflows & Channels",
+            "tagline": "Developer-First API & AI Automation",
+            "description": "Serverless integration platform combining prebuilt SaaS triggers with Node.js/Python code steps.",
+            "capabilities": [
+                "Code + No-Code",
+                "2000+ APIs",
+                "Event Triggers"
+            ],
+            "pricing": "Freemium / Paid",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "elasticsearch",
+            "name": "Elasticsearch",
+            "subcategory": "Vector Databases",
+            "tagline": "Distributed Hybrid & Vector Search",
+            "description": "Enterprise search and analytics engine supporting dense vector kNN, BM25 lexical search, and hybrid RAG.",
+            "capabilities": [
+                "Hybrid Search",
+                "BM25 + Vector",
+                "Distributed Scale"
+            ],
+            "pricing": "Open Source / Cloud",
+            "license": "Elastic / AGPL"
+        },
+        {
+            "slug": "mongodb-atlas-vector-search",
+            "name": "MongoDB Atlas Vector Search",
+            "subcategory": "Vector Databases",
+            "tagline": "Unified Operational & Vector Database",
+            "description": "Managed vector search integrated directly into MongoDB Atlas documents for RAG and operational AI.",
+            "capabilities": [
+                "Unified Doc + Vector",
+                "Atlas Cloud",
+                "Hybrid Filtering"
+            ],
+            "pricing": "Freemium / Cloud",
+            "license": "Proprietary"
         }
     ]
 }
