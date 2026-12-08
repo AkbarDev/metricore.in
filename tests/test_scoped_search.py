@@ -53,10 +53,10 @@ def test_eval_board_unified_unique_tools():
     ids = [t["id"].strip().lower() for t in unified]
     assert len(names) == len(set(names)), "Eval Board must contain zero duplicate tool names"
     assert len(ids) == len(set(ids)), "Eval Board must contain zero duplicate tool IDs"
-    assert len(unified) == 386
+    assert len(unified) == 390
 
     r = client.get("/eval-board/")
     assert r.status_code == 200
     assert "Midjourney" in r.text
     assert "Google Antigravity" in r.text
-    assert "386" in r.text
+    assert "390" in r.text
