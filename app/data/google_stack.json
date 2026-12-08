@@ -1112,6 +1112,168 @@
       ],
       "last_verified": "November 2026",
       "attribution": "Google Labs"
+    },
+    {
+      "id": "gemini",
+      "name": "Gemini",
+      "slug": "gemini",
+      "category": "research",
+      "tagline": "Google's flagship multimodal AI assistant for writing, coding, research, brainstorming, and meetings.",
+      "pricing_badge": "Freemium",
+      "is_free": true,
+      "pricing_type": "Freemium",
+      "free_tier_limits": "Free web & mobile access with standard Gemini models; advanced models and Workspace integrations via Google One AI Premium / Workspace plans.",
+      "the_catch": "Specific usage limits and enterprise data governance vary between consumer free tier and Google Workspace tiers.",
+      "what_it_does": "Gemini is Google's core conversational and multimodal AI assistant used across writing, coding, research, brainstorming, and meeting workflows. Listed in the AI Tools Used by Google Employees reference (aug_3_google_aistack.png).",
+      "use_cases": [
+        "Drafting, summarizing, and editing documents and emails",
+        "Brainstorming concepts and conducting multi-step research",
+        "Writing, explaining, and debugging code snippets",
+        "Preparing meeting briefs and synthesizing notes"
+      ],
+      "media": {
+        "type": "image",
+        "url": "/google_stack/aug_3_google_aistack.png",
+        "alt": "Gemini placeholder preview",
+        "caption": "Gemini (Source: aipng_stack/aug_3_google_aistack.png)"
+      },
+      "official_url": "https://gemini.google.com",
+      "source_assets": [
+        "aug_3_google_aistack.png"
+      ],
+      "competitors": [
+        {
+          "provider": "OpenAI",
+          "equivalent_tool": "ChatGPT",
+          "what_is_free": "Free tier with usage-limited frontier models",
+          "key_limits": "Message caps on flagship reasoning models; Plus at $20/mo",
+          "stronger_than_google": "Broad third-party GPT ecosystem",
+          "weaker_than_google": "No native deep integration across Google Workspace apps"
+        }
+      ],
+      "last_verified": "December 2026",
+      "attribution": "Google / Google DeepMind"
+    },
+    {
+      "id": "gemini-for-google-workspace",
+      "name": "Gemini for Google Workspace",
+      "slug": "gemini-for-google-workspace",
+      "category": "productivity",
+      "tagline": "Embedded AI assistant across Gmail, Docs, Sheets, Slides, and Google Meet.",
+      "pricing_badge": "Paid",
+      "is_free": false,
+      "pricing_type": "Paid",
+      "free_tier_limits": "Needs verification — typically bundled with Google Workspace Business/Enterprise plans or Google One AI Premium.",
+      "the_catch": "Requires an eligible Google Workspace or Google One AI subscription.",
+      "what_it_does": "Gemini for Google Workspace brings contextual AI assistance directly inside Gmail, Google Docs, Google Sheets, Google Slides, and Google Meet for drafting, organizing data, generating slides, and summarizing threads.",
+      "use_cases": [
+        "Drafting and summarizing long email threads in Gmail",
+        "Writing and refining reports inside Google Docs",
+        "Organizing tables and formulas in Google Sheets",
+        "Generating slide visuals and summaries in Google Slides"
+      ],
+      "media": {
+        "type": "image",
+        "url": "/google_stack/aug_3_google_aistack.png",
+        "alt": "Gemini for Google Workspace placeholder preview",
+        "caption": "Gemini for Google Workspace (Source: aipng_stack/aug_3_google_aistack.png)"
+      },
+      "official_url": "https://workspace.google.com/solutions/ai/",
+      "source_assets": [
+        "aug_3_google_aistack.png"
+      ],
+      "competitors": [
+        {
+          "provider": "Microsoft",
+          "equivalent_tool": "Microsoft 365 Copilot",
+          "what_is_free": "No free enterprise seat",
+          "key_limits": "Requires Microsoft 365 subscription plus Copilot add-on",
+          "stronger_than_google": "Deeply integrated with Excel desktop macros and Teams",
+          "weaker_than_google": "Less seamless for real-time browser-first Docs/Sheets collaboration"
+        }
+      ],
+      "last_verified": "December 2026",
+      "attribution": "Google Workspace"
+    },
+    {
+      "id": "google-vids",
+      "name": "Google Vids",
+      "slug": "google-vids",
+      "category": "video",
+      "tagline": "AI-powered video and presentation creation app inside Google Workspace.",
+      "pricing_badge": "Paid",
+      "is_free": false,
+      "pricing_type": "Paid",
+      "free_tier_limits": "Needs verification — available to eligible Google Workspace plans.",
+      "the_catch": "Requires an eligible Google Workspace account.",
+      "what_it_does": "Google Vids uses Gemini to turn prompts, Docs, and Drive assets into storyboarded video presentations complete with scripts, stock scenes, voiceovers, and collaborative editing.",
+      "use_cases": [
+        "Creating AI-generated team presentations and product walkthroughs",
+        "Turning Google Docs briefs into storyboarded video explainers",
+        "Recording voiceovers and screen clips collaboratively in the browser"
+      ],
+      "media": {
+        "type": "image",
+        "url": "/google_stack/aug_3_google_aistack.png",
+        "alt": "Google Vids placeholder preview",
+        "caption": "Google Vids (Source: aipng_stack/aug_3_google_aistack.png)"
+      },
+      "official_url": "https://workspace.google.com/products/vids/",
+      "source_assets": [
+        "aug_3_google_aistack.png"
+      ],
+      "competitors": [
+        {
+          "provider": "Canva",
+          "equivalent_tool": "Canva Video / Presentations",
+          "what_is_free": "Free tier with watermark-free basic exports",
+          "key_limits": "Premium stock & AI tools require Canva Pro",
+          "stronger_than_google": "Huge template library for social media marketing",
+          "weaker_than_google": "Not natively connected to Google Drive & Workspace Docs"
+        }
+      ],
+      "last_verified": "December 2026",
+      "attribution": "Google Workspace"
+    },
+    {
+      "id": "gemini-in-google-meet",
+      "name": "Gemini in Google Meet",
+      "slug": "gemini-in-google-meet",
+      "category": "productivity",
+      "tagline": "AI meeting assistant for automated meeting summaries, action items, and note-taking in Google Meet.",
+      "pricing_badge": "Paid",
+      "is_free": false,
+      "pricing_type": "Paid",
+      "free_tier_limits": "Needs verification — Take Notes for Me and AI summaries require eligible Google Workspace tiers.",
+      "the_catch": "Full automated note-taking and translation features require eligible Workspace plans.",
+      "what_it_does": "Gemini in Google Meet automatically captures meeting notes, generates structured summaries, tracks action items, and helps late joiners catch up during live Google Meet calls.",
+      "use_cases": [
+        "Automated meeting summaries and 'Take notes for me' Docs output",
+        "Extracting action items and follow-ups from team calls",
+        "Real-time catch-up summaries for late meeting participants"
+      ],
+      "media": {
+        "type": "image",
+        "url": "/google_stack/aug_3_google_aistack.png",
+        "alt": "Gemini in Google Meet placeholder preview",
+        "caption": "Gemini in Google Meet (Source: aipng_stack/aug_3_google_aistack.png)"
+      },
+      "official_url": "https://workspace.google.com/products/meet/",
+      "source_assets": [
+        "aug_3_google_aistack.png"
+      ],
+      "competitors": [
+        {
+          "provider": "Otter.ai",
+          "equivalent_tool": "OtterPilot",
+          "what_is_free": "300 monthly transcription minutes free",
+          "key_limits": "30-minute per-conversation cap on free tier",
+          "stronger_than_google": "Works across Zoom, Teams, and Meet",
+          "weaker_than_google": "Requires third-party bot joining calls vs. native Meet integration"
+        }
+      ],
+      "last_verified": "December 2026",
+      "attribution": "Google Workspace"
     }
   ],
   "metadata": {

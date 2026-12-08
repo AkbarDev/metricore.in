@@ -21,7 +21,7 @@ client = TestClient(app)
 
 def test_google_stack_data_loader():
     tools = get_all_google_tools()
-    assert len(tools) == 18, f"Expected 18 tools, got {len(tools)}"
+    assert len(tools) == 22, f"Expected 22 tools, got {len(tools)}"
 
     categories = get_google_categories()
     assert len(categories) >= 5
@@ -80,7 +80,7 @@ def test_google_stack_head_request():
 
 def test_google_stack_no_duplicates():
     tools = get_all_google_tools()
-    assert len(tools) == 18
+    assert len(tools) == 22
     slugs = [t["slug"] for t in tools]
     names = [t["name"] for t in tools]
     assert len(slugs) == len(set(slugs)), f"Duplicate slugs found: {slugs}"
