@@ -2640,6 +2640,356 @@
             ],
             "pricing": "Freemium / Cloud",
             "license": "Proprietary"
+        },
+        {
+            "slug": "canva-ai",
+            "name": "Canva AI",
+            "subcategory": "Social Media",
+            "tagline": "Social & Digital Marketing • AI Graphics",
+            "description": "AI-powered design suite for generating social posts, ad creatives, and brand templates.",
+            "capabilities": [
+                "AI Graphics",
+                "Social Media",
+                "Digital Marketing"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "midjourney",
+            "name": "Midjourney",
+            "subcategory": "Social Media",
+            "tagline": "Social & Digital Marketing • AI Graphics",
+            "description": "Generative AI image studio for producing high-craft visual concepts, ad creatives, and branding assets.",
+            "capabilities": [
+                "AI Graphics",
+                "Social Media",
+                "Digital Marketing"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "capcut",
+            "name": "CapCut",
+            "subcategory": "Social Media",
+            "tagline": "Social & Digital Marketing • AI Video Creation & Editing",
+            "description": "AI video editor for short-form reels, auto-captions, UGC ads, and social templates.",
+            "capabilities": [
+                "AI Video Creation & Editing",
+                "Social Media",
+                "Digital Marketing"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "veo",
+            "name": "Veo",
+            "subcategory": "Social Media",
+            "tagline": "Social & Digital Marketing • AI Video Creation & Editing",
+            "description": "Google DeepMind generative video model for creating high-definition social and ad video clips.",
+            "capabilities": [
+                "AI Video Creation & Editing",
+                "Social Media",
+                "Digital Marketing"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "kling",
+            "name": "Kling",
+            "subcategory": "Social Media",
+            "tagline": "Social & Digital Marketing • AI Video Creation & Editing",
+            "description": "Generative AI video platform for realistic motion clips and short-form video ads.",
+            "capabilities": [
+                "AI Video Creation & Editing",
+                "Social Media",
+                "Digital Marketing"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "heygen",
+            "name": "HeyGen",
+            "subcategory": "Social Media",
+            "tagline": "Social & Digital Marketing • AI Video Creation & Editing",
+            "description": "AI avatar and video localization platform for scalable UGC-style presenter videos and reels.",
+            "capabilities": [
+                "AI Video Creation & Editing",
+                "Social Media",
+                "Digital Marketing"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "meta-ads-manager",
+            "name": "Meta Ads Manager",
+            "subcategory": "Social Media",
+            "tagline": "Social & Digital Marketing • Meta Ads",
+            "description": "Campaign management platform for running, targeting, and optimizing Facebook and Instagram ads.",
+            "capabilities": [
+                "Meta Ads",
+                "Social Media",
+                "Digital Marketing"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "meta-pixel",
+            "name": "Meta Pixel",
+            "subcategory": "Social Media",
+            "tagline": "Social & Digital Marketing • Meta Ads",
+            "description": "Conversion tracking and audience retargeting snippet for measuring Meta ad performance.",
+            "capabilities": [
+                "Meta Ads",
+                "Social Media",
+                "Digital Marketing"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "meta-ai",
+            "name": "Meta AI",
+            "subcategory": "Social Media",
+            "tagline": "Social & Digital Marketing • Meta Ads",
+            "description": "Meta's AI assistant and creative optimization layer for ad variations, copy, and audience targeting.",
+            "capabilities": [
+                "Meta Ads",
+                "Social Media",
+                "Digital Marketing"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "meta-ads-library",
+            "name": "Meta Ads Library",
+            "subcategory": "Social Media",
+            "tagline": "Social & Digital Marketing • Meta Ads",
+            "description": "Public ad transparency archive for researching competitor Facebook and Instagram ad creatives.",
+            "capabilities": [
+                "Meta Ads",
+                "Social Media",
+                "Digital Marketing"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "ahrefs",
+            "name": "Ahrefs",
+            "subcategory": "Social Media",
+            "tagline": "Social & Digital Marketing • SEO + AEO",
+            "description": "SEO intelligence suite for keyword research, backlink audits, and organic traffic growth.",
+            "capabilities": [
+                "SEO + AEO",
+                "Social Media",
+                "Digital Marketing"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "google-search-console",
+            "name": "Google Search Console",
+            "subcategory": "Social Media",
+            "tagline": "Social & Digital Marketing • SEO + AEO",
+            "description": "Free Google tool for monitoring search indexing, impressions, clicks, and technical SEO health.",
+            "capabilities": [
+                "SEO + AEO",
+                "Social Media",
+                "Digital Marketing"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "semrush",
+            "name": "Semrush",
+            "subcategory": "Social Media",
+            "tagline": "Social & Digital Marketing • SEO + AEO",
+            "description": "All-in-one digital marketing and SEO platform for keyword tracking, site audits, and competitive research.",
+            "capabilities": [
+                "SEO + AEO",
+                "Social Media",
+                "Digital Marketing"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "perplexity",
+            "name": "Perplexity",
+            "subcategory": "Social Media",
+            "tagline": "Social & Digital Marketing • SEO + AEO",
+            "description": "AI answer engine used for research and Answer Engine Optimization (AEO) visibility tracking.",
+            "capabilities": [
+                "SEO + AEO",
+                "Social Media",
+                "Digital Marketing"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "gohighlevel",
+            "name": "GoHighLevel",
+            "subcategory": "Social Media",
+            "tagline": "Social & Digital Marketing • Marketing Automation & Funnels",
+            "description": "All-in-one agency CRM, funnel builder, and multi-channel marketing automation platform.",
+            "capabilities": [
+                "Marketing Automation & Funnels",
+                "Social Media",
+                "Digital Marketing"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "framer",
+            "name": "Framer",
+            "subcategory": "Social Media",
+            "tagline": "Social & Digital Marketing • Funnel & Landing Pages",
+            "description": "Interactive web design and publishing platform with AI layout generation for high-converting landing pages.",
+            "capabilities": [
+                "Funnel & Landing Pages",
+                "Social Media",
+                "Digital Marketing"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "wordpress",
+            "name": "WordPress",
+            "subcategory": "Social Media",
+            "tagline": "Social & Digital Marketing • Funnel & Landing Pages",
+            "description": "Flexible CMS and website platform powering content marketing blogs, funnels, and landing pages.",
+            "capabilities": [
+                "Funnel & Landing Pages",
+                "Social Media",
+                "Digital Marketing"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "unbounce",
+            "name": "Unbounce",
+            "subcategory": "Social Media",
+            "tagline": "Social & Digital Marketing • Funnel & Landing Pages",
+            "description": "AI-assisted landing page builder with Smart Traffic optimization and A/B testing.",
+            "capabilities": [
+                "Funnel & Landing Pages",
+                "Social Media",
+                "Digital Marketing"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "manychat",
+            "name": "ManyChat",
+            "subcategory": "Social Media",
+            "tagline": "Social & Digital Marketing • AI Chatbots & Messaging",
+            "description": "Chat marketing automation platform for Instagram DMs, WhatsApp, Facebook Messenger, and SMS.",
+            "capabilities": [
+                "AI Chatbots & Messaging",
+                "Social Media",
+                "Digital Marketing"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "whatsapp-api",
+            "name": "WhatsApp API",
+            "subcategory": "Social Media",
+            "tagline": "Social & Digital Marketing • AI Chatbots & Messaging",
+            "description": "Official WhatsApp Business API for automated customer support, lead nurturing, and broadcast flows.",
+            "capabilities": [
+                "AI Chatbots & Messaging",
+                "Social Media",
+                "Digital Marketing"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "mailchimp",
+            "name": "Mailchimp",
+            "subcategory": "Social Media",
+            "tagline": "Social & Digital Marketing • Email Marketing",
+            "description": "Email marketing and lifecycle automation platform for newsletters, segments, and retention campaigns.",
+            "capabilities": [
+                "Email Marketing",
+                "Social Media",
+                "Digital Marketing"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "google-ads",
+            "name": "Google Ads",
+            "subcategory": "Social Media",
+            "tagline": "Social & Digital Marketing • Google Ads & Performance",
+            "description": "Search, Shopping, Display, and YouTube advertising platform for high-intent customer acquisition.",
+            "capabilities": [
+                "Google Ads & Performance",
+                "Social Media",
+                "Digital Marketing"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "ga4",
+            "name": "GA4",
+            "subcategory": "Social Media",
+            "tagline": "Social & Digital Marketing • Google Ads & Performance",
+            "description": "Google Analytics 4 event-based analytics platform for tracking conversions and attribution.",
+            "capabilities": [
+                "Google Ads & Performance",
+                "Social Media",
+                "Digital Marketing"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "google-tag-manager",
+            "name": "Google Tag Manager",
+            "subcategory": "Social Media",
+            "tagline": "Social & Digital Marketing • Google Ads & Performance",
+            "description": "Tag management system for deploying ad pixels, analytics events, and conversion tracking without code changes.",
+            "capabilities": [
+                "Google Ads & Performance",
+                "Social Media",
+                "Digital Marketing"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "google-merchant-center",
+            "name": "Google Merchant Center",
+            "subcategory": "Social Media",
+            "tagline": "Social & Digital Marketing • Google Ads & Performance",
+            "description": "Product feed management platform for running Google Shopping campaigns and free product listings.",
+            "capabilities": [
+                "Google Ads & Performance",
+                "Social Media",
+                "Digital Marketing"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
         }
     ]
 }
