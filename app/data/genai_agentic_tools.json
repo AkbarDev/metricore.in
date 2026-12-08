@@ -1534,6 +1534,412 @@
             ],
             "pricing": "Needs verification",
             "license": "Proprietary"
+        },
+        {
+            "slug": "copy-ai",
+            "name": "Copy.ai",
+            "subcategory": "Social Media",
+            "tagline": "Social Media Stack • Writing Tools",
+            "description": "AI copywriting and GTM content generator for social posts, ads, and marketing campaigns.",
+            "capabilities": [
+                "Writing Tools",
+                "Social Media",
+                "GenAI"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "rytr",
+            "name": "Rytr",
+            "subcategory": "Social Media",
+            "tagline": "Social Media Stack • Writing Tools",
+            "description": "AI writing assistant for drafting social media captions, blog outlines, and ad copy.",
+            "capabilities": [
+                "Writing Tools",
+                "Social Media",
+                "GenAI"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "jasper-ai",
+            "name": "Jasper AI",
+            "subcategory": "Social Media",
+            "tagline": "Social Media Stack • Writing Tools",
+            "description": "Enterprise AI marketing copilot for brand-consistent social content and campaign copy.",
+            "capabilities": [
+                "Writing Tools",
+                "Social Media",
+                "GenAI"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "notion-ai",
+            "name": "Notion AI",
+            "subcategory": "Social Media",
+            "tagline": "Social Media Stack • Writing Tools",
+            "description": "Integrated AI workspace assistant for drafting, summarizing, and organizing social content calendars.",
+            "capabilities": [
+                "Writing Tools",
+                "Social Media",
+                "GenAI"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "chatgpt-4",
+            "name": "ChatGPT-4",
+            "subcategory": "Social Media",
+            "tagline": "Social Media Stack • Writing Tools",
+            "description": "Multimodal conversational AI model for ideation, social scripting, and content repurposing.",
+            "capabilities": [
+                "Writing Tools",
+                "Social Media",
+                "GenAI"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "surfer-seo",
+            "name": "Surfer SEO",
+            "subcategory": "Social Media",
+            "tagline": "Social Media Stack • SEO Tools",
+            "description": "Content intelligence and on-page SEO platform for optimizing search-driven social and blog traffic.",
+            "capabilities": [
+                "SEO Tools",
+                "Social Media",
+                "GenAI"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "clearscope",
+            "name": "Clearscope",
+            "subcategory": "Social Media",
+            "tagline": "Social Media Stack • SEO Tools",
+            "description": "Content optimization platform for improving organic search relevance and topic coverage.",
+            "capabilities": [
+                "SEO Tools",
+                "Social Media",
+                "GenAI"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "seo-gpt",
+            "name": "SEO GPT",
+            "subcategory": "Social Media",
+            "tagline": "Social Media Stack • SEO Tools",
+            "description": "AI-powered SEO content generator for metadata, keyword-targeted copy, and search snippets.",
+            "capabilities": [
+                "SEO Tools",
+                "Social Media",
+                "GenAI"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "rankiq",
+            "name": "RankIQ",
+            "subcategory": "Social Media",
+            "tagline": "Social Media Stack • SEO Tools",
+            "description": "AI SEO toolset for discovering low-competition keywords and optimizing blog content.",
+            "capabilities": [
+                "SEO Tools",
+                "Social Media",
+                "GenAI"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "frase",
+            "name": "Frase",
+            "subcategory": "Social Media",
+            "tagline": "Social Media Stack • SEO Tools",
+            "description": "AI SEO research and writing assistant for content briefs and SERP-aligned articles.",
+            "capabilities": [
+                "SEO Tools",
+                "Social Media",
+                "GenAI"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "durable",
+            "name": "Durable",
+            "subcategory": "Social Media",
+            "tagline": "Social Media Stack • Startup Tools",
+            "description": "AI website builder and business launch platform for solopreneurs and small teams.",
+            "capabilities": [
+                "Startup Tools",
+                "Social Media",
+                "GenAI"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "10web",
+            "name": "10Web",
+            "subcategory": "Social Media",
+            "tagline": "Social Media Stack • Startup Tools",
+            "description": "AI-powered WordPress website builder, hosting, and page speed optimization platform.",
+            "capabilities": [
+                "Startup Tools",
+                "Social Media",
+                "GenAI"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "zyro-ai",
+            "name": "Zyro AI",
+            "subcategory": "Social Media",
+            "tagline": "Social Media Stack • Startup Tools",
+            "description": "AI website builder with branding, heatmap, and content generation tools for startups.",
+            "capabilities": [
+                "Startup Tools",
+                "Social Media",
+                "GenAI"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "mixo-io",
+            "name": "Mixo.io",
+            "subcategory": "Social Media",
+            "tagline": "Social Media Stack • Startup Tools",
+            "description": "AI landing page generator for rapidly launching and validating startup ideas.",
+            "capabilities": [
+                "Startup Tools",
+                "Social Media",
+                "GenAI"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "pitchbob-io",
+            "name": "PitchBob.io",
+            "subcategory": "Social Media",
+            "tagline": "Social Media Stack • Startup Tools",
+            "description": "AI startup pitch deck and business plan co-pilot for founders.",
+            "capabilities": [
+                "Startup Tools",
+                "Social Media",
+                "GenAI"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "motion",
+            "name": "Motion",
+            "subcategory": "Social Media",
+            "tagline": "Social Media Stack • Productive Tools",
+            "description": "AI calendar and task scheduler that automatically time-blocks daily work.",
+            "capabilities": [
+                "Productive Tools",
+                "Social Media",
+                "GenAI"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "clickup-ai",
+            "name": "ClickUp AI",
+            "subcategory": "Social Media",
+            "tagline": "Social Media Stack • Productive Tools",
+            "description": "AI project management assistant for summarizing threads, generating tasks, and drafting docs.",
+            "capabilities": [
+                "Productive Tools",
+                "Social Media",
+                "GenAI"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "taskade-ai",
+            "name": "Taskade AI",
+            "subcategory": "Social Media",
+            "tagline": "Social Media Stack • Productive Tools",
+            "description": "Collaborative AI workspace with autonomous agents, mind maps, and task workflows.",
+            "capabilities": [
+                "Productive Tools",
+                "Social Media",
+                "GenAI"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "otter-ai",
+            "name": "Otter.ai",
+            "subcategory": "Social Media",
+            "tagline": "Social Media Stack • Productive Tools",
+            "description": "AI meeting assistant for real-time transcription, summaries, and action items.",
+            "capabilities": [
+                "Productive Tools",
+                "Social Media",
+                "GenAI"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "looka",
+            "name": "Looka",
+            "subcategory": "Social Media",
+            "tagline": "Social Media Stack • Logo Generator Tools",
+            "description": "AI logo maker and brand identity kit generator for social profiles and businesses.",
+            "capabilities": [
+                "Logo Generator Tools",
+                "Social Media",
+                "GenAI"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "brandmark",
+            "name": "Brandmark",
+            "subcategory": "Social Media",
+            "tagline": "Social Media Stack • Logo Generator Tools",
+            "description": "AI logo and brand design generator creating scalable vector marks and color palettes.",
+            "capabilities": [
+                "Logo Generator Tools",
+                "Social Media",
+                "GenAI"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "zoviz",
+            "name": "Zoviz",
+            "subcategory": "Social Media",
+            "tagline": "Social Media Stack • Logo Generator Tools",
+            "description": "AI logo and brand kit platform for creating icons, social assets, and guidelines.",
+            "capabilities": [
+                "Logo Generator Tools",
+                "Social Media",
+                "GenAI"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "logoai",
+            "name": "LogoAI",
+            "subcategory": "Social Media",
+            "tagline": "Social Media Stack • Logo Generator Tools",
+            "description": "Automated AI logo design and brand identity builder for startups and creators.",
+            "capabilities": [
+                "Logo Generator Tools",
+                "Social Media",
+                "GenAI"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "designs-ai",
+            "name": "Designs.ai",
+            "subcategory": "Social Media",
+            "tagline": "Social Media Stack • Logo Generator Tools",
+            "description": "Creative AI suite for logos, social graphics, videos, and voiceovers.",
+            "capabilities": [
+                "Logo Generator Tools",
+                "Social Media",
+                "GenAI"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "pictory-ai",
+            "name": "Pictory AI",
+            "subcategory": "Social Media",
+            "tagline": "Social Media Stack • Video Generator Tools",
+            "description": "AI video generator that turns scripts and blog posts into short-form social videos.",
+            "capabilities": [
+                "Video Generator Tools",
+                "Social Media",
+                "GenAI"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "invideo-ai",
+            "name": "InVideo AI",
+            "subcategory": "Social Media",
+            "tagline": "Social Media Stack • Video Generator Tools",
+            "description": "Text-to-video AI platform for generating scripted, voiced social media reels and explainers.",
+            "capabilities": [
+                "Video Generator Tools",
+                "Social Media",
+                "GenAI"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "synthesia",
+            "name": "Synthesia",
+            "subcategory": "Social Media",
+            "tagline": "Social Media Stack • Video Generator Tools",
+            "description": "AI avatar video platform for creating studio-quality presenter videos from text.",
+            "capabilities": [
+                "Video Generator Tools",
+                "Social Media",
+                "GenAI"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "runway",
+            "name": "Runway",
+            "subcategory": "Social Media",
+            "tagline": "Social Media Stack • Video Generator Tools",
+            "description": "Generative AI video creation and editing suite for visual storytelling and effects.",
+            "capabilities": [
+                "Video Generator Tools",
+                "Social Media",
+                "GenAI"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
+        },
+        {
+            "slug": "colossyan",
+            "name": "Colossyan",
+            "subcategory": "Social Media",
+            "tagline": "Social Media Stack • Video Generator Tools",
+            "description": "AI video creation platform with digital presenters for training and social explainers.",
+            "capabilities": [
+                "Video Generator Tools",
+                "Social Media",
+                "GenAI"
+            ],
+            "pricing": "Needs verification",
+            "license": "Proprietary"
         }
     ]
 }
