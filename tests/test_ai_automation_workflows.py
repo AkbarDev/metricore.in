@@ -17,6 +17,9 @@ def test_ai_automation_workflows_page_and_nav():
     assert "OmniRoute" in r.text
     assert "OpenCode" in r.text
     assert "Agent.ai" in r.text
+    assert "Visual Node Workflow Architecture" in r.text
+    assert "Trigger / Intake Node" in r.text
+    assert "Guardrail / HIL Gate Node" in r.text
 
     # Header navigation contains the new category tab
     home = client.get("/")
