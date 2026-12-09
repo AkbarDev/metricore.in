@@ -61,6 +61,13 @@ from app.genai_agentic_tools import (
     get_genai_subcategories,
     get_genai_metadata,
 )
+from app.ai_automation_workflows import (
+    get_all_workflow_agents,
+    get_workflow_agent,
+    get_workflow_subcategories,
+    get_workflow_metadata,
+    execute_workflow_agent,
+)
 
 BASE_DIR = Path(__file__).resolve().parent
 
@@ -95,6 +102,7 @@ templates.env.globals["get_github_categories_nav"] = get_github_categories
 templates.env.globals["get_ecom_regions_nav"] = get_ecom_regions
 templates.env.globals["get_kb_topics_nav"] = get_kb_topics
 templates.env.globals["get_genai_subcategories_nav"] = get_genai_subcategories
+templates.env.globals["get_workflow_subcategories_nav"] = get_workflow_subcategories
 
 # Data Loader
 DATA_FILE = BASE_DIR / "data" / "tools.json"
@@ -1029,6 +1037,46 @@ async def autosuggest(
             "use_cases": [],
         })
 
+    if type == "ai_automation_workflows":
+        w_items = get_all_workflow_agents()
+        if cat_slug and cat_slug != "all":
+            w_items = [i for i in w_items if (i.get("subcategory") or "").lower() == cat_slug.lower()]
+        matched_wf = []
+        for i in w_items:
+            haystack = " ".join([
+                i.get("name", ""),
+                i.get("subcategory", ""),
+                i.get("framework", ""),
+                i.get("tagline", ""),
+                i.get("description", ""),
+                " ".join(i.get("tool_stack", [])),
+            ]).lower()
+            if query in haystack:
+                matched_wf.append({
+                    "id": i["slug"],
+                    "name": i["name"],
+                    "category": i.get("subcategory", "AI Automation Workflows"),
+                    "pricing_type": i.get("framework", "LangGraph"),
+                    "image_url": None,
+                    "url": f"/ai-automation-workflows/?q={urllib.parse.quote(i['name'])}",
+                })
+        matched_wf_subs = [
+            {
+                "slug": s["slug"],
+                "name": s["label"],
+                "icon": s["icon"],
+                "count": s["count"],
+                "url": f"/ai-automation-workflows/?subcategory={urllib.parse.quote(s['slug'])}",
+            }
+            for s in get_workflow_subcategories()
+            if query in s["label"].lower() or query in s["slug"].lower()
+        ][:5]
+        return JSONResponse({
+            "tools": matched_wf[:6],
+            "categories": matched_wf_subs,
+            "use_cases": [],
+        })
+
     if type == "genai_agentic_tools":
         g_items = get_all_genai_tools()
         if cat_slug and cat_slug != "all":
@@ -1136,7 +1184,42 @@ async def search_page(
 ):
     query_str = validate_q(q)
     cat_slug = (cat or "all").strip()
-    search_type = type if type in {"tools", "stacks", "google_stack", "github_repo", "ecom_globalsites", "ai_knowledge_base", "genai_agentic_tools"} else "tools"
+    search_type = type if type in {"tools", "stacks", "google_stack", "github_repo", "ecom_globalsites", "ai_knowledge_base", "genai_agentic_tools", "ai_automation_workflows"} else "tools"
+
+    if search_type == "ai_automation_workflows":
+        all_items = get_all_workflow_agents()
+        subcategories = get_workflow_subcategories()
+        filtered_items = all_items
+        selected_subcategory = None
+        if cat_slug and cat_slug != "all":
+            selected_subcategory = cat_slug
+            filtered_items = [i for i in filtered_items if (i.get("subcategory") or "").lower() == cat_slug.lower()]
+        if query_str:
+            ql = query_str.lower()
+            filtered_items = [
+                i for i in filtered_items
+                if ql in " ".join([
+                    i.get("name", ""),
+                    i.get("subcategory", ""),
+                    i.get("framework", ""),
+                    i.get("tagline", ""),
+                    i.get("description", ""),
+                    " ".join(i.get("tool_stack", [])),
+                ]).lower()
+            ]
+        return templates.TemplateResponse(
+            request=request,
+            name="ai_automation_workflows/index.html",
+            context={
+                "items": filtered_items,
+                "total_count": len(all_items),
+                "subcategories": subcategories,
+                "metadata": get_workflow_metadata(),
+                "selected_subcategory": selected_subcategory,
+                "search_query": query_str,
+                "active_category_slug": "ai-automation-workflows",
+            },
+        )
 
     if search_type == "genai_agentic_tools":
         all_items = get_all_genai_tools()
@@ -1538,6 +1621,73 @@ async def industry_use_case_detail(
             "active_category_slug": "industry-tool-stacks",
         },
     )
+
+# ================= AI AUTOMATION WORKFLOWS ROUTES =================
+@app.get("/ai-automation-workflows/", response_class=HTMLResponse)
+async def ai_automation_workflows_overview(
+    request: Request,
+    subcategory: Optional[str] = None,
+    q: Optional[str] = None,
+):
+    all_items = get_all_workflow_agents()
+    subcategories = get_workflow_subcategories()
+    filtered_items = all_items
+    if subcategory:
+        filtered_items = [i for i in filtered_items if (i.get("subcategory") or "").lower() == subcategory.lower()]
+    if q:
+        ql = q.strip().lower()
+        filtered_items = [
+            i for i in filtered_items
+            if ql in " ".join([
+                i.get("name", ""),
+                i.get("subcategory", ""),
+                i.get("framework", ""),
+                i.get("tagline", ""),
+                i.get("description", ""),
+                " ".join(i.get("tool_stack", [])),
+            ]).lower()
+        ]
+    return templates.TemplateResponse(
+        request=request,
+        name="ai_automation_workflows/index.html",
+        context={
+            "items": filtered_items,
+            "total_count": len(all_items),
+            "subcategories": subcategories,
+            "metadata": get_workflow_metadata(),
+            "selected_subcategory": subcategory,
+            "search_query": q or "",
+            "active_category_slug": "ai-automation-workflows",
+        },
+    )
+
+
+@app.post("/api/ai-automation-workflows/run")
+async def run_ai_automation_workflow(request: Request):
+    try:
+        payload = await request.json()
+    except Exception:
+        raise HTTPException(status_code=400, detail="Invalid JSON request body")
+    if not isinstance(payload, dict):
+        raise HTTPException(status_code=400, detail="Request body must be a JSON object")
+
+    agent_slug = str(payload.get("agent_slug") or "").strip()
+    agent = get_workflow_agent(agent_slug)
+    if not agent:
+        raise HTTPException(status_code=404, detail="Workflow agent not found")
+
+    raw_inputs = payload.get("inputs") or {}
+    safe_inputs = {str(k): str(v) for k, v in raw_inputs.items()} if isinstance(raw_inputs, dict) else {}
+    result = await execute_workflow_agent(
+        agent=agent,
+        inputs=safe_inputs,
+        provider_id=str(payload.get("provider") or "sandbox"),
+        model=payload.get("model"),
+        api_key=payload.get("api_key"),
+        custom_endpoint=payload.get("custom_endpoint"),
+    )
+    return JSONResponse(result)
+
 
 # ================= GENAI & AGENTIC TOOLS ROUTES =================
 @app.get("/genai-agentic-tools/", response_class=HTMLResponse)

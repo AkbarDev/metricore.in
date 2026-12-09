@@ -120,6 +120,20 @@
                     </div>
                     <span>→</span>
                 </a>
+                <a 
+                    href="/ai-automation-workflows/"
+                    class="flex items-center gap-2.5 p-2 rounded-xl bg-gradient-to-r from-indigo-500/10 to-violet-500/10 hover:from-indigo-500/20 hover:to-violet-500/20 border border-indigo-500/25 text-xs text-indigo-300 hover:text-white font-bold transition-all"
+                >
+                    <span class="text-sm">⚙️</span>
+                    <div class="flex-1">
+                        <div class="flex items-center gap-1.5">
+                            <span>AI Automation Workflows</span>
+                            <span class="text-[9px] px-1.5 py-0.5 rounded bg-indigo-500/20 text-indigo-200 font-mono">RUN LIVE</span>
+                        </div>
+                        <div class="text-[10px] text-indigo-300/80 font-normal">Interactive agents &amp; free LLM runners</div>
+                    </div>
+                    <span>→</span>
+                </a>
             </div>
         </div>
 
@@ -178,6 +192,7 @@
                         {% set ecom_regions = get_ecom_regions_nav() %}
                         {% set kb_topics = get_kb_topics_nav() %}
                         {% set genai_subs = get_genai_subcategories_nav() %}
+                        {% set workflow_subs = get_workflow_subcategories_nav() %}
 
                         <div class="overflow-y-auto flex-1 max-h-[56vh] divide-y divide-slate-800/80" aria-label="Primary Category Sections">
                             <!-- 1. All categories (Expanded by default) -->
@@ -526,6 +541,53 @@
                                     {% endif %}
                                 </div>
                             </div>
+
+                            <!-- 8. AI Automation Workflows (Collapsible) -->
+                            <div class="bg-slate-950/30">
+                                <div class="flex items-center justify-between px-3 py-2 bg-slate-950/60 gap-2">
+                                    <a href="/ai-automation-workflows/" class="flex items-center gap-2 text-xs font-extrabold text-indigo-300 hover:text-white transition-colors">
+                                        <span>⚙️</span>
+                                        <span>AI Automation Workflows</span>
+                                    </a>
+                                    <div class="flex items-center gap-1.5">
+                                        <button
+                                            type="button"
+                                            onclick="selectPrimarySearchScope('ai_automation_workflows', 'all', 'AI Automation Workflows', '⚙️')"
+                                            class="px-2 py-1 rounded-lg bg-indigo-500/10 hover:bg-indigo-500/25 border border-indigo-500/25 text-[10px] font-bold text-indigo-300 hover:text-white cursor-pointer transition-colors"
+                                            title="Bind search bar to AI Automation Workflows"
+                                        >
+                                            🔍 Search
+                                        </button>
+                                        <button 
+                                            type="button"
+                                            onclick="toggleHeaderCatSection('sec-ai-workflows', this)"
+                                            aria-expanded="false"
+                                            aria-controls="sec-ai-workflows"
+                                            class="inline-flex items-center gap-1.5 px-2 py-1 rounded-lg bg-indigo-500/10 hover:bg-indigo-500/20 border border-indigo-500/25 text-[10px] font-mono text-indigo-300 cursor-pointer"
+                                        >
+                                            <span>{{ workflow_subs|length }} tracks</span>
+                                            <span class="sec-arrow transition-transform duration-200">▾</span>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div id="sec-ai-workflows" class="hidden p-2.5 grid grid-cols-1 sm:grid-cols-2 gap-1.5 border-t border-slate-800/60">
+                                    {% if workflow_subs %}
+                                        {% for ws in workflow_subs %}
+                                        <a href="/ai-automation-workflows/?subcategory={{ ws.slug|urlencode }}" class="cat-option flex items-center justify-between p-2 rounded-xl hover:bg-slate-800 text-slate-300 hover:text-white transition-colors" data-label="{{ ws.label }}">
+                                            <span class="flex items-center gap-2 truncate">
+                                                <span>{{ ws.icon }}</span>
+                                                <span class="truncate font-medium">{{ ws.label }}</span>
+                                            </span>
+                                            <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-950 text-indigo-300 border border-indigo-500/20 flex-shrink-0">{{ ws.count }}</span>
+                                        </a>
+                                        {% endfor %}
+                                    {% else %}
+                                        <a href="/ai-automation-workflows/" class="col-span-2 p-2 rounded-xl hover:bg-slate-800 text-indigo-300 text-[11px] font-medium text-center">
+                                            Open AI Automation Workflows →
+                                        </a>
+                                    {% endif %}
+                                </div>
+                            </div>
                         </div>
 
                         <!-- c) Footer Links: Reset | Google AI Stack | Git openrepo | Industry Stacks -> -->
@@ -572,6 +634,14 @@
                                 >
                                     <span>🤖</span>
                                     <span>GenAI &amp; Agentic</span>
+                                </a>
+                                <span class="text-slate-700">•</span>
+                                <a 
+                                    href="/ai-automation-workflows/"
+                                    class="inline-flex items-center gap-1 text-xs font-bold text-indigo-400 hover:text-indigo-300 transition-colors"
+                                >
+                                    <span>⚙️</span>
+                                    <span>AI Workflows</span>
                                 </a>
                                 <span class="text-slate-700">•</span>
                                 <a 
@@ -1007,6 +1077,13 @@
             if (dt) dt.value = 'genai_agentic_tools';
             if (mt) mt.value = 'genai_agentic_tools';
             applyCategoryState('all', 'GenAI & Agentic Tools', '🤖', false);
+        } else if (path.startsWith('/ai-automation-workflows')) {
+            currentMode = 'ai_automation_workflows';
+            const dt = document.getElementById('desktop-type-input');
+            const mt = document.getElementById('mobile-type-input');
+            if (dt) dt.value = 'ai_automation_workflows';
+            if (mt) mt.value = 'ai_automation_workflows';
+            applyCategoryState('all', 'AI Automation Workflows', '⚙️', false);
         } else if (path.startsWith('/industry-tool-stacks')) {
             currentMode = 'stacks';
             const dt = document.getElementById('desktop-type-input');
@@ -1189,6 +1266,8 @@
             placeholder = slug && slug !== 'all' ? `Search ${label} in Git openrepo...` : `Search Git openrepo repositories & topics...`;
         } else if (currentMode === 'genai_agentic_tools') {
             placeholder = slug && slug !== 'all' ? `Search ${label} in GenAI & Agentic Tools...` : `Search GenAI & Agentic tools...`;
+        } else if (currentMode === 'ai_automation_workflows') {
+            placeholder = slug && slug !== 'all' ? `Search ${label} in AI Automation Workflows...` : `Search interactive AI workflow agents...`;
         } else if (slug && slug !== 'all') {
             placeholder = `Search ${label} tools...`;
         }
@@ -1454,6 +1533,8 @@
                 ? 'Git openrepo'
                 : currentMode === 'genai_agentic_tools'
                 ? 'GenAI & Agentic Tools'
+                : currentMode === 'ai_automation_workflows'
+                ? 'AI Automation Workflows'
                 : 'AI Tools';
             g.appendChild(gTitle);
 
@@ -1474,7 +1555,7 @@
                 } else {
                     const icon = document.createElement('span');
                     icon.className = 'text-base flex-shrink-0';
-                    icon.textContent = currentMode === 'stacks' ? '💼' : currentMode === 'google_stack' ? '✨' : currentMode === 'github_repo' ? '🐙' : currentMode === 'genai_agentic_tools' ? '🤖' : '⚡';
+                    icon.textContent = currentMode === 'stacks' ? '💼' : currentMode === 'google_stack' ? '✨' : currentMode === 'github_repo' ? '🐙' : currentMode === 'genai_agentic_tools' ? '🤖' : currentMode === 'ai_automation_workflows' ? '⚙️' : '⚡';
                     left.appendChild(icon);
                 }
 

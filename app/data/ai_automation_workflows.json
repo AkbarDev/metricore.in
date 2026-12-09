@@ -1,0 +1,236 @@
+{
+  "metadata": {
+    "title": "AI Automation Workflows",
+    "subtitle": "Interactive Browser Agents powered by Free LLM Aggregators (OpenRouter, OmniRoute, OpenCode) & LangChain / LangGraph / n8n",
+    "last_updated": "2026-12-09",
+    "beginner_kit": [
+      {
+        "name": "LangChain",
+        "role": "Composable Prompts, Tools & Memory",
+        "color": "emerald",
+        "description": "Standardizes LLM calls, structured output parsers, and tool-calling chains across OpenRouter, OmniRoute, and OpenCode."
+      },
+      {
+        "name": "LangGraph",
+        "role": "Stateful Multi-Step Agent Graphs",
+        "color": "violet",
+        "description": "Orchestrates cyclical planner → tool → verifier state machines with human-in-the-loop checkpoints and fallback edges."
+      },
+      {
+        "name": "n8n",
+        "role": "Visual Webhook & API Automation",
+        "color": "amber",
+        "description": "Connects triggers, HTTP nodes, databases, and AI agent nodes with inspectable step-by-step JSON payloads."
+      }
+    ],
+    "llm_providers": [
+      {
+        "id": "sandbox",
+        "name": "Built-in Sandbox Simulator (No Key Required)",
+        "endpoint": "local://sandbox",
+        "default_model": "metricore-arch-sim-v1",
+        "models": ["metricore-arch-sim-v1"],
+        "requires_key": false,
+        "notes": "Runs the full LangGraph / n8n node trace and generates structured output immediately in-browser without an API key."
+      },
+      {
+        "id": "openrouter",
+        "name": "OpenRouter (Free Tier Pool)",
+        "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+        "default_model": "meta-llama/llama-3.3-70b-instruct:free",
+        "models": [
+          "meta-llama/llama-3.3-70b-instruct:free",
+          "google/gemma-2-9b-it:free",
+          "qwen/qwen-2.5-72b-instruct:free",
+          "mistralai/mistral-7b-instruct:free"
+        ],
+        "requires_key": true,
+        "notes": "Cloud aggregator offering zero-cost :free open-weight models via a single OpenRouter API key."
+      },
+      {
+        "id": "omniroute",
+        "name": "OmniRoute (Local Meta-Gateway)",
+        "endpoint": "http://localhost:20128/v1/chat/completions",
+        "default_model": "auto-free-fallback",
+        "models": [
+          "auto-free-fallback",
+          "openrouter/free",
+          "groq/llama-3.3-70b-versatile"
+        ],
+        "requires_key": false,
+        "notes": "Self-hosted OpenAI-compatible gateway on localhost:20128 pooling OpenRouter, Groq, Mistral, and local models with auto-fallback."
+      },
+      {
+        "id": "opencode",
+        "name": "OpenCode / Custom OpenAI-Compatible",
+        "endpoint": "http://localhost:20128/v1/chat/completions",
+        "default_model": "qwen/qwen-2.5-coder-32b-instruct:free",
+        "models": [
+          "qwen/qwen-2.5-coder-32b-instruct:free",
+          "deepseek/deepseek-r1:free",
+          "custom-model"
+        ],
+        "requires_key": false,
+        "notes": "Route coding and workflow agents through OpenCode or any OpenAI-compatible free endpoint."
+      },
+      {
+        "id": "groq",
+        "name": "Groq (Free Ultra-Fast Inference)",
+        "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+        "default_model": "llama-3.3-70b-versatile",
+        "models": [
+          "llama-3.3-70b-versatile",
+          "llama-3.1-8b-instant",
+          "mixtral-8x7b-32768"
+        ],
+        "requires_key": true,
+        "notes": "High-speed LPU inference with generous free rate limits for real-time interactive agents."
+      }
+    ],
+    "competitor_benchmarks": [
+      {
+        "platform": "Agent.ai",
+        "strength": "Zero-setup browser agent marketplace, forking, social discovery",
+        "our_edge": "Open-architecture LangGraph/n8n blueprints + free OpenRouter/OmniRoute routing (no $10-$29/mo lock-in)"
+      },
+      {
+        "platform": "Dify",
+        "strength": "Split-screen Prompt IDE, model switcher, live preview playground",
+        "our_edge": "Pre-wired free aggregator pool + downloadable starter kits ready to self-host"
+      },
+      {
+        "platform": "n8n",
+        "strength": "Inspectable JSON input/output per node, 400+ SaaS integrations",
+        "our_edge": "Interactive in-browser execution trace with instant node payload inspection"
+      },
+      {
+        "platform": "Relevance AI",
+        "strength": "Role-based multi-agent teams & human-in-the-loop review gates",
+        "our_edge": "Transparent system instructions & customizable tool-stack slots"
+      }
+    ]
+  },
+  "subcategories": [
+    {"slug": "Starter Templates", "label": "Starter Templates", "icon": "🚀"},
+    {"slug": "Research & Intelligence", "label": "Research & Intelligence", "icon": "🔍"},
+    {"slug": "Content & SEO", "label": "Content & SEO", "icon": "✍️"},
+    {"slug": "Data & Operations", "label": "Data & Operations", "icon": "⚙️"},
+    {"slug": "Developer & Coding", "label": "Developer & Coding", "icon": "💻"}
+  ],
+  "agents": [
+    {
+      "slug": "competitor-research-agent",
+      "name": "Competitor & Market Intelligence Agent",
+      "subcategory": "Research & Intelligence",
+      "icon": "🔍",
+      "framework": "LangGraph",
+      "tool_stack": ["LangGraph", "LangChain", "OpenRouter", "Structured JSON"],
+      "tagline": "Benchmarks any product or niche into positioning, SWOT, and GTM gaps.",
+      "description": "Stateful 4-node LangGraph workflow that decomposes a target market query, extracts competitor angles, evaluates differentiation gaps, and outputs an actionable executive brief.",
+      "recommended_provider": "openrouter",
+      "architecture_nodes": [
+        {"id": "intake", "label": "1. Scope & Entity Parser", "engine": "LangChain", "role": "Normalizes company/niche & extracts comparison dimensions"},
+        {"id": "research", "label": "2. Signal Synthesizer", "engine": "LangGraph", "role": "Evaluates pricing, UX, distribution, and moat"},
+        {"id": "critique", "label": "3. Differentiation Gate", "engine": "LangGraph", "role": "Identifies underserved gaps & counter-positioning"},
+        {"id": "output", "label": "4. Executive Brief Builder", "engine": "LangChain", "role": "Formats markdown report + action checklist"}
+      ],
+      "system_prompt": "You are a Senior Market Intelligence Agent running on a 4-stage LangGraph pipeline. Given a product, company, or niche and an objective, produce: (1) Market Positioning Summary, (2) Top 3 Competitor Benchmarks (strengths & weaknesses), (3) Differentiation Gaps & Unfair Advantages, and (4) 3 Concrete Next Actions. Keep output crisp, structured, and factual.",
+      "input_fields": [
+        {"name": "target", "label": "Product / Company / Niche", "type": "text", "placeholder": "e.g., AI agent marketplaces like Agent.ai", "default": "Interactive AI agent marketplace using free LLM aggregators"},
+        {"name": "objective", "label": "Research Objective", "type": "textarea", "placeholder": "What decision should this analysis inform?", "default": "Identify how to outperform Agent.ai and Dify on UX, free model routing, and developer transparency."}
+      ],
+      "starter_code": "from langgraph.graph import StateGraph, END\n# Nodes: intake -> research -> critique -> output\n# Model: OpenRouter / OmniRoute (OpenAI-compatible)"
+    },
+    {
+      "slug": "seo-content-pipeline-agent",
+      "name": "SEO Topic Cluster & Brief Agent",
+      "subcategory": "Content & SEO",
+      "icon": "✍️",
+      "framework": "LangChain",
+      "tool_stack": ["LangChain", "OpenRouter", "OmniRoute", "n8n Webhook"],
+      "tagline": "Generates search-intent clusters, H1-H3 outlines, and distribution hooks.",
+      "description": "Beginner-friendly LangChain sequential chain that turns a seed keyword and audience into a full SEO pillar brief, FAQ schema ideas, and social distribution angles.",
+      "recommended_provider": "openrouter",
+      "architecture_nodes": [
+        {"id": "intent", "label": "1. Search Intent Classifier", "engine": "LangChain", "role": "Classifies informational vs commercial intent"},
+        {"id": "cluster", "label": "2. Topic Cluster Generator", "engine": "LangChain", "role": "Builds 5 supporting long-tail subtopics"},
+        {"id": "outline", "label": "3. H2/H3 Brief Architect", "engine": "LangChain", "role": "Creates structured article outline + FAQs"},
+        {"id": "hooks", "label": "4. Social Distribution Pack", "engine": "n8n", "role": "Formats LinkedIn/X/YouTube hooks for n8n publishing"}
+      ],
+      "system_prompt": "You are an SEO & Content Strategist Agent. Given a seed topic and target audience, output: (1) Primary Search Intent & Title Options, (2) 5 Long-Tail Cluster Keywords, (3) Structured H2/H3 Content Outline, and (4) 3 Distribution Hooks for social/newsletter channels.",
+      "input_fields": [
+        {"name": "topic", "label": "Seed Keyword / Topic", "type": "text", "placeholder": "e.g., Free OpenRouter LLM workflows", "default": "Building zero-cost AI agents with OpenRouter and OmniRoute"},
+        {"name": "audience", "label": "Target Audience", "type": "text", "placeholder": "e.g., Indie hackers, automation engineers", "default": "Founders, marketers, and automation builders"}
+      ],
+      "starter_code": "from langchain_core.prompts import ChatPromptTemplate\nchain = prompt | llm  # OpenRouter :free or OmniRoute"
+    },
+    {
+      "slug": "n8n-workflow-architect-agent",
+      "name": "n8n & LangGraph Workflow Architect",
+      "subcategory": "Starter Templates",
+      "icon": "🚀",
+      "framework": "n8n",
+      "tool_stack": ["n8n", "LangGraph", "LangChain", "OmniRoute"],
+      "tagline": "Converts plain-English automation ideas into n8n node blueprints & error rules.",
+      "description": "Starter kit meta-agent that designs your automation architecture: trigger, data transforms, AI agent node, fallback LLM routing, and retry/alerting guardrails.",
+      "recommended_provider": "omniroute",
+      "architecture_nodes": [
+        {"id": "trigger", "label": "1. Trigger & Schema Designer", "engine": "n8n", "role": "Defines Webhook/Cron/App trigger and payload shape"},
+        {"id": "graph", "label": "2. Agent & Tool Planner", "engine": "LangGraph", "role": "Maps LLM nodes, tools, and memory requirements"},
+        {"id": "fallback", "label": "3. Free LLM Fallback Router", "engine": "OmniRoute", "role": "Configures OpenRouter -> Groq -> local fallback chain"},
+        {"id": "guardrails", "label": "4. Error & HIL Checkpoint", "engine": "n8n", "role": "Adds retry logic, rate-limit backoff, and approval gate"}
+      ],
+      "system_prompt": "You are an n8n & LangGraph Solutions Architect. Given a workflow goal and tools, design a production-ready beginner blueprint with: (1) Step-by-step Node Sequence, (2) Exact JSON Input/Output Contract between nodes, (3) Free LLM Provider Routing Strategy (OpenRouter/OmniRoute/OpenCode), and (4) Error Handling & Human-in-the-Loop checkpoints.",
+      "input_fields": [
+        {"name": "goal", "label": "Automation Goal", "type": "textarea", "placeholder": "Describe what the agent should automate...", "default": "Watch new YouTube comments or form leads, classify intent with a free LLM, and draft a personalized response for human approval."},
+        {"name": "stack", "label": "Preferred Stack / Tools", "type": "text", "placeholder": "e.g., n8n, LangGraph, Slack, Google Sheets", "default": "n8n, LangGraph, OmniRoute, Google Sheets"}
+      ],
+      "starter_code": "{\n  \"nodes\": [\"Webhook Trigger\", \"OmniRoute LLM\", \"IF Confidence >= 0.8\", \"Slack Approval\"],\n  \"fallback\": \"openrouter:free -> groq\"\n}"
+    },
+    {
+      "slug": "data-triage-operations-agent",
+      "name": "Operations & Lead Triage Agent",
+      "subcategory": "Data & Operations",
+      "icon": "⚙️",
+      "framework": "n8n",
+      "tool_stack": ["n8n", "LangChain", "OpenRouter", "JSON Schema"],
+      "tagline": "Scores inbound leads/tickets, extracts structured fields, and drafts replies.",
+      "description": "Deterministic operations agent combining structured JSON extraction with priority scoring and human-in-the-loop response drafting.",
+      "recommended_provider": "openrouter",
+      "architecture_nodes": [
+        {"id": "parse", "label": "1. Field Extractor", "engine": "LangChain", "role": "Extracts entity, urgency, budget, and intent"},
+        {"id": "score", "label": "2. Priority Scorer", "engine": "n8n", "role": "Applies deterministic P1/P2/P3 routing rules"},
+        {"id": "draft", "label": "3. Reply Drafter", "engine": "LangChain", "role": "Writes concise, context-aware response"},
+        {"id": "approval", "label": "4. HIL Review Gate", "engine": "n8n", "role": "Holds outbound message for 1-click user approval"}
+      ],
+      "system_prompt": "You are an Operations Triage Agent. Given raw inbound message text, return: (1) Extracted JSON Summary (sender_intent, urgency_1_to_5, category, key_entities), (2) Routing Priority (P1/P2/P3) with reason, and (3) A polite, concise draft reply ready for human approval.",
+      "input_fields": [
+        {"name": "payload", "label": "Inbound Message / Lead / Ticket", "type": "textarea", "placeholder": "Paste a customer email, lead form, or support ticket...", "default": "Hi team, we run a 15-person marketing agency and want to deploy 6 automated reporting agents using OpenRouter and n8n by next Friday. Can you share pricing and setup options?"},
+        {"name": "tone", "label": "Reply Tone", "type": "select", "options": ["Executive & Concise", "Friendly & Consultative", "Technical & Direct"], "default": "Executive & Concise"}
+      ],
+      "starter_code": "structured_llm = llm.with_structured_output(TriageSchema)\nresult = structured_llm.invoke(inbound_text)"
+    },
+    {
+      "slug": "opencode-code-reviewer-agent",
+      "name": "OpenCode Workflow & Prompt Debugger",
+      "subcategory": "Developer & Coding",
+      "icon": "💻",
+      "framework": "LangGraph",
+      "tool_stack": ["OpenCode", "OmniRoute", "LangGraph", "Python"],
+      "tagline": "Audits agent prompts, LangGraph state bugs, and n8n expressions.",
+      "description": "Developer-focused agent tuned for OpenCode and free coding models (Qwen Coder / DeepSeek R1) to spot prompt-injection risks, missing fallback edges, and schema mismatches.",
+      "recommended_provider": "opencode",
+      "architecture_nodes": [
+        {"id": "ast", "label": "1. Spec & Code Inspector", "engine": "OpenCode", "role": "Parses prompt/code/workflow snippet"},
+        {"id": "risk", "label": "2. Failure & Security Audit", "engine": "LangGraph", "role": "Checks loops, rate-limit handling, and injection risks"},
+        {"id": "patch", "label": "3. Refactor & Fix Generator", "engine": "OpenCode", "role": "Produces minimal, production-ready patch"}
+      ],
+      "system_prompt": "You are an AI Systems Engineer powered by OpenCode & LangGraph. Inspect the provided prompt, workflow, or code snippet and return: (1) Top Bugs or Architectural Risks, (2) Reliability & Fallback Recommendations, and (3) Improved Code or Prompt Snippet.",
+      "input_fields": [
+        {"name": "snippet", "label": "Code, Prompt, or Workflow Snippet", "type": "textarea", "placeholder": "Paste Python/LangGraph/n8n code or system prompt...", "default": "def run_agent(query):\n    res = openrouter_call(query)\n    return res['choices'][0]['message']['content']"},
+        {"name": "focus", "label": "Audit Focus", "type": "select", "options": ["Reliability & Fallbacks", "Security & Prompt Injection", "Latency & Token Cost"], "default": "Reliability & Fallbacks"}
+      ],
+      "starter_code": "# Point OpenCode to OmniRoute:\n# OPENAI_BASE_URL=http://localhost:20128/v1"
+    }
+  ]
+}

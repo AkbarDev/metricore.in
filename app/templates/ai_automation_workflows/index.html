@@ -1,0 +1,512 @@
+{% extends "base.html" %}
+
+{% block title %}AI Automation Workflows — Interactive Agents & Free LLM Runner | Metricore{% endblock %}
+{% block meta_description %}Run interactive browser-based AI agents powered by free LLM aggregators (OpenRouter, OmniRoute, OpenCode, Groq) and inspect LangChain, LangGraph, and n8n architectures.{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-8">
+
+    <!-- ================= HERO & BEGINNER KIT ARCHITECTURE ================= -->
+    <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-slate-950 to-indigo-950/60 border border-indigo-500/25 p-6 sm:p-8 shadow-2xl">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+            <div class="space-y-3 max-w-3xl">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/15 border border-indigo-400/30 text-indigo-300 text-xs font-bold tracking-wide">
+                    <span>⚡</span>
+                    <span>INTERACTIVE AGENT STUDIO &amp; WORKFLOW MARKETPLACE</span>
+                </div>
+                <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white">
+                    AI Automation Workflows
+                </h1>
+                <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                    Run interactive browser agents directly against free LLM aggregators
+                    (<span class="text-emerald-300 font-semibold">OpenRouter :free</span>,
+                    <span class="text-cyan-300 font-semibold">OmniRoute</span>,
+                    <span class="text-violet-300 font-semibold">OpenCode</span>,
+                    <span class="text-amber-300 font-semibold">Groq</span>) or our instant
+                    <span class="text-white font-semibold">Zero-Key Sandbox Simulator</span>.
+                    Every agent exposes its <span class="text-indigo-300 font-semibold">LangChain / LangGraph / n8n</span> node architecture, system instructions, and live execution trace.
+                </p>
+            </div>
+            <div class="grid grid-cols-3 gap-3 shrink-0">
+                <div class="rounded-2xl bg-slate-900/90 border border-slate-800 px-4 py-3 text-center">
+                    <div class="text-xl sm:text-2xl font-extrabold text-white">{{ total_count }}</div>
+                    <div class="text-[11px] text-slate-400 font-medium">Live Agents</div>
+                </div>
+                <div class="rounded-2xl bg-slate-900/90 border border-slate-800 px-4 py-3 text-center">
+                    <div class="text-xl sm:text-2xl font-extrabold text-emerald-400">{{ metadata.llm_providers|length }}</div>
+                    <div class="text-[11px] text-slate-400 font-medium">LLM Routers</div>
+                </div>
+                <div class="rounded-2xl bg-slate-900/90 border border-slate-800 px-4 py-3 text-center">
+                    <div class="text-xl sm:text-2xl font-extrabold text-indigo-400">$0</div>
+                    <div class="text-[11px] text-slate-400 font-medium">Free-Tier First</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Beginner Kit Architecture Strip -->
+        <div class="mt-6 pt-6 border-t border-slate-800/80">
+            <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
+                <h2 class="text-xs font-extrabold uppercase tracking-wider text-indigo-300">
+                    Beginner Kit Agent Architecture (Extensible Tool Stack)
+                </h2>
+                <span class="text-[11px] text-slate-400">
+                    Built on LangChain + LangGraph + n8n — ready for additional tool stacks
+                </span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                {% for kit in metadata.beginner_kit %}
+                <div class="rounded-2xl bg-slate-900/75 border border-slate-800 p-4 space-y-1.5">
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm font-bold text-white">{{ kit.name }}</span>
+                        <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-500/25">{{ kit.role }}</span>
+                    </div>
+                    <p class="text-xs text-slate-400 leading-relaxed">{{ kit.description }}</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= COMPETITOR BENCHMARK MATRIX ================= -->
+    <section class="rounded-3xl bg-slate-900/70 border border-slate-800 p-5 sm:p-6 space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div>
+                <h2 class="text-sm sm:text-base font-extrabold text-white">Marketplace Benchmark: Agent.ai, Dify, n8n &amp; Relevance AI vs Metricore</h2>
+                <p class="text-xs text-slate-400">Combining instant browser sandboxing with transparent open-source orchestration and zero-cost LLM aggregator routing.</p>
+            </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            {% for bm in metadata.competitor_benchmarks %}
+            <div class="rounded-2xl bg-slate-950/80 border border-slate-800/90 p-3.5 space-y-1.5">
+                <div class="text-xs font-extrabold text-white">{{ bm.platform }}</div>
+                <div class="text-[11px] text-slate-400"><span class="text-slate-300 font-semibold">Benchmark:</span> {{ bm.strength }}</div>
+                <div class="text-[11px] text-emerald-300/90"><span class="font-semibold text-emerald-300">Our Edge:</span> {{ bm.our_edge }}</div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- ================= SUBCATEGORY PILLS & SEARCH ================= -->
+    <section class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="flex items-center gap-2 flex-wrap">
+            <a href="/ai-automation-workflows/"
+               class="px-3.5 py-2 rounded-xl text-xs font-bold transition-all border {% if not selected_subcategory %}bg-indigo-600 text-white border-indigo-500 shadow-lg shadow-indigo-500/20{% else %}bg-slate-900 text-slate-300 border-slate-800 hover:border-slate-700 hover:text-white{% endif %}">
+                All Agents ({{ total_count }})
+            </a>
+            {% for sub in subcategories %}
+            <a href="/ai-automation-workflows/?subcategory={{ sub.slug|urlencode }}{% if search_query %}&q={{ search_query|urlencode }}{% endif %}"
+               class="px-3.5 py-2 rounded-xl text-xs font-bold transition-all border inline-flex items-center gap-1.5 {% if selected_subcategory and selected_subcategory|lower == sub.slug|lower %}bg-indigo-600 text-white border-indigo-500 shadow-lg shadow-indigo-500/20{% else %}bg-slate-900 text-slate-300 border-slate-800 hover:border-slate-700 hover:text-white{% endif %}">
+                <span>{{ sub.icon }}</span>
+                <span>{{ sub.label }}</span>
+                <span class="text-[10px] font-mono opacity-80">({{ sub.count }})</span>
+            </a>
+            {% endfor %}
+        </div>
+
+        <form method="GET" action="/ai-automation-workflows/" class="flex items-center gap-2 w-full md:w-80">
+            {% if selected_subcategory %}
+            <input type="hidden" name="subcategory" value="{{ selected_subcategory }}">
+            {% endif %}
+            <input type="text" name="q" value="{{ search_query }}" placeholder="Filter workflow agents..."
+                   class="flex-1 px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-800 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500">
+            <button type="submit" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition-colors">
+                Filter
+            </button>
+        </form>
+    </section>
+
+    <!-- ================= 2-PANE AGENT MARKETPLACE & LIVE INTERACTIVE STUDIO ================= -->
+    {% if items %}
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- Left Column: Agent Cards -->
+        <div class="lg:col-span-5 space-y-3" id="agent-catalog-list">
+            {% for agent in items %}
+            <div
+                class="agent-card rounded-2xl bg-slate-900/90 border {% if loop.first %}border-indigo-500 ring-1 ring-indigo-500/40{% else %}border-slate-800 hover:border-slate-700{% endif %} p-4 transition-all cursor-pointer space-y-3"
+                data-agent-slug="{{ agent.slug }}"
+                onclick="selectWorkflowAgent('{{ agent.slug }}')"
+            >
+                <div class="flex items-start justify-between gap-3">
+                    <div class="flex items-start gap-3">
+                        <span class="text-2xl leading-none mt-0.5">{{ agent.icon }}</span>
+                        <div>
+                            <h3 class="text-sm font-extrabold text-white">{{ agent.name }}</h3>
+                            <div class="text-[11px] text-indigo-300 font-semibold">{{ agent.subcategory }}</div>
+                        </div>
+                    </div>
+                    <span class="shrink-0 text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/25">
+                        {{ agent.framework }}
+                    </span>
+                </div>
+                <p class="text-xs text-slate-300 leading-relaxed">{{ agent.tagline }}</p>
+                <div class="flex items-center justify-between gap-2 pt-1">
+                    <div class="flex flex-wrap gap-1">
+                        {% for tool in agent.tool_stack %}
+                        <span class="text-[10px] px-2 py-0.5 rounded-md bg-slate-950 text-slate-300 border border-slate-800">{{ tool }}</span>
+                        {% endfor %}
+                    </div>
+                    <button type="button"
+                            onclick="event.stopPropagation(); selectWorkflowAgent('{{ agent.slug }}')"
+                            class="shrink-0 px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] font-bold transition-colors">
+                        Run ▶
+                    </button>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- Right Column: Live Interactive Agent Studio -->
+        <div class="lg:col-span-7 rounded-3xl bg-slate-900/95 border border-slate-800 p-5 sm:p-6 space-y-5 lg:sticky lg:top-24" id="agent-runner-panel">
+            <!-- Selected Agent Header -->
+            <div class="flex items-start justify-between gap-4 border-b border-slate-800 pb-4">
+                <div class="space-y-1">
+                    <div class="flex items-center gap-2">
+                        <span id="runner-agent-icon" class="text-2xl"></span>
+                        <h2 id="runner-agent-name" class="text-lg sm:text-xl font-extrabold text-white">Select an Agent</h2>
+                    </div>
+                    <p id="runner-agent-desc" class="text-xs text-slate-300 leading-relaxed"></p>
+                </div>
+                <span id="runner-agent-framework" class="shrink-0 text-[11px] font-mono px-2.5 py-1 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-500/30"></span>
+            </div>
+
+            <!-- Free LLM Provider Router -->
+            <div class="rounded-2xl bg-slate-950/90 border border-slate-800 p-4 space-y-3">
+                <div class="flex items-center justify-between flex-wrap gap-2">
+                    <label for="llm-provider-select" class="text-xs font-extrabold uppercase tracking-wider text-emerald-300">
+                        Free LLM Processing Engine
+                    </label>
+                    <span id="provider-note" class="text-[11px] text-slate-400"></span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <select id="llm-provider-select" onchange="onProviderChange()"
+                                class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white focus:outline-none focus:border-indigo-500">
+                            {% for p in metadata.llm_providers %}
+                            <option value="{{ p.id }}">{{ p.name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div>
+                        <select id="llm-model-select"
+                                class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white focus:outline-none focus:border-indigo-500">
+                        </select>
+                    </div>
+                </div>
+                <div id="provider-advanced-row" class="grid grid-cols-1 sm:grid-cols-2 gap-3 hidden">
+                    <input type="password" id="llm-api-key" placeholder="Optional API key (never stored server-side)"
+                           class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500">
+                    <input type="text" id="llm-custom-endpoint" placeholder="Endpoint URL"
+                           class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-slate-300 placeholder-slate-500 focus:outline-none focus:border-indigo-500">
+                </div>
+            </div>
+
+            <!-- Dynamic Agent Inputs -->
+            <form id="agent-run-form" onsubmit="runActiveWorkflowAgent(event)" class="space-y-4">
+                <div id="runner-dynamic-inputs" class="space-y-3"></div>
+                <div class="flex items-center justify-between gap-3 flex-wrap pt-1">
+                    <button type="button" onclick="loadAgentExample()"
+                            class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold transition-colors">
+                        ↺ Load Example Inputs
+                    </button>
+                    <button type="submit" id="run-agent-btn"
+                            class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white text-xs sm:text-sm font-extrabold shadow-lg shadow-indigo-500/25 transition-all cursor-pointer">
+                        ▶ Run Agent Workflow
+                    </button>
+                </div>
+            </form>
+
+            <!-- Studio Output / Architecture / Trace Tabs -->
+            <div class="border-t border-slate-800 pt-4 space-y-3">
+                <div class="flex items-center gap-2 border-b border-slate-800 pb-2">
+                    <button type="button" onclick="switchStudioTab('output')" id="tab-btn-output"
+                            class="studio-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white">
+                        Result Output
+                    </button>
+                    <button type="button" onclick="switchStudioTab('architecture')" id="tab-btn-architecture"
+                            class="studio-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:text-white">
+                        Architecture &amp; Instructions
+                    </button>
+                    <button type="button" onclick="switchStudioTab('trace')" id="tab-btn-trace"
+                            class="studio-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:text-white">
+                        Execution Trace (JSON)
+                    </button>
+                </div>
+
+                <!-- Output Tab -->
+                <div id="studio-tab-output" class="space-y-2">
+                    <div class="flex items-center justify-between text-[11px] text-slate-400">
+                        <span id="output-status-badge">Ready — click "Run Agent Workflow" to execute.</span>
+                        <button type="button" onclick="copyAgentOutput()" class="text-indigo-300 hover:text-white font-semibold">Copy Output</button>
+                    </div>
+                    <pre id="agent-output-box" class="whitespace-pre-wrap break-words rounded-2xl bg-slate-950 border border-slate-800 p-4 text-xs text-slate-200 leading-relaxed min-h-[160px] max-h-[420px] overflow-y-auto font-sans">Select inputs above and run the agent to generate live structured output.</pre>
+                </div>
+
+                <!-- Architecture Tab -->
+                <div id="studio-tab-architecture" class="hidden space-y-4">
+                    <div>
+                        <div class="text-[11px] font-bold uppercase tracking-wider text-indigo-300 mb-2">Node Pipeline</div>
+                        <div id="runner-architecture-nodes" class="space-y-2"></div>
+                    </div>
+                    <div>
+                        <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-300 mb-1.5">System Instructions</div>
+                        <pre id="runner-system-prompt" class="whitespace-pre-wrap rounded-xl bg-slate-950 border border-slate-800 p-3 text-xs text-slate-300"></pre>
+                    </div>
+                    <div>
+                        <div class="text-[11px] font-bold uppercase tracking-wider text-amber-300 mb-1.5">Beginner Kit Snippet</div>
+                        <pre id="runner-starter-code" class="whitespace-pre-wrap rounded-xl bg-slate-950 border border-slate-800 p-3 text-xs font-mono text-amber-200"></pre>
+                    </div>
+                </div>
+
+                <!-- Trace Tab -->
+                <div id="studio-tab-trace" class="hidden space-y-2">
+                    <div id="runner-trace-list" class="space-y-2 text-xs text-slate-300">
+                        <div class="rounded-xl bg-slate-950 border border-slate-800 p-4 text-slate-400">
+                            Run the agent to inspect n8n/LangGraph node-by-node JSON input/output payloads and latencies.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    {% else %}
+    <div class="rounded-3xl bg-slate-900/80 border border-slate-800 p-10 text-center space-y-3">
+        <div class="text-3xl">⚡</div>
+        <div class="text-base font-bold text-white">No workflow agents matched your filter</div>
+        <a href="/ai-automation-workflows/" class="inline-block px-4 py-2 rounded-xl bg-indigo-500/20 text-indigo-200 border border-indigo-500/30 text-xs font-bold">
+            Show All Workflow Agents
+        </a>
+    </div>
+    {% endif %}
+</div>
+
+<script>
+const WORKFLOW_AGENTS = {{ items|tojson }};
+const LLM_PROVIDERS = {{ metadata.llm_providers|tojson }};
+let activeAgent = WORKFLOW_AGENTS.length ? WORKFLOW_AGENTS[0] : null;
+
+function onProviderChange() {
+    const provId = document.getElementById('llm-provider-select').value;
+    const prov = LLM_PROVIDERS.find(p => p.id === provId) || LLM_PROVIDERS[0];
+    const modelSel = document.getElementById('llm-model-select');
+    const advRow = document.getElementById('provider-advanced-row');
+    const endpointInput = document.getElementById('llm-custom-endpoint');
+    const noteEl = document.getElementById('provider-note');
+
+    modelSel.innerHTML = '';
+    (prov.models || []).forEach(m => {
+        const opt = document.createElement('option');
+        opt.value = m;
+        opt.textContent = m;
+        modelSel.appendChild(opt);
+    });
+    noteEl.textContent = prov.notes || '';
+    if (prov.id === 'sandbox') {
+        advRow.classList.add('hidden');
+    } else {
+        advRow.classList.remove('hidden');
+        endpointInput.value = prov.endpoint || '';
+    }
+}
+
+function selectWorkflowAgent(slug) {
+    const found = WORKFLOW_AGENTS.find(a => a.slug === slug);
+    if (!found) return;
+    activeAgent = found;
+
+    document.querySelectorAll('.agent-card').forEach(card => {
+        if (card.dataset.agentSlug === slug) {
+            card.classList.add('border-indigo-500', 'ring-1', 'ring-indigo-500/40');
+            card.classList.remove('border-slate-800');
+        } else {
+            card.classList.remove('border-indigo-500', 'ring-1', 'ring-indigo-500/40');
+            card.classList.add('border-slate-800');
+        }
+    });
+
+    document.getElementById('runner-agent-icon').textContent = found.icon || '⚡';
+    document.getElementById('runner-agent-name').textContent = found.name;
+    document.getElementById('runner-agent-desc').textContent = found.description || '';
+    document.getElementById('runner-agent-framework').textContent = found.framework || 'LangGraph';
+    document.getElementById('runner-system-prompt').textContent = found.system_prompt || '';
+    document.getElementById('runner-starter-code').textContent = found.starter_code || '';
+
+    // Render architecture nodes
+    const nodesContainer = document.getElementById('runner-architecture-nodes');
+    nodesContainer.innerHTML = '';
+    (found.architecture_nodes || []).forEach(n => {
+        const div = document.createElement('div');
+        div.className = 'rounded-xl bg-slate-950 border border-slate-800 p-3 flex items-start justify-between gap-3';
+        div.innerHTML = `
+            <div>
+                <div class="text-xs font-bold text-white">${escapeHtml(n.label)}</div>
+                <div class="text-[11px] text-slate-400 mt-0.5">${escapeHtml(n.role)}</div>
+            </div>
+            <span class="shrink-0 text-[10px] font-mono px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-300 border border-indigo-500/25">${escapeHtml(n.engine)}</span>
+        `;
+        nodesContainer.appendChild(div);
+    });
+
+    // Render dynamic inputs
+    const inputsContainer = document.getElementById('runner-dynamic-inputs');
+    inputsContainer.innerHTML = '';
+    (found.input_fields || []).forEach(field => {
+        const wrap = document.createElement('div');
+        wrap.className = 'space-y-1';
+        const label = document.createElement('label');
+        label.className = 'block text-xs font-bold text-slate-200';
+        label.textContent = field.label;
+        wrap.appendChild(label);
+
+        let el;
+        if (field.type === 'textarea') {
+            el = document.createElement('textarea');
+            el.rows = 3;
+        } else if (field.type === 'select') {
+            el = document.createElement('select');
+            (field.options || []).forEach(optVal => {
+                const o = document.createElement('option');
+                o.value = optVal;
+                o.textContent = optVal;
+                el.appendChild(o);
+            });
+        } else {
+            el = document.createElement('input');
+            el.type = 'text';
+        }
+        el.name = field.name;
+        el.dataset.defaultValue = field.default || '';
+        el.value = field.default || '';
+        if (field.placeholder) el.placeholder = field.placeholder;
+        el.className = 'agent-input-field w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500';
+        wrap.appendChild(el);
+        inputsContainer.appendChild(wrap);
+    });
+}
+
+function loadAgentExample() {
+    document.querySelectorAll('.agent-input-field').forEach(el => {
+        el.value = el.dataset.defaultValue || '';
+    });
+}
+
+function switchStudioTab(tab) {
+    ['output', 'architecture', 'trace'].forEach(t => {
+        const panel = document.getElementById('studio-tab-' + t);
+        const btn = document.getElementById('tab-btn-' + t);
+        if (t === tab) {
+            panel.classList.remove('hidden');
+            btn.classList.add('bg-indigo-600', 'text-white');
+            btn.classList.remove('bg-slate-800', 'text-slate-300');
+        } else {
+            panel.classList.add('hidden');
+            btn.classList.remove('bg-indigo-600', 'text-white');
+            btn.classList.add('bg-slate-800', 'text-slate-300');
+        }
+    });
+}
+
+async function runActiveWorkflowAgent(e) {
+    e.preventDefault();
+    if (!activeAgent) return;
+
+    const btn = document.getElementById('run-agent-btn');
+    const statusBadge = document.getElementById('output-status-badge');
+    const outputBox = document.getElementById('agent-output-box');
+
+    const inputs = {};
+    document.querySelectorAll('.agent-input-field').forEach(el => {
+        inputs[el.name] = el.value;
+    });
+
+    const provider = document.getElementById('llm-provider-select').value;
+    const model = document.getElementById('llm-model-select').value;
+    const apiKey = document.getElementById('llm-api-key').value;
+    const customEndpoint = document.getElementById('llm-custom-endpoint').value;
+
+    btn.disabled = true;
+    btn.textContent = 'Running...';
+    statusBadge.textContent = 'Executing workflow nodes...';
+    switchStudioTab('output');
+
+    try {
+        const resp = await fetch('/api/ai-automation-workflows/run', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                agent_slug: activeAgent.slug,
+                inputs: inputs,
+                provider: provider,
+                model: model,
+                api_key: apiKey || null,
+                custom_endpoint: customEndpoint || null
+            })
+        });
+        const data = await resp.json();
+        if (!resp.ok || !data.ok) {
+            statusBadge.textContent = 'Execution failed';
+            outputBox.textContent = data.detail || 'Error running workflow agent.';
+        } else {
+            statusBadge.textContent = `${data.mode_note} • ${data.latency_ms} ms`;
+            outputBox.textContent = data.output || '';
+            renderExecutionTrace(data.trace || []);
+        }
+    } catch (err) {
+        statusBadge.textContent = 'Network error';
+        outputBox.textContent = String(err);
+    } finally {
+        btn.disabled = false;
+        btn.textContent = '▶ Run Agent Workflow';
+    }
+}
+
+function renderExecutionTrace(trace) {
+    const container = document.getElementById('runner-trace-list');
+    container.innerHTML = '';
+    if (!trace.length) {
+        container.innerHTML = '<div class="rounded-xl bg-slate-950 border border-slate-800 p-4 text-slate-400">No trace steps recorded.</div>';
+        return;
+    }
+    trace.forEach(step => {
+        const card = document.createElement('div');
+        card.className = 'rounded-xl bg-slate-950 border border-slate-800 p-3 space-y-2';
+        card.innerHTML = `
+            <div class="flex items-center justify-between gap-2">
+                <div class="font-bold text-white">${escapeHtml(step.label)}</div>
+                <div class="flex items-center gap-2">
+                    <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300">${escapeHtml(step.engine)}</span>
+                    <span class="text-[10px] font-mono text-slate-400">${step.latency_ms} ms</span>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <pre class="rounded-lg bg-slate-900 p-2 text-[10px] font-mono text-slate-300 overflow-x-auto">IN: ${escapeHtml(JSON.stringify(step.input_json, null, 2))}</pre>
+                <pre class="rounded-lg bg-slate-900 p-2 text-[10px] font-mono text-emerald-300 overflow-x-auto">OUT: ${escapeHtml(JSON.stringify(step.output_json, null, 2))}</pre>
+            </div>
+        `;
+        container.appendChild(card);
+    });
+}
+
+function copyAgentOutput() {
+    const text = document.getElementById('agent-output-box').textContent || '';
+    if (navigator.clipboard && text) {
+        navigator.clipboard.writeText(text);
+    }
+}
+
+function escapeHtml(str) {
+    return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    onProviderChange();
+    if (activeAgent) {
+        selectWorkflowAgent(activeAgent.slug);
+    }
+});
+</script>
+{% endblock %}
