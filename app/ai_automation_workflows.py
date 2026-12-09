@@ -231,6 +231,80 @@ async def execute_workflow_agent(
             "latency_ms": elapsed_ms,
         }
 
+    # Live n8n Docker Webhook execution (n8n Webhook -> LangChain/LangGraph AI Agent -> Respond to Webhook)
+    if provider_id == "n8n":
+        n8n_payload = {
+            "agent_slug": agent.get("slug"),
+            "agent_name": agent.get("name"),
+            "framework": agent.get("framework"),
+            "model": chosen_model,
+            "system_prompt": agent.get("system_prompt", ""),
+            "inputs": inputs,
+            **inputs,
+        }
+        n8n_headers: Dict[str, str] = {"Content-Type": "application/json"}
+        if resolved_key:
+            n8n_headers["Authorization"] = f"Bearer {resolved_key}"
+        try:
+            async with httpx.AsyncClient(timeout=35.0) as client:
+                resp = await client.post(endpoint, headers=n8n_headers, json=n8n_payload)
+            if resp.status_code >= 400:
+                fallback_out = _simulate_agent_output(agent, inputs)
+                elapsed_ms = max(12, int((time.perf_counter() - started) * 1000))
+                return {
+                    "ok": True,
+                    "mode": "sandbox_fallback",
+                    "mode_note": f"n8n webhook ({endpoint}) returned HTTP {resp.status_code}; served Sandbox Fallback trace.",
+                    "provider": provider_id,
+                    "model": chosen_model,
+                    "output": fallback_out,
+                    "trace": _build_trace(agent, inputs, fallback_out),
+                    "latency_ms": elapsed_ms,
+                }
+            try:
+                n8n_data = resp.json()
+            except Exception:
+                n8n_data = {"output": resp.text}
+
+            if isinstance(n8n_data, list) and n8n_data:
+                n8n_data = n8n_data[0]
+            if isinstance(n8n_data, dict):
+                n8n_output = str(
+                    n8n_data.get("output")
+                    or n8n_data.get("text")
+                    or n8n_data.get("result")
+                    or n8n_data.get("response")
+                    or n8n_data.get("message")
+                    or json.dumps(n8n_data, indent=2)
+                ).strip()
+            else:
+                n8n_output = str(n8n_data).strip()
+
+            elapsed_ms = max(15, int((time.perf_counter() - started) * 1000))
+            return {
+                "ok": True,
+                "mode": "live",
+                "mode_note": f"Executed live via n8n Docker Webhook ({endpoint})",
+                "provider": provider_id,
+                "model": chosen_model,
+                "output": n8n_output,
+                "trace": _build_trace(agent, inputs, n8n_output),
+                "latency_ms": elapsed_ms,
+            }
+        except Exception as exc:
+            fallback_out = _simulate_agent_output(agent, inputs)
+            elapsed_ms = max(12, int((time.perf_counter() - started) * 1000))
+            return {
+                "ok": True,
+                "mode": "sandbox_fallback",
+                "mode_note": f"Could not reach n8n Docker webhook at {endpoint} ({exc.__class__.__name__}); served Sandbox Fallback trace.",
+                "provider": provider_id,
+                "model": chosen_model,
+                "output": fallback_out,
+                "trace": _build_trace(agent, inputs, fallback_out),
+                "latency_ms": elapsed_ms,
+            }
+
     # Live OpenAI-compatible call (OpenRouter / OmniRoute / OpenCode / Groq)
     user_prompt_lines = [f"- {k}: {v}" for k, v in inputs.items() if str(v).strip()]
     user_prompt = "Run the agent workflow for the following inputs:\n" + "\n".join(user_prompt_lines)

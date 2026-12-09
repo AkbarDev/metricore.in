@@ -253,7 +253,13 @@
                         <pre id="runner-system-prompt" class="whitespace-pre-wrap rounded-xl bg-slate-950 border border-slate-800 p-3 text-xs text-slate-300"></pre>
                     </div>
                     <div>
-                        <div class="text-[11px] font-bold uppercase tracking-wider text-amber-300 mb-1.5">Beginner Kit Snippet</div>
+                        <div class="flex items-center justify-between gap-2 mb-1.5">
+                            <div class="text-[11px] font-bold uppercase tracking-wider text-amber-300">Beginner Kit Snippet</div>
+                            <button type="button" onclick="copyN8nWorkflowJson()"
+                                    class="px-2.5 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/30 text-[11px] font-bold text-amber-200 transition-colors cursor-pointer">
+                                📋 Copy n8n Import JSON
+                            </button>
+                        </div>
                         <pre id="runner-starter-code" class="whitespace-pre-wrap rounded-xl bg-slate-950 border border-slate-800 p-3 text-xs font-mono text-amber-200"></pre>
                     </div>
                 </div>
@@ -579,6 +585,80 @@ function copyAgentOutput() {
         navigator.clipboard.writeText(text);
     }
 }
+
+{% raw %}
+function copyN8nWorkflowJson() {
+    if (!activeAgent) return;
+    const workflowJson = {
+        name: `Metricore - ${activeAgent.name}`,
+        nodes: [
+            {
+                parameters: {
+                    httpMethod: "POST",
+                    path: "metricore-agent",
+                    responseMode: "responseNode",
+                    options: {}
+                },
+                id: "webhook-intake",
+                name: "Webhook Input",
+                type: "n8n-nodes-base.webhook",
+                typeVersion: 2,
+                position: [220, 300]
+            },
+            {
+                parameters: {
+                    promptType: "define",
+                    text: "={{ 'Target: ' + ($json.body?.inputs?.target || $json.target || '') + '\\nObjective: ' + ($json.body?.inputs?.objective || $json.objective || JSON.stringify($json.body?.inputs || $json)) }}",
+                    options: {
+                        systemMessage: activeAgent.system_prompt || "You are a helpful AI workflow agent."
+                    }
+                },
+                id: "langchain-agent",
+                name: "AI Agent (LangChain)",
+                type: "@n8n/n8n-nodes-langchain.agent",
+                typeVersion: 1.7,
+                position: [500, 300]
+            },
+            {
+                parameters: {
+                    model: "meta-llama/llama-3.3-70b-instruct:free",
+                    options: {
+                        baseURL: "http://host.docker.internal:20128/v1"
+                    }
+                },
+                id: "openai-chat-model",
+                name: "OpenRouter / OmniRoute Model",
+                type: "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+                typeVersion: 1.1,
+                position: [500, 520]
+            },
+            {
+                parameters: {
+                    respondWith: "json",
+                    responseBody: "={{ { output: $json.output, agent: 'n8n-langchain' } }}",
+                    options: {}
+                },
+                id: "webhook-output",
+                name: "Respond to Webhook",
+                type: "n8n-nodes-base.respondToWebhook",
+                typeVersion: 1.1,
+                position: [780, 300]
+            }
+        ],
+        connections: {
+            "Webhook Input": { main: [[{ node: "AI Agent (LangChain)", type: "main", index: 0 }]] },
+            "OpenRouter / OmniRoute Model": { ai_languageModel: [[{ node: "AI Agent (LangChain)", type: "ai_languageModel", index: 0 }]] },
+            "AI Agent (LangChain)": { main: [[{ node: "Respond to Webhook", type: "main", index: 0 }]] }
+        }
+    };
+    const serialized = JSON.stringify(workflowJson, null, 2);
+    if (navigator.clipboard) {
+        navigator.clipboard.writeText(serialized);
+    }
+    const badge = document.getElementById('output-status-badge');
+    if (badge) badge.textContent = 'Copied importable n8n workflow JSON to clipboard!';
+}
+{% endraw %}
 
 function escapeHtml(str) {
     return String(str || '')

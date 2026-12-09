@@ -20,6 +20,8 @@ def test_ai_automation_workflows_page_and_nav():
     assert "Visual Node Workflow Architecture" in r.text
     assert "Trigger / Intake Node" in r.text
     assert "Guardrail / HIL Gate Node" in r.text
+    assert "n8n Docker Webhook" in r.text
+    assert "Copy n8n Import JSON" in r.text
 
     # Header navigation contains the new category tab
     home = client.get("/")

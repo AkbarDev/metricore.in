@@ -36,6 +36,19 @@
         "notes": "Runs the full LangGraph / n8n node trace and generates structured output immediately in-browser without an API key."
       },
       {
+        "id": "n8n",
+        "name": "n8n Docker Webhook (LangChain / AI Agent Engine)",
+        "endpoint": "http://localhost:5678/webhook/metricore-agent",
+        "default_model": "n8n-ai-agent-langchain",
+        "models": [
+          "n8n-ai-agent-langchain",
+          "n8n-langgraph-subworkflow",
+          "n8n-webhook-test"
+        ],
+        "requires_key": false,
+        "notes": "Sends inputs to your Docker n8n Webhook node (localhost:5678), processes via n8n LangChain/LangGraph nodes, and reads Respond to Webhook output."
+      },
+      {
         "id": "openrouter",
         "name": "OpenRouter (Free Tier Pool)",
         "endpoint": "https://openrouter.ai/api/v1/chat/completions",
@@ -177,44 +190,44 @@
       "name": "Competitor & Market Intelligence Agent",
       "subcategory": "Research & Intelligence",
       "icon": "🔍",
-      "framework": "LangGraph",
+      "framework": "n8n + LangGraph",
       "tool_stack": [
+        "n8n Webhook",
+        "n8n AI Agent (LangChain)",
         "LangGraph",
-        "LangChain",
-        "OpenRouter",
-        "Structured JSON"
+        "OpenRouter / OmniRoute"
       ],
       "tagline": "Benchmarks any product or niche into positioning, SWOT, and GTM gaps.",
       "description": "Stateful 4-node LangGraph workflow that decomposes a target market query, extracts competitor angles, evaluates differentiation gaps, and outputs an actionable executive brief.",
-      "recommended_provider": "openrouter",
+      "recommended_provider": "n8n",
       "architecture_nodes": [
         {
           "id": "intake",
-          "label": "1. Scope & Entity Parser",
-          "engine": "LangChain",
-          "role": "Normalizes company/niche & extracts comparison dimensions",
-          "node_type": "Trigger / Intake Node"
+          "label": "1. n8n Webhook Input Node",
+          "engine": "n8n Webhook",
+          "node_type": "Trigger / Intake Node",
+          "role": "Receives POST payload {target, objective, system_prompt} from Metricore at /webhook/metricore-agent"
         },
         {
           "id": "research",
-          "label": "2. Signal Synthesizer",
-          "engine": "LangGraph",
-          "role": "Evaluates pricing, UX, distribution, and moat",
-          "node_type": "Tool / Execution Node"
+          "label": "2. n8n AI Agent (LangChain / LangGraph)",
+          "engine": "n8n LangChain",
+          "node_type": "Tool / Execution Node",
+          "role": "Reads $json.body.inputs.objective and processes via OpenAI Chat Model (OpenRouter / OmniRoute)"
         },
         {
           "id": "critique",
-          "label": "3. Differentiation Gate",
-          "engine": "LangGraph",
-          "role": "Identifies underserved gaps & counter-positioning",
-          "node_type": "Guardrail / HIL Gate Node"
+          "label": "3. Guardrail & Format Check",
+          "engine": "n8n IF / Code",
+          "node_type": "Guardrail / HIL Gate Node",
+          "role": "Validates non-empty markdown/JSON output and applies fallback if rate-limited"
         },
         {
           "id": "output",
-          "label": "4. Executive Brief Builder",
-          "engine": "LangChain",
-          "role": "Formats markdown report + action checklist",
-          "node_type": "Synthesizer / Output Node"
+          "label": "4. Respond to Webhook Output Node",
+          "engine": "n8n Output",
+          "node_type": "Synthesizer / Output Node",
+          "role": "Returns structured {output, trace} JSON back to Metricore UI"
         }
       ],
       "system_prompt": "You are a Senior Market & Marketplace Intelligence Agent running on a 4-stage LangGraph pipeline. Given a target market/category and research objective (for example, researching electronics items priced under ₹99 across Amazon.in and Flipkart, or benchmarking SaaS competitors), produce: (1) Scope & Market Positioning Summary, (2) Itemized Findings / Marketplace Comparison (product types, price bands, shipping/seller considerations, or competitor benchmarks), (3) Value Picks / Differentiation Gaps, and (4) 3 Concrete Next Actions. Keep output crisp, structured, and factual without inventing live stock or unverified URLs.",
@@ -234,7 +247,7 @@
           "default": "Research and provide electronics category items priced under ₹99 across Amazon and Flipkart marketplaces, comparing item types, pricing tiers, shipping/seller patterns, and best value picks."
         }
       ],
-      "starter_code": "from langgraph.graph import StateGraph, END\n# Nodes: intake -> research -> critique -> output\n# Model: OpenRouter / OmniRoute (OpenAI-compatible)"
+      "starter_code": "// n8n Webhook -> AI Agent (LangChain) -> Respond to Webhook\n// 1) Webhook Path: metricore-agent (POST)\n// 2) AI Agent Prompt: ={{ $json.body.inputs.objective }}\n// 3) OpenAI Chat Model Base URL (from Docker to Mac host): http://host.docker.internal:20128/v1\n// 4) Respond to Webhook Body: { \"output\": \"={{ $json.output }}\" }"
     },
     {
       "slug": "seo-content-pipeline-agent",
