@@ -91,19 +91,40 @@ def _simulate_agent_output(agent: Dict[str, Any], inputs: Dict[str, str]) -> str
 
     if slug == "competitor-research-agent":
         target = inputs.get("target", primary_val)
-        objective = inputs.get("objective", "Differentiation & UX strategy")
+        objective = inputs.get("objective", "Market & marketplace intelligence")
+        combined = f"{target} {objective}".lower()
+        if any(k in combined for k in ["99", "amazon", "flipkart", "electronics", "rs", "₹"]):
+            return (
+                f"### 1. Marketplace Research Summary ({target})\n"
+                f"- **Objective**: {objective}\n"
+                f"- **Price Ceiling**: Under ₹99 (Amazon.in & Flipkart budget electronics / accessories tier)\n"
+                f"- **Note**: Live SKU availability and flash-deal pricing change frequently; connect a live LLM + marketplace search/n8n HTTP node for real-time SKU URLs.\n\n"
+                f"### 2. Electronics Categories Commonly Available Under ₹99\n"
+                f"| Item Type | Typical Price Band | Amazon.in Pattern | Flipkart Pattern |\n"
+                f"| :--- | :--- | :--- | :--- |\n"
+                f"| **USB-C / Micro-USB Charging Cables** | ₹49 – ₹99 | Amazon Basics / generic multi-packs & Bazaar deals | Flipkart SmartBuy / budget cable listings |\n"
+                f"| **USB-A to USB-C / OTG Adapters** | ₹39 – ₹95 | Compact aluminum/plastic OTG & Type-C converters | Value OTG dongles & multi-pack adapters |\n"
+                f"| **Silicone Cable Protectors & Organizers** | ₹29 – ₹89 | 4-pack to 12-pack spiral cable savers & clips | Bundled cord winders & charger protectors |\n"
+                f"| **USB Mini LED Night / Laptop Lights** | ₹39 – ₹99 | Flexible USB gooseneck reading/keyboard LEDs | Portable USB stick LEDs under ₹99 store |\n"
+                f"| **Earphone Silicone Tips / Cases / Aux Splitters** | ₹45 – ₹99 | 3.5mm audio splitters, foam eartips, EVA pouches | Replacement ear tips & wired earphone pouches |\n"
+                f"| **Screen Cleaning Wipes / Dust Plugs / SIM Pins** | ₹49 – ₹99 | Microfiber + spray kits & laptop port dust plugs | Screen wipe sachets & phone stand combos |\n\n"
+                f"### 3. Amazon vs Flipkart Under-₹99 Comparison & Next Actions\n"
+                f"1. **Watch Delivery Charges**: Sub-₹99 items often incur ₹40–₹50 shipping unless bundled with Prime/Flipkart Plus or Amazon Bazaar / Flipkart Minutes cart thresholds.\n"
+                f"2. **Filter by Seller Rating (4★+ & Verified Reviews)**: Avoid unrated listings for power/charging cables; prioritize OTG adapters, cable organizers, and passive accessories under ₹99.\n"
+                f"3. **Automate Price Drops**: Wire an n8n / LangGraph price-watcher node to alert when ₹129–₹149 cables/earbuds dip below ₹99 during sales."
+            )
         return (
             f"### 1. Market Positioning Summary ({target})\n"
             f"- **Focus**: {objective}\n"
-            f"- **Core Opportunity**: Combine instant browser sandboxing (Agent.ai pattern) with transparent LangGraph/n8n architecture and zero-cost OpenRouter/OmniRoute routing.\n\n"
+            f"- **Core Opportunity**: Combine instant browser sandboxing with transparent LangGraph/n8n architecture and zero-cost OpenRouter/OmniRoute routing.\n\n"
             f"### 2. Competitor Benchmarks\n"
-            f"- **Agent.ai**: Strong social discovery & forking; locked to platform credits/paid tiers ($10–$29/mo).\n"
+            f"- **Agent.ai**: Strong social discovery & forking; locked to platform credits/paid tiers.\n"
             f"- **Dify**: Great split-screen Prompt IDE & preview; heavier self-host setup for casual users.\n"
             f"- **n8n**: Best-in-class node JSON debugging; steeper learning curve for non-technical creators.\n\n"
             f"### 3. Differentiation Gaps & Next Actions\n"
             f"1. Offer 1-click **Zero-Key Sandbox Mode** + **Bring-Your-Own Free Aggregator** (OpenRouter `:free`, OmniRoute `localhost:20128`, OpenCode).\n"
             f"2. Expose inspectable LangGraph/n8n node payloads on every run.\n"
-            f"3. Add starter templates paired with your upcoming tool-stack screenshots."
+            f"3. Add starter templates paired with your tool-stack integrations."
         )
 
     if slug == "seo-content-pipeline-agent":

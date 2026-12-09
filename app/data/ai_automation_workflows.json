@@ -134,10 +134,10 @@
         {"id": "critique", "label": "3. Differentiation Gate", "engine": "LangGraph", "role": "Identifies underserved gaps & counter-positioning"},
         {"id": "output", "label": "4. Executive Brief Builder", "engine": "LangChain", "role": "Formats markdown report + action checklist"}
       ],
-      "system_prompt": "You are a Senior Market Intelligence Agent running on a 4-stage LangGraph pipeline. Given a product, company, or niche and an objective, produce: (1) Market Positioning Summary, (2) Top 3 Competitor Benchmarks (strengths & weaknesses), (3) Differentiation Gaps & Unfair Advantages, and (4) 3 Concrete Next Actions. Keep output crisp, structured, and factual.",
+      "system_prompt": "You are a Senior Market & Marketplace Intelligence Agent running on a 4-stage LangGraph pipeline. Given a target market/category and research objective (for example, researching electronics items priced under ₹99 across Amazon.in and Flipkart, or benchmarking SaaS competitors), produce: (1) Scope & Market Positioning Summary, (2) Itemized Findings / Marketplace Comparison (product types, price bands, shipping/seller considerations, or competitor benchmarks), (3) Value Picks / Differentiation Gaps, and (4) 3 Concrete Next Actions. Keep output crisp, structured, and factual without inventing live stock or unverified URLs.",
       "input_fields": [
-        {"name": "target", "label": "Product / Company / Niche", "type": "text", "placeholder": "e.g., AI agent marketplaces like Agent.ai", "default": "Interactive AI agent marketplace using free LLM aggregators"},
-        {"name": "objective", "label": "Research Objective", "type": "textarea", "placeholder": "What decision should this analysis inform?", "default": "Identify how to outperform Agent.ai and Dify on UX, free model routing, and developer transparency."}
+        {"name": "target", "label": "Product / Marketplace / Niche", "type": "text", "placeholder": "e.g., Electronics under ₹99 across Amazon.in and Flipkart", "default": "Electronics under ₹99 across Amazon.in and Flipkart"},
+        {"name": "objective", "label": "Research Objective", "type": "textarea", "placeholder": "What decision or product research should this agent perform?", "default": "Research and provide electronics category items priced under ₹99 across Amazon and Flipkart marketplaces, comparing item types, pricing tiers, shipping/seller patterns, and best value picks."}
       ],
       "starter_code": "from langgraph.graph import StateGraph, END\n# Nodes: intake -> research -> critique -> output\n# Model: OpenRouter / OmniRoute (OpenAI-compatible)"
     },

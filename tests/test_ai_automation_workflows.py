@@ -30,8 +30,8 @@ def test_ai_automation_workflows_run_sandbox():
         json={
             "agent_slug": "competitor-research-agent",
             "inputs": {
-                "target": "Agent.ai vs Metricore",
-                "objective": "Benchmark interactive UX and free LLM routing",
+                "target": "Electronics under ₹99 across Amazon.in and Flipkart",
+                "objective": "Research electronics category items priced under 99 rs across Amazon and Flipkart",
             },
             "provider": "sandbox",
         },
@@ -40,7 +40,9 @@ def test_ai_automation_workflows_run_sandbox():
     data = resp.json()
     assert data["ok"] is True
     assert data["mode"] == "sandbox"
-    assert "Agent.ai" in data["output"]
+    assert "Amazon" in data["output"]
+    assert "Flipkart" in data["output"]
+    assert "99" in data["output"]
     assert len(data["trace"]) == 4
 
 
