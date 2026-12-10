@@ -253,12 +253,18 @@
                         <pre id="runner-system-prompt" class="whitespace-pre-wrap rounded-xl bg-slate-950 border border-slate-800 p-3 text-xs text-slate-300"></pre>
                     </div>
                     <div>
-                        <div class="flex items-center justify-between gap-2 mb-1.5">
+                        <div class="flex items-center justify-between gap-2 flex-wrap mb-1.5">
                             <div class="text-[11px] font-bold uppercase tracking-wider text-amber-300">Beginner Kit Snippet</div>
-                            <button type="button" onclick="copyN8nWorkflowJson()"
-                                    class="px-2.5 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/30 text-[11px] font-bold text-amber-200 transition-colors cursor-pointer">
-                                📋 Copy n8n Import JSON
-                            </button>
+                            <div class="flex items-center gap-2">
+                                <button type="button" onclick="copyN8nWorkflowJson()"
+                                        class="px-2.5 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/30 text-[11px] font-bold text-amber-200 transition-colors cursor-pointer">
+                                    📋 Copy n8n Import JSON
+                                </button>
+                                <button type="button" onclick="downloadN8nWorkflowJson()"
+                                        class="px-2.5 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-[11px] font-bold text-emerald-200 transition-colors cursor-pointer">
+                                    ⬇ Download .json File
+                                </button>
+                            </div>
                         </div>
                         <pre id="runner-starter-code" class="whitespace-pre-wrap rounded-xl bg-slate-950 border border-slate-800 p-3 text-xs font-mono text-amber-200"></pre>
                     </div>
@@ -587,9 +593,9 @@ function copyAgentOutput() {
 }
 
 {% raw %}
-function copyN8nWorkflowJson() {
-    if (!activeAgent) return;
-    const workflowJson = {
+function buildN8nWorkflowJson() {
+    if (!activeAgent) return null;
+    return {
         name: `Metricore - ${activeAgent.name}`,
         nodes: [
             {
@@ -651,12 +657,34 @@ function copyN8nWorkflowJson() {
             "AI Agent (LangChain)": { main: [[{ node: "Respond to Webhook", type: "main", index: 0 }]] }
         }
     };
+}
+
+function copyN8nWorkflowJson() {
+    const workflowJson = buildN8nWorkflowJson();
+    if (!workflowJson) return;
     const serialized = JSON.stringify(workflowJson, null, 2);
     if (navigator.clipboard) {
         navigator.clipboard.writeText(serialized);
     }
     const badge = document.getElementById('output-status-badge');
-    if (badge) badge.textContent = 'Copied importable n8n workflow JSON to clipboard!';
+    if (badge) badge.textContent = 'Copied n8n JSON — press Cmd+V directly on the n8n canvas to import!';
+}
+
+function downloadN8nWorkflowJson() {
+    const workflowJson = buildN8nWorkflowJson();
+    if (!workflowJson || !activeAgent) return;
+    const serialized = JSON.stringify(workflowJson, null, 2);
+    const blob = new Blob([serialized], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${activeAgent.slug}-n8n.json`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    const badge = document.getElementById('output-status-badge');
+    if (badge) badge.textContent = `Downloaded ${activeAgent.slug}-n8n.json for n8n "Import from File..."`;
 }
 {% endraw %}
 
