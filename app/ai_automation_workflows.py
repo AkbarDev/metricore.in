@@ -161,7 +161,7 @@ def _simulate_agent_output(agent: Dict[str, Any], inputs: Dict[str, str]) -> str
             f"3. **Fetch Comments per Video**: `GET /youtube/v3/commentThreads?part=snippet&videoId=VIDEO_ID&maxResults=100` *(or shortcut `allThreadsRelatedToChannelId=CHANNEL_ID`)*.\n\n"
             f"### 3. Free LLM Intent Classification Output (Sample)\n"
             f"```json\n"
-            f"{{\"channel\": \"{channel}\", \"intent\": \"Question / Technical Help\", \"priority\": \"P1\", \"confidence\": 0.93, \"model\": \"meta/muse-ember-1.1:free\"}}\n"
+            f"{{\"channel\": \"{channel}\", \"intent\": \"Question / Technical Help\", \"priority\": \"P1\", \"confidence\": 0.93, \"model\": \"nvidia/nemotron-3.5-lightning:free\"}}\n"
             f"```"
         )
 
