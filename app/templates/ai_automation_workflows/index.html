@@ -609,6 +609,132 @@ function copyAgentOutput() {
 {% raw %}
 function buildN8nWorkflowJson() {
     if (!activeAgent) return null;
+    if (activeAgent.slug === 'n8n-workflow-architect-agent') {
+        return {
+            name: "Metricore - YouTube Comments Intent Classifier (Data API v3 + Free LLM)",
+            nodes: [
+                {
+                    parameters: {
+                        httpMethod: "POST",
+                        path: "metricore-agent",
+                        responseMode: "responseNode",
+                        options: {}
+                    },
+                    id: "webhook-intake",
+                    name: "Webhook Input",
+                    type: "n8n-nodes-base.webhook",
+                    typeVersion: 2,
+                    position: [180, 300]
+                },
+                {
+                    parameters: {
+                        url: "https://www.googleapis.com/youtube/v3/channels",
+                        sendQuery: true,
+                        queryParameters: {
+                            parameters: [
+                                { name: "part", value: "contentDetails" },
+                                { name: "forHandle", value: "={{ $json.body?.inputs?.channel_handle || $json.channel_handle || '@GoogleDevelopers' }}" },
+                                { name: "key", value: "YOUR_YOUTUBE_DATA_API_V3_KEY" }
+                            ]
+                        },
+                        options: {}
+                    },
+                    id: "yt-channels-list",
+                    name: "1. YouTube channels.list",
+                    type: "n8n-nodes-base.httpRequest",
+                    typeVersion: 4.2,
+                    position: [400, 300]
+                },
+                {
+                    parameters: {
+                        url: "https://www.googleapis.com/youtube/v3/playlistItems",
+                        sendQuery: true,
+                        queryParameters: {
+                            parameters: [
+                                { name: "part", value: "contentDetails" },
+                                { name: "playlistId", value: "={{ $json.items[0].contentDetails.relatedPlaylists.uploads }}" },
+                                { name: "maxResults", value: "5" },
+                                { name: "key", value: "YOUR_YOUTUBE_DATA_API_V3_KEY" }
+                            ]
+                        },
+                        options: {}
+                    },
+                    id: "yt-playlist-items",
+                    name: "2. YouTube playlistItems.list",
+                    type: "n8n-nodes-base.httpRequest",
+                    typeVersion: 4.2,
+                    position: [640, 300]
+                },
+                {
+                    parameters: {
+                        url: "https://www.googleapis.com/youtube/v3/commentThreads",
+                        sendQuery: true,
+                        queryParameters: {
+                            parameters: [
+                                { name: "part", value: "snippet" },
+                                { name: "videoId", value: "={{ $json.items[0].contentDetails.videoId }}" },
+                                { name: "maxResults", value: "20" },
+                                { name: "key", value: "YOUR_YOUTUBE_DATA_API_V3_KEY" }
+                            ]
+                        },
+                        options: {}
+                    },
+                    id: "yt-comment-threads",
+                    name: "3. YouTube commentThreads.list",
+                    type: "n8n-nodes-base.httpRequest",
+                    typeVersion: 4.2,
+                    position: [880, 300]
+                },
+                {
+                    parameters: {
+                        promptType: "define",
+                        text: "={{ 'Classify the intent (Question, Product Lead, Praise, Bug/Support, Spam) and priority (P1/P2/P3) for these YouTube comments:\\n' + JSON.stringify(($json.items || []).map(i => ({ author: i.snippet?.topLevelComment?.snippet?.authorDisplayName, text: i.snippet?.topLevelComment?.snippet?.textDisplay })).slice(0, 15)) }}",
+                        options: {
+                            systemMessage: activeAgent.system_prompt || "Classify YouTube comment intent concisely in Markdown and JSON."
+                        }
+                    },
+                    id: "langchain-agent",
+                    name: "4. AI Agent (Classify Intent)",
+                    type: "@n8n/n8n-nodes-langchain.agent",
+                    typeVersion: 1.7,
+                    position: [1140, 300]
+                },
+                {
+                    parameters: {
+                        model: "meta/muse-ember-1.1:free",
+                        options: {
+                            baseURL: "https://openrouter.ai/api/v1"
+                        }
+                    },
+                    id: "openai-chat-model",
+                    name: "OpenRouter Free Model",
+                    type: "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+                    typeVersion: 1.1,
+                    position: [1140, 520]
+                },
+                {
+                    parameters: {
+                        respondWith: "json",
+                        responseBody: "={{ { output: $json.output, source: 'youtube-data-api-v3' } }}",
+                        options: {}
+                    },
+                    id: "webhook-output",
+                    name: "Respond to Webhook",
+                    type: "n8n-nodes-base.respondToWebhook",
+                    typeVersion: 1.1,
+                    position: [1400, 300]
+                }
+            ],
+            connections: {
+                "Webhook Input": { main: [[{ node: "1. YouTube channels.list", type: "main", index: 0 }]] },
+                "1. YouTube channels.list": { main: [[{ node: "2. YouTube playlistItems.list", type: "main", index: 0 }]] },
+                "2. YouTube playlistItems.list": { main: [[{ node: "3. YouTube commentThreads.list", type: "main", index: 0 }]] },
+                "3. YouTube commentThreads.list": { main: [[{ node: "4. AI Agent (Classify Intent)", type: "main", index: 0 }]] },
+                "OpenRouter Free Model": { ai_languageModel: [[{ node: "4. AI Agent (Classify Intent)", type: "ai_languageModel", index: 0 }]] },
+                "4. AI Agent (Classify Intent)": { main: [[{ node: "Respond to Webhook", type: "main", index: 0 }]] }
+            }
+        };
+    }
     return {
         name: `Metricore - ${activeAgent.name}`,
         nodes: [

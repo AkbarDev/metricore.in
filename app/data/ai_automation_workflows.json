@@ -320,62 +320,69 @@
       "icon": "🚀",
       "framework": "n8n",
       "tool_stack": [
-        "n8n",
-        "LangGraph",
-        "LangChain",
-        "OmniRoute"
+        "YouTube Data API v3",
+        "n8n HTTP Request",
+        "n8n AI Agent (LangChain)",
+        "OpenRouter / OmniRoute"
       ],
-      "tagline": "Converts plain-English automation ideas into n8n node blueprints & error rules.",
-      "description": "Starter kit meta-agent that designs your automation architecture: trigger, data transforms, AI agent node, fallback LLM routing, and retry/alerting guardrails.",
-      "recommended_provider": "omniroute",
+      "tagline": "Watches YouTube channel comments via free YouTube Data API v3 (10k quota/day) and classifies intent with a free LLM.",
+      "description": "Starter template using official free YouTube Data API v3 (channels.list -> playlistItems.list -> commentThreads.list) inside n8n, connected to a LangChain/LangGraph AI Agent node for comment intent classification.",
+      "recommended_provider": "n8n",
       "architecture_nodes": [
         {
           "id": "trigger",
-          "label": "1. Trigger & Schema Designer",
-          "engine": "n8n",
-          "role": "Defines Webhook/Cron/App trigger and payload shape",
+          "label": "1. Webhook / Schedule Trigger",
+          "engine": "n8n Trigger",
+          "role": "Accepts channel handle/ID & YouTube Data API key (or runs on schedule)",
           "node_type": "Trigger / Intake Node"
         },
         {
           "id": "graph",
-          "label": "2. Agent & Tool Planner",
-          "engine": "LangGraph",
-          "role": "Maps LLM nodes, tools, and memory requirements",
-          "node_type": "Planner / Router Node"
+          "label": "2. channels.list & playlistItems.list",
+          "engine": "YouTube Data API v3",
+          "role": "Gets uploads playlist ID (part=contentDetails) and lists video IDs (maxResults=50, paginated)",
+          "node_type": "Tool / Execution Node"
         },
         {
           "id": "fallback",
-          "label": "3. Free LLM Fallback Router",
-          "engine": "OmniRoute",
-          "role": "Configures OpenRouter -> Groq -> local fallback chain",
-          "node_type": "Planner / Router Node"
+          "label": "3. commentThreads.list",
+          "engine": "YouTube Data API v3",
+          "role": "Fetches comments per videoId (maxResults=100) at ~1 quota unit/call out of 10,000/day free",
+          "node_type": "Tool / Execution Node"
         },
         {
           "id": "guardrails",
-          "label": "4. Error & HIL Checkpoint",
-          "engine": "n8n",
-          "role": "Adds retry logic, rate-limit backoff, and approval gate",
-          "node_type": "Guardrail / HIL Gate Node"
+          "label": "4. Free LLM Intent Classifier & Output",
+          "engine": "n8n LangChain",
+          "role": "Classifies comment intent (Question, Lead, Praise, Support, Spam) via OpenRouter/OmniRoute",
+          "node_type": "Synthesizer / Output Node"
         }
       ],
-      "system_prompt": "You are an n8n & LangGraph Solutions Architect. Given a workflow goal and tools, design a production-ready beginner blueprint with: (1) Step-by-step Node Sequence, (2) Exact JSON Input/Output Contract between nodes, (3) Free LLM Provider Routing Strategy (OpenRouter/OmniRoute/OpenCode), and (4) Error Handling & Human-in-the-Loop checkpoints.",
+      "system_prompt": "You are a YouTube Comment Intelligence & n8n Architect Agent. Given a YouTube channel handle/ID and automation goal, design or classify comments using the 3-step YouTube Data API v3 flow (channels.list -> playlistItems.list -> commentThreads.list) and categorize each comment's intent (Question, Product Lead, Praise, Bug/Support, Spam) with suggested priority.",
       "input_fields": [
+        {
+          "name": "channel_handle",
+          "label": "YouTube Channel Handle or Channel ID",
+          "type": "text",
+          "placeholder": "e.g., @GoogleDevelopers or UC_x5XG1OV2P6uZZ5FSM9Ttw",
+          "default": "@GoogleDevelopers"
+        },
         {
           "name": "goal",
           "label": "Automation Goal",
           "type": "textarea",
           "placeholder": "Describe what the agent should automate...",
-          "default": "Watch new YouTube comments or form leads, classify intent with a free LLM, and draft a personalized response for human approval."
+          "default": "Watch new YouTube comments using free YouTube Data API v3 (channels.list -> playlistItems.list -> commentThreads.list) and classify intent with a free LLM."
         },
         {
           "name": "stack",
           "label": "Preferred Stack / Tools",
           "type": "text",
-          "placeholder": "e.g., n8n, LangGraph, Slack, Google Sheets",
-          "default": "n8n, LangGraph, OmniRoute, Google Sheets"
+          "placeholder": "e.g., n8n, YouTube Data API v3, OpenRouter",
+          "default": "n8n, YouTube Data API v3 (10,000 free units/day), LangChain AI Agent, OpenRouter / OmniRoute"
         }
       ],
-      "starter_code": "{\n  \"nodes\": [\"Webhook Trigger\", \"OmniRoute LLM\", \"IF Confidence >= 0.8\", \"Slack Approval\"],\n  \"fallback\": \"openrouter:free -> groq\"\n}"
+      "starter_code": "// Step 1: GET https://www.googleapis.com/youtube/v3/channels?part=contentDetails&forHandle=@name&key=YT_KEY\n// Step 2: GET https://www.googleapis.com/youtube/v3/playlistItems?part=contentDetails&playlistId=UPLOADS_ID&maxResults=50&key=YT_KEY\n// Step 3: GET https://www.googleapis.com/youtube/v3/commentThreads?part=snippet&videoId=VIDEO_ID&maxResults=100&key=YT_KEY\n// Step 4: n8n AI Agent (OpenRouter :free / OmniRoute) -> Classify Comment Intent"
     },
     {
       "slug": "data-triage-operations-agent",

@@ -51,6 +51,26 @@ def test_ai_automation_workflows_run_sandbox():
     assert len(data["trace"]) == 4
 
 
+def test_ai_automation_workflows_youtube_starter_template():
+    resp = client.post(
+        "/api/ai-automation-workflows/run",
+        json={
+            "agent_slug": "n8n-workflow-architect-agent",
+            "inputs": {
+                "channel_handle": "@GoogleDevelopers",
+                "goal": "Watch new YouTube comments using free YouTube Data API v3 and classify intent with a free LLM.",
+            },
+            "provider": "sandbox",
+        },
+    )
+    assert resp.status_code == 200
+    data = resp.json()
+    assert data["ok"] is True
+    assert "/youtube/v3/channels" in data["output"]
+    assert "/youtube/v3/playlistItems" in data["output"]
+    assert "/youtube/v3/commentThreads" in data["output"]
+
+
 def test_ai_automation_workflows_run_unknown_agent():
     resp = client.post(
         "/api/ai-automation-workflows/run",

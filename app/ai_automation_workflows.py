@@ -147,20 +147,22 @@ def _simulate_agent_output(agent: Dict[str, Any], inputs: Dict[str, str]) -> str
         )
 
     if slug == "n8n-workflow-architect-agent":
+        channel = inputs.get("channel_handle", "@GoogleDevelopers")
         goal = inputs.get("goal", primary_val)
-        stack = inputs.get("stack", "n8n, LangGraph, OmniRoute")
+        stack = inputs.get("stack", "n8n, YouTube Data API v3, OpenRouter")
         return (
-            f"### 1. Beginner Kit Architecture ({stack})\n"
+            f"### 1. YouTube Data API v3 + n8n Architecture ({channel})\n"
             f"- **Goal**: {goal}\n"
-            f"- **Node Sequence**: `Trigger (Webhook/Schedule)` → `LangChain Input Normalizer` → `OmniRoute Free LLM Router` → `Confidence Gate (IF >= 0.8)` → `Human-in-the-Loop Approval`\n\n"
-            f"### 2. Node Payload Contract\n"
+            f"- **Stack**: {stack}\n"
+            f"- **Free Quota Budget**: ~1 unit per API call out of **10,000 free units/day**.\n\n"
+            f"### 2. 3-Step YouTube Comment Ingestion Flow\n"
+            f"1. **Get Uploads Playlist**: `GET /youtube/v3/channels?part=contentDetails&forHandle={channel}` → extract `contentDetails.relatedPlaylists.uploads` (`UPLOADS_ID`).\n"
+            f"2. **List Channel Videos**: `GET /youtube/v3/playlistItems?part=contentDetails&playlistId=UPLOADS_ID&maxResults=50` (paginate via `nextPageToken`).\n"
+            f"3. **Fetch Comments per Video**: `GET /youtube/v3/commentThreads?part=snippet&videoId=VIDEO_ID&maxResults=100` *(or shortcut `allThreadsRelatedToChannelId=CHANNEL_ID`)*.\n\n"
+            f"### 3. Free LLM Intent Classification Output (Sample)\n"
             f"```json\n"
-            f"{{\"event_id\": \"evt_1042\", \"intent\": \"lead_inquiry\", \"confidence\": 0.91, \"requires_approval\": true}}\n"
-            f"```\n\n"
-            f"### 3. Free LLM Fallback & Guardrails\n"
-            f"- Primary: `openrouter/meta-llama/llama-3.3-70b-instruct:free`\n"
-            f"- Fallback: `omniroute://localhost:20128/v1` → `groq/llama-3.3-70b-versatile`\n"
-            f"- Guardrail: Retry 2x with exponential backoff on HTTP 429; hold external sends until human click."
+            f"{{\"channel\": \"{channel}\", \"intent\": \"Question / Technical Help\", \"priority\": \"P1\", \"confidence\": 0.93, \"model\": \"meta/muse-ember-1.1:free\"}}\n"
+            f"```"
         )
 
     if slug == "data-triage-operations-agent":
