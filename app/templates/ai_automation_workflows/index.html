@@ -188,7 +188,7 @@
                         </select>
                     </div>
                     <div>
-                        <select id="llm-model-select"
+                        <select id="llm-model-select" onchange="onModelChange()"
                                 class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white focus:outline-none focus:border-indigo-500">
                         </select>
                     </div>
@@ -366,6 +366,20 @@ function onProviderChange() {
     } else {
         advRow.classList.remove('hidden');
         endpointInput.value = prov.endpoint || '';
+    }
+    onModelChange();
+}
+
+function onModelChange() {
+    const provId = document.getElementById('llm-provider-select').value;
+    const model = document.getElementById('llm-model-select').value;
+    const endpointInput = document.getElementById('llm-custom-endpoint');
+    if (provId === 'n8n' && endpointInput) {
+        if (model === 'n8n-webhook-test') {
+            endpointInput.value = 'http://localhost:5678/webhook-test/metricore-agent';
+        } else {
+            endpointInput.value = 'http://localhost:5678/webhook/metricore-agent';
+        }
     }
 }
 
