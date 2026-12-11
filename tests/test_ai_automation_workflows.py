@@ -71,6 +71,26 @@ def test_ai_automation_workflows_youtube_starter_template():
     assert "/youtube/v3/commentThreads" in data["output"]
 
 
+def test_ai_automation_workflows_seo_report_card():
+    resp = client.post(
+        "/api/ai-automation-workflows/run",
+        json={
+            "agent_slug": "seo-content-pipeline-agent",
+            "inputs": {
+                "website_url": "http://127.0.0.1:8000",
+                "niche_keywords": "AI tools directory, free AI workflows",
+                "objective": "Return an SEO Report Card of the site highlighting missing SEO-enriched keywords.",
+            },
+            "provider": "sandbox",
+        },
+    )
+    assert resp.status_code == 200
+    data = resp.json()
+    assert data["ok"] is True
+    assert "SEO Report Card" in data["output"]
+    assert "Missing SEO-Enriched Keywords" in data["output"]
+
+
 def test_ai_automation_workflows_run_unknown_agent():
     resp = client.post(
         "/api/ai-automation-workflows/run",

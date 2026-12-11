@@ -609,6 +609,84 @@ function copyAgentOutput() {
 {% raw %}
 function buildN8nWorkflowJson() {
     if (!activeAgent) return null;
+    if (activeAgent.slug === 'seo-content-pipeline-agent') {
+        return {
+            name: "Metricore - Website SEO Audit & Keyword Gap Report Card",
+            nodes: [
+                {
+                    parameters: {
+                        httpMethod: "POST",
+                        path: "metricore-agent",
+                        responseMode: "responseNode",
+                        options: {}
+                    },
+                    id: "webhook-intake",
+                    name: "Webhook Input",
+                    type: "n8n-nodes-base.webhook",
+                    typeVersion: 2,
+                    position: [180, 300]
+                },
+                {
+                    parameters: {
+                        url: "={{ $json.body?.inputs?.website_url || $json.website_url || 'https://metricore.in' }}",
+                        options: {
+                            response: { response: { responseFormat: "text" } }
+                        }
+                    },
+                    id: "fetch-site-html",
+                    name: "1. Fetch Website HTML",
+                    type: "n8n-nodes-base.httpRequest",
+                    typeVersion: 4.2,
+                    position: [430, 300]
+                },
+                {
+                    parameters: {
+                        promptType: "define",
+                        text: "={{ 'Audit this website HTML for Google SEO ranking signals and return an SEO Report Card (Score /100, Grade A-F, Missing SEO-Enriched Keywords, and Top 5 Organic Reach Fixes). Niche: ' + ($('Webhook Input').item.json.body?.inputs?.niche_keywords || 'General') + '\\nHTML Snippet:\\n' + String($json.data || '').slice(0, 12000) }}",
+                        options: {
+                            systemMessage: activeAgent.system_prompt || "Return a structured Google SEO Report Card and missing SEO-enriched keywords."
+                        }
+                    },
+                    id: "seo-langchain-agent",
+                    name: "2. AI Agent (SEO Report Card)",
+                    type: "@n8n/n8n-nodes-langchain.agent",
+                    typeVersion: 1.7,
+                    position: [700, 300]
+                },
+                {
+                    parameters: {
+                        model: "nvidia/nemotron-3.5-lightning:free",
+                        options: {
+                            baseURL: "https://openrouter.ai/api/v1"
+                        }
+                    },
+                    id: "seo-llm-model",
+                    name: "OpenRouter / Groq Free Model",
+                    type: "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+                    typeVersion: 1.1,
+                    position: [700, 520]
+                },
+                {
+                    parameters: {
+                        respondWith: "json",
+                        responseBody: "={{ { output: $json.output, agent: 'seo-audit-report-card' } }}",
+                        options: {}
+                    },
+                    id: "webhook-output",
+                    name: "Respond to Webhook",
+                    type: "n8n-nodes-base.respondToWebhook",
+                    typeVersion: 1.1,
+                    position: [980, 300]
+                }
+            ],
+            connections: {
+                "Webhook Input": { main: [[{ node: "1. Fetch Website HTML", type: "main", index: 0 }]] },
+                "1. Fetch Website HTML": { main: [[{ node: "2. AI Agent (SEO Report Card)", type: "main", index: 0 }]] },
+                "OpenRouter / Groq Free Model": { ai_languageModel: [[{ node: "2. AI Agent (SEO Report Card)", type: "ai_languageModel", index: 0 }]] },
+                "2. AI Agent (SEO Report Card)": { main: [[{ node: "Respond to Webhook", type: "main", index: 0 }]] }
+            }
+        };
+    }
     if (activeAgent.slug === 'n8n-workflow-architect-agent') {
         return {
             name: "Metricore - YouTube Comments Intent Classifier (Data API v3 + Free LLM)",

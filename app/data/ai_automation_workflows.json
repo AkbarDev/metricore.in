@@ -252,67 +252,74 @@
     },
     {
       "slug": "seo-content-pipeline-agent",
-      "name": "SEO Topic Cluster & Brief Agent",
+      "name": "Website SEO Audit & Keyword Gap Agent",
       "subcategory": "Content & SEO",
       "icon": "✍️",
-      "framework": "LangChain",
+      "framework": "LangChain + n8n",
       "tool_stack": [
         "LangChain",
-        "OpenRouter",
-        "OmniRoute",
-        "n8n Webhook"
+        "Google SEO Signals",
+        "n8n HTTP Crawl",
+        "OpenRouter / Groq"
       ],
-      "tagline": "Generates search-intent clusters, H1-H3 outlines, and distribution hooks.",
-      "description": "Beginner-friendly LangChain sequential chain that turns a seed keyword and audience into a full SEO pillar brief, FAQ schema ideas, and social distribution angles.",
+      "tagline": "Audits any website URL and returns a Google-algorithm SEO Report Card with missing SEO-enriched keywords.",
+      "description": "LangChain + n8n SEO audit workflow that inspects a website URL (title, meta description, H1-H3 structure, semantic keyword gaps, and E-E-A-T/intent signals) and returns a graded SEO Report Card to improve organic reach.",
       "recommended_provider": "openrouter",
       "architecture_nodes": [
         {
           "id": "intent",
-          "label": "1. Search Intent Classifier",
-          "engine": "LangChain",
-          "role": "Classifies informational vs commercial intent",
-          "node_type": "Planner / Router Node"
+          "label": "1. Website URL & HTML Signal Intake",
+          "engine": "n8n / HTTP",
+          "role": "Validates the website URL and extracts Title, Meta Description, H1-H3 headings, alt coverage, and word count",
+          "node_type": "Trigger / Intake Node"
         },
         {
           "id": "cluster",
-          "label": "2. Topic Cluster Generator",
+          "label": "2. Google Algorithm On-Page Scorer",
           "engine": "LangChain",
-          "role": "Builds 5 supporting long-tail subtopics",
+          "role": "Grades Title/Meta, Heading Hierarchy, Content Depth, Technical Tags, and Search Intent alignment (A-F)",
           "node_type": "Tool / Execution Node"
         },
         {
           "id": "outline",
-          "label": "3. H2/H3 Brief Architect",
+          "label": "3. Missing SEO Keyword Gap Finder",
           "engine": "LangChain",
-          "role": "Creates structured article outline + FAQs",
-          "node_type": "Tool / Execution Node"
+          "role": "Identifies missing SEO-enriched, semantic LSI, and high-intent long-tail keywords to boost organic reach",
+          "node_type": "Planner / Router Node"
         },
         {
           "id": "hooks",
-          "label": "4. Social Distribution Pack",
+          "label": "4. SEO Report Card & Quick-Win Output",
           "engine": "n8n",
-          "role": "Formats LinkedIn/X/YouTube hooks for n8n publishing",
+          "role": "Formats the graded SEO Report Card, missing keyword table, and prioritized organic reach fixes",
           "node_type": "Synthesizer / Output Node"
         }
       ],
-      "system_prompt": "You are an SEO & Content Strategist Agent. Given a seed topic and target audience, output: (1) Primary Search Intent & Title Options, (2) 5 Long-Tail Cluster Keywords, (3) Structured H2/H3 Content Outline, and (4) 3 Distribution Hooks for social/newsletter channels.",
+      "system_prompt": "You are a Senior Google SEO Auditor & Keyword Strategist Agent. Given a website URL, optional niche/topic, and extracted on-page HTML signals, produce a crisp SEO Report Card: (1) Overall SEO Score (/100 & Grade A-F) + Category Grades (Title & Meta, H1-H3 Structure, Keyword Coverage, Content Depth & E-E-A-T, Technical/Alt Signals), (2) Missing SEO-Enriched Keywords & Semantic LSI Terms the site lacks for Google organic reach, (3) Suggested Optimized Title Tag & Meta Description, and (4) Top 5 Prioritized Organic Reach Fixes.",
       "input_fields": [
         {
-          "name": "topic",
-          "label": "Seed Keyword / Topic",
+          "name": "website_url",
+          "label": "Website URL",
           "type": "text",
-          "placeholder": "e.g., Free OpenRouter LLM workflows",
-          "default": "Building zero-cost AI agents with OpenRouter and OmniRoute"
+          "placeholder": "https://example.com",
+          "default": "https://metricore.in"
         },
         {
-          "name": "audience",
-          "label": "Target Audience",
+          "name": "niche_keywords",
+          "label": "Target Niche / Seed Topic (Optional)",
           "type": "text",
-          "placeholder": "e.g., Indie hackers, automation engineers",
-          "default": "Founders, marketers, and automation builders"
+          "placeholder": "e.g., AI tools directory, free AI workflows, SaaS",
+          "default": "AI tools directory, free AI workflows, LLM comparison"
+        },
+        {
+          "name": "objective",
+          "label": "SEO Audit Objective",
+          "type": "textarea",
+          "placeholder": "Describe what SEO gaps to evaluate...",
+          "default": "Return an SEO Report Card of the site highlighting missing SEO-enriched keywords based on Google ranking signals to improve organic reach."
         }
       ],
-      "starter_code": "from langchain_core.prompts import ChatPromptTemplate\nchain = prompt | llm  # OpenRouter :free or OmniRoute"
+      "starter_code": "// Step 1: n8n HTTP Request -> GET {{ $json.website_url }}\n// Step 2: Extract <title>, meta description, H1-H3, img alt, word count\n// Step 3: LangChain AI Agent -> Grade SEO Report Card & Missing Keyword Gaps\n// Step 4: Respond to Webhook -> Structured SEO Report Card"
     },
     {
       "slug": "n8n-workflow-architect-agent",
