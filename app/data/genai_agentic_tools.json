@@ -372,7 +372,126 @@
         "DEPLOY & MONITOR",
         "OPTIMIZE",
         "SCALE & AUTOMATE"
-      ]
+      ],
+      "open_tool_stack": {
+        "title": "Open Tool Stack: 18-App Agentic Product & Engineering Workflow",
+        "subtitle": "How an AI-first product team ships, automates, monetizes, and monitors end-to-end using all 18 apps from open_tool_stack.",
+        "stages": [
+          {
+            "stage": "1. AI Coding & Repo",
+            "apps": [
+              {
+                "name": "Claude Code",
+                "role": "Writes every feature end-to-end, runs parallel sub-agents & repeatable skills"
+              },
+              {
+                "name": "Codex",
+                "role": "Second coding agent on the repo for parallel PRs & reviews"
+              },
+              {
+                "name": "GitHub",
+                "role": "Hosts code and runs automated CI checks on every commit"
+              }
+            ]
+          },
+          {
+            "stage": "2. App, DB & Edge",
+            "apps": [
+              {
+                "name": "Next.js",
+                "role": "Powers both frontend UI and backend API routes"
+              },
+              {
+                "name": "Vercel",
+                "role": "Handles hosting, preview URLs, and production deploys"
+              },
+              {
+                "name": "Cloudflare",
+                "role": "Manages DNS routing and DDoS / WAF protection"
+              },
+              {
+                "name": "Supabase",
+                "role": "Provides Postgres database, pgvector, and user auth"
+              },
+              {
+                "name": "Upstash",
+                "role": "Serverless Redis cache and API rate limiting"
+              }
+            ]
+          },
+          {
+            "stage": "3. Payments & Auth Emails",
+            "apps": [
+              {
+                "name": "Stripe",
+                "role": "Processes every payment, subscription, and billing webhook"
+              },
+              {
+                "name": "Resend",
+                "role": "Sends transactional receipts and magic-link logins"
+              }
+            ]
+          },
+          {
+            "stage": "4. Background Jobs & AI Automation",
+            "apps": [
+              {
+                "name": "Trigger.dev",
+                "role": "Executes durable background jobs and long-running queues"
+              },
+              {
+                "name": "n8n",
+                "role": "Orchestrates AI automation workflows and webhook pipelines"
+              },
+              {
+                "name": "Zapier",
+                "role": "Connects external SaaS triggers and no-code automations"
+              }
+            ]
+          },
+          {
+            "stage": "5. Support & Audience",
+            "apps": [
+              {
+                "name": "Intercom",
+                "role": "Provides live chat support and AI customer resolution"
+              },
+              {
+                "name": "Beehiiv",
+                "role": "Delivers product newsletters to 25k+ readers"
+              }
+            ]
+          },
+          {
+            "stage": "6. Analytics, Errors & Uptime",
+            "apps": [
+              {
+                "name": "PostHog",
+                "role": "Tracks product analytics, funnels, and feature usage"
+              },
+              {
+                "name": "Sentry",
+                "role": "Catches runtime errors and stack traces automatically"
+              },
+              {
+                "name": "Better Stack",
+                "role": "Monitors uptime and triggers on-call alerts"
+              }
+            ]
+          }
+        ],
+        "example": {
+          "title": "Worked Example: Shipping & Running an 'AI Resume Reviewer' Paid Feature End-to-End",
+          "steps": [
+            "1. Build & Review: You prompt Claude Code to build the Next.js upload page + Supabase table + Stripe checkout; Codex runs in parallel to write unit tests and open a PR on GitHub, where CI checks pass.",
+            "2. Deploy & Protect: Merging to main triggers Vercel to deploy Next.js behind Cloudflare (DNS + DDoS). User sessions authenticate via Supabase Auth, while Upstash caches repeated LLM results and rate-limits free users.",
+            "3. Monetize & Email: A customer upgrades via Stripe; Stripe's webhook fires Resend to email their receipt and login link.",
+            "4. Automate & Process: Trigger.dev runs the heavy PDF-parsing background job, while n8n and Zapier classify incoming leads and sync CRM/Slack updates.",
+            "5. Support & Grow: Users ask questions in Intercom live chat; launch notes go out to 25k subscribers via Beehiiv.",
+            "6. Observe & Heal: PostHog tracks conversion from free trial to paid, Sentry catches any edge-case PDF crash with a full stack trace, and Better Stack confirms 99.99% uptime."
+          ]
+        }
+      }
     }
   },
   "items": [
@@ -5189,6 +5308,217 @@
         "Load Balancing",
         "Distributed Memory",
         "Scaling Storage"
+      ],
+      "pricing": "Design Blueprint",
+      "license": "Guide"
+    },
+    {
+      "slug": "claude-code",
+      "name": "Claude Code",
+      "subcategory": "Agent Frameworks",
+      "tagline": "Agentic coding CLI that writes, tests, and ships features end-to-end",
+      "description": "Anthropic's terminal and IDE coding agent that writes every feature, spawns parallel sub-agents, and executes repeatable skills.",
+      "capabilities": [
+        "End-to-End Coding",
+        "Sub-Agents",
+        "Skills",
+        "Repo Edits"
+      ],
+      "pricing": "Paid / API",
+      "license": "Proprietary"
+    },
+    {
+      "slug": "codex",
+      "name": "Codex",
+      "subcategory": "Agent Frameworks",
+      "tagline": "Second autonomous coding agent working on your repository",
+      "description": "OpenAI's software engineering agent for parallel PR generation, code reviews, bug fixes, and repository tasks.",
+      "capabilities": [
+        "Code Generation",
+        "Parallel Tasks",
+        "PR Reviews",
+        "Repo Agent"
+      ],
+      "pricing": "Paid / API",
+      "license": "Proprietary"
+    },
+    {
+      "slug": "github",
+      "name": "GitHub",
+      "subcategory": "Deployment & Serving",
+      "tagline": "Source code hosting, pull requests, and CI checks",
+      "description": "Code collaboration and CI/CD platform running automated tests, security checks, and deployment triggers on every agent PR.",
+      "capabilities": [
+        "Git Hosting",
+        "CI Checks",
+        "Pull Requests",
+        "Actions"
+      ],
+      "pricing": "Freemium / Paid",
+      "license": "Proprietary"
+    },
+    {
+      "slug": "cloudflare",
+      "name": "Cloudflare",
+      "subcategory": "Security & Guardrails",
+      "tagline": "DNS, DDoS protection, CDN, and edge workers",
+      "description": "Global edge network protecting AI web apps with DNS routing, DDoS mitigation, WAF rules, and serverless edge compute.",
+      "capabilities": [
+        "DNS",
+        "DDoS Protection",
+        "WAF",
+        "Edge Network"
+      ],
+      "pricing": "Freemium / Paid",
+      "license": "Proprietary"
+    },
+    {
+      "slug": "intercom",
+      "name": "Intercom",
+      "subcategory": "Workflows & Channels",
+      "tagline": "Live chat support and AI customer service inbox",
+      "description": "Customer messaging platform providing live chat widgets, Fin AI support resolution, and human handoff workflows.",
+      "capabilities": [
+        "Live Chat",
+        "AI Support",
+        "Customer Inbox",
+        "Webhooks"
+      ],
+      "pricing": "Paid",
+      "license": "Proprietary"
+    },
+    {
+      "slug": "posthog",
+      "name": "PostHog",
+      "subcategory": "Observability",
+      "tagline": "Product analytics, session replay, and feature flags",
+      "description": "Open-source product analytics suite tracking user funnels, LLM events, A/B experiments, and session recordings.",
+      "capabilities": [
+        "Product Analytics",
+        "Session Replay",
+        "Feature Flags",
+        "Funnels"
+      ],
+      "pricing": "Freemium / Open Source",
+      "license": "MIT"
+    },
+    {
+      "slug": "resend",
+      "name": "Resend",
+      "subcategory": "Workflows & Channels",
+      "tagline": "Developer email API for receipts, logins, and alerts",
+      "description": "Modern transactional email API for sending magic-link logins, Stripe payment receipts, and agent workflow notifications.",
+      "capabilities": [
+        "Transactional Email",
+        "Login Links",
+        "Receipts",
+        "React Email"
+      ],
+      "pricing": "Freemium / Paid",
+      "license": "Proprietary"
+    },
+    {
+      "slug": "stripe",
+      "name": "Stripe",
+      "subcategory": "Workflows & Channels",
+      "tagline": "Payments, subscriptions, and webhook billing engine",
+      "description": "Payment infrastructure handling every checkout, subscription renewal, metered AI usage billing, and webhook event.",
+      "capabilities": [
+        "Payments",
+        "Subscriptions",
+        "Webhooks",
+        "Billing"
+      ],
+      "pricing": "Pay-as-you-go",
+      "license": "Proprietary"
+    },
+    {
+      "slug": "beehiiv",
+      "name": "Beehiiv",
+      "subcategory": "Workflows & Channels",
+      "tagline": "Newsletter and audience growth platform for creators",
+      "description": "Publishing and newsletter platform used to distribute product updates and AI-curated digests to 25k+ readers.",
+      "capabilities": [
+        "Newsletters",
+        "Audience Growth",
+        "Automations",
+        "Analytics"
+      ],
+      "pricing": "Freemium / Paid",
+      "license": "Proprietary"
+    },
+    {
+      "slug": "sentry",
+      "name": "Sentry",
+      "subcategory": "Observability",
+      "tagline": "Real-time error tracking and performance monitoring",
+      "description": "Application monitoring platform that catches frontend/backend exceptions, traces slow API calls, and alerts coding agents.",
+      "capabilities": [
+        "Error Tracking",
+        "Stack Traces",
+        "Performance",
+        "Alerts"
+      ],
+      "pricing": "Freemium / Open Source",
+      "license": "FSL-1.1-MIT"
+    },
+    {
+      "slug": "trigger-dev",
+      "name": "Trigger.dev",
+      "subcategory": "Workflows & Channels",
+      "tagline": "Long-running background jobs and serverless agent queues",
+      "description": "Open-source TypeScript background job platform for reliable retries, scheduled tasks, and long-running AI agent workflows.",
+      "capabilities": [
+        "Background Jobs",
+        "Retries",
+        "Queues",
+        "Schedules"
+      ],
+      "pricing": "Freemium / Open Source",
+      "license": "Apache-2.0"
+    },
+    {
+      "slug": "better-stack",
+      "name": "Better Stack",
+      "subcategory": "Observability",
+      "tagline": "Uptime monitoring, incident alerts, and log management",
+      "description": "Reliability platform providing HTTP uptime checks, on-call incident alerts, status pages, and structured log search.",
+      "capabilities": [
+        "Uptime Alerts",
+        "Status Pages",
+        "Log Search",
+        "Incidents"
+      ],
+      "pricing": "Freemium / Paid",
+      "license": "Proprietary"
+    },
+    {
+      "slug": "upstash",
+      "name": "Upstash",
+      "subcategory": "Memory & Knowledge Graphs",
+      "tagline": "Serverless Redis cache, rate limiting, and vector store",
+      "description": "Serverless Redis and QStash messaging platform for low-latency caching, API rate limiting, and session memory.",
+      "capabilities": [
+        "Redis Cache",
+        "Rate Limiting",
+        "Serverless",
+        "Vector"
+      ],
+      "pricing": "Freemium / Pay-as-you-go",
+      "license": "Proprietary"
+    },
+    {
+      "slug": "open-tool-stack-workflow",
+      "name": "Open Tool Stack: 18-App Agentic Product Workflow",
+      "subcategory": "Agentic AI Design",
+      "tagline": "End-to-end 18-app AI engineering & SaaS workflow (Claude Code + Codex to Production)",
+      "description": "Complete agentic product stack combining Claude Code, Codex, GitHub, Next.js, Vercel, Cloudflare, Supabase, Upstash, Stripe, Resend, Trigger.dev, n8n, Zapier, Intercom, Beehiiv, PostHog, Sentry, and Better Stack.",
+      "capabilities": [
+        "Claude Code",
+        "Codex",
+        "Next.js + Vercel",
+        "Supabase + Stripe",
+        "n8n + Trigger.dev"
       ],
       "pricing": "Design Blueprint",
       "license": "Guide"

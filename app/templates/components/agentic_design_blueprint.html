@@ -217,6 +217,62 @@
             </div>
         </div>
     </div>
+
+    {% if cs.open_tool_stack %}
+    <!-- 5. OPEN TOOL STACK: 18-APP AGENTIC PRODUCT & ENGINEERING WORKFLOW + WORKED EXAMPLE -->
+    <div class="pt-6 border-t border-slate-800 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div>
+                <h3 class="text-sm sm:text-base font-extrabold uppercase tracking-wider text-amber-300">
+                    4. {{ cs.open_tool_stack.title }}
+                </h3>
+                <p class="text-xs text-slate-300 mt-0.5">{{ cs.open_tool_stack.subtitle }}</p>
+            </div>
+            <span class="self-start sm:self-center text-[10px] font-mono px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-200 border border-amber-500/30">
+                18 Connected Apps
+            </span>
+        </div>
+
+        <!-- 6-Stage Connected Visual Pipeline -->
+        <div class="flex flex-col xl:flex-row items-stretch gap-3 overflow-x-auto pb-2">
+            {% for st in cs.open_tool_stack.stages %}
+            <div class="flex-1 min-w-[205px] rounded-2xl bg-slate-950/90 border border-slate-800 p-4 space-y-2.5">
+                <div class="text-xs font-extrabold text-indigo-300 border-b border-slate-800 pb-1.5">{{ st.stage }}</div>
+                <div class="space-y-2">
+                    {% for app_item in st.apps %}
+                    <div class="rounded-xl bg-slate-900/90 border border-slate-800/80 p-2.5 space-y-0.5">
+                        <div class="text-xs font-bold text-white">{{ app_item.name }}</div>
+                        <div class="text-[11px] text-slate-400 leading-snug">{{ app_item.role }}</div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% if not loop.last %}
+            <div class="flex items-center justify-center text-amber-400 font-black text-lg shrink-0">
+                <span class="hidden xl:inline">→</span>
+                <span class="xl:hidden">↓</span>
+            </div>
+            {% endif %}
+            {% endfor %}
+        </div>
+
+        <!-- Worked End-to-End Example -->
+        {% if cs.open_tool_stack.example %}
+        <div class="rounded-2xl bg-gradient-to-br from-slate-950 to-emerald-950/20 border border-emerald-500/30 p-5 space-y-3">
+            <h4 class="text-xs sm:text-sm font-extrabold text-emerald-300">
+                💡 {{ cs.open_tool_stack.example.title }}
+            </h4>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+                {% for step in cs.open_tool_stack.example.steps %}
+                <div class="rounded-xl bg-slate-950/90 border border-slate-800 p-3 text-xs text-slate-200 leading-relaxed">
+                    {{ step }}
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+    {% endif %}
 </section>
 
 <script>

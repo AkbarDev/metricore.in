@@ -33,5 +33,11 @@ def test_agentic_ai_design_subcategory():
     assert "Agent Loop (Workflow Cycle)" in r.text
     assert "Agent Architecture Graph" in r.text
     assert "100. Future Scaling" in r.text
+    assert "Open Tool Stack: 18-App Agentic Product &amp; Engineering Workflow" in r.text
+    assert "Claude Code" in r.text
+    assert "Trigger.dev" in r.text
+    assert "Better Stack" in r.text
+    assert "Upstash" in r.text
+    assert "Beehiiv" in r.text
 
 
