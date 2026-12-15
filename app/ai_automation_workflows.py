@@ -337,13 +337,15 @@ async def execute_workflow_agent(
     chosen_model = (model or provider_cfg.get("default_model") or "metricore-arch-sim-v1").strip()
     endpoint = (custom_endpoint or provider_cfg.get("endpoint") or "").strip()
 
-    # Resolve optional env fallback for OpenRouter / Groq if user didn't pass a key
+    # Resolve optional env fallback for OpenRouter / Groq / OmniRoute if user didn't pass a key
     resolved_key = (api_key or "").strip()
     if not resolved_key:
         if provider_id == "openrouter":
             resolved_key = os.getenv("OPENROUTER_API_KEY", "").strip()
         elif provider_id == "groq":
             resolved_key = os.getenv("GROQ_API_KEY", "").strip()
+        elif provider_id == "omniroute":
+            resolved_key = os.getenv("OMNIROUTE_API_KEY", "").strip()
 
     # If SEO Audit agent has a website_url, safely extract public on-page HTML signals
     enriched_inputs: Dict[str, Any] = dict(inputs)

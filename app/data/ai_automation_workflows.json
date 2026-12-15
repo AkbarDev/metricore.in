@@ -67,14 +67,15 @@
         "id": "omniroute",
         "name": "OmniRoute (Local Meta-Gateway)",
         "endpoint": "http://localhost:20128/v1/chat/completions",
-        "default_model": "auto-free-fallback",
+        "default_model": "nvidia/nemotron-3.5-lightning:free",
         "models": [
+          "nvidia/nemotron-3.5-lightning:free",
           "auto-free-fallback",
           "openrouter/free",
           "groq/llama-3.3-70b-versatile"
         ],
         "requires_key": false,
-        "notes": "Self-hosted OpenAI-compatible gateway on localhost:20128 pooling OpenRouter, Groq, Mistral, and local models with auto-fallback."
+        "notes": "Self-hosted OpenAI-compatible gateway on localhost:20128 pooling OpenRouter (Nemotron 3.5 Lightning :free), Groq, and local models with optional API key."
       },
       {
         "id": "opencode",
@@ -255,16 +256,16 @@
       "name": "Website SEO Audit & Keyword Gap Agent",
       "subcategory": "Content & SEO",
       "icon": "✍️",
-      "framework": "LangChain + n8n",
+      "framework": "CrewAI + OmniRoute",
       "tool_stack": [
-        "LangChain",
-        "Google SEO Signals",
-        "n8n HTTP Crawl",
-        "OpenRouter / Groq"
+        "CrewAI",
+        "OmniRoute",
+        "Nemotron 3.5 Lightning",
+        "n8n HTTP"
       ],
-      "tagline": "Audits any website URL and returns a Google-algorithm SEO Report Card with missing SEO-enriched keywords.",
-      "description": "LangChain + n8n SEO audit workflow that inspects a website URL (title, meta description, H1-H3 structure, semantic keyword gaps, and E-E-A-T/intent signals) and returns a graded SEO Report Card to improve organic reach.",
-      "recommended_provider": "openrouter",
+      "tagline": "2-agent CrewAI workflow powered by OmniRoute + Nemotron 3.5 Lightning (free) returning a Google SEO Report Card & missing keywords.",
+      "description": "CrewAI multi-agent workflow (Technical SEO Auditor + Keyword Gap Strategist) routed through OmniRoute using NVIDIA Nemotron 3.5 Lightning (free, API-key enabled) to return a graded SEO Report Card.",
+      "recommended_provider": "omniroute",
       "architecture_nodes": [
         {
           "id": "intent",
@@ -275,27 +276,27 @@
         },
         {
           "id": "cluster",
-          "label": "2. Google Algorithm On-Page Scorer",
-          "engine": "LangChain",
+          "label": "2. CrewAI Agent 1: Technical SEO Auditor",
+          "engine": "CrewAI",
           "role": "Grades Title/Meta, Heading Hierarchy, Content Depth, Technical Tags, and Search Intent alignment (A-F)",
           "node_type": "Tool / Execution Node"
         },
         {
           "id": "outline",
-          "label": "3. Missing SEO Keyword Gap Finder",
-          "engine": "LangChain",
-          "role": "Identifies missing SEO-enriched, semantic LSI, and high-intent long-tail keywords to boost organic reach",
+          "label": "3. CrewAI Agent 2: Keyword Gap Strategist",
+          "engine": "CrewAI + OmniRoute",
+          "role": "Routes via OmniRoute (nvidia/nemotron-3.5-lightning:free) to find missing SEO-enriched & semantic LSI keywords",
           "node_type": "Planner / Router Node"
         },
         {
           "id": "hooks",
           "label": "4. SEO Report Card & Quick-Win Output",
-          "engine": "n8n",
-          "role": "Formats the graded SEO Report Card, missing keyword table, and prioritized organic reach fixes",
+          "engine": "CrewAI / Output",
+          "role": "Compiles the graded SEO Report Card, missing keyword table, and prioritized organic reach fixes",
           "node_type": "Synthesizer / Output Node"
         }
       ],
-      "system_prompt": "You are a Senior Google SEO Auditor & Keyword Strategist Agent. Given a website URL, optional niche/topic, and extracted on-page HTML signals, produce a crisp SEO Report Card: (1) Overall SEO Score (/100 & Grade A-F) + Category Grades (Title & Meta, H1-H3 Structure, Keyword Coverage, Content Depth & E-E-A-T, Technical/Alt Signals), (2) Missing SEO-Enriched Keywords & Semantic LSI Terms the site lacks for Google organic reach, (3) Suggested Optimized Title Tag & Meta Description, and (4) Top 5 Prioritized Organic Reach Fixes.",
+      "system_prompt": "You are a 2-Agent CrewAI SEO Audit Crew (Technical SEO Auditor + Keyword Gap Strategist) powered by OmniRoute and NVIDIA Nemotron 3.5 Lightning. Given a website URL, optional niche/topic, and extracted on-page HTML signals, produce a crisp SEO Report Card: (1) Overall SEO Score (/100 & Grade A-F) + Category Grades (Title & Meta, H1-H3 Structure, Keyword Coverage, Content Depth & E-E-A-T, Technical/Alt Signals), (2) Missing SEO-Enriched Keywords & Semantic LSI Terms the site lacks for Google organic reach, (3) Suggested Optimized Title Tag & Meta Description, and (4) Top 5 Prioritized Organic Reach Fixes.",
       "input_fields": [
         {
           "name": "website_url",
@@ -319,7 +320,7 @@
           "default": "Return an SEO Report Card of the site highlighting missing SEO-enriched keywords based on Google ranking signals to improve organic reach."
         }
       ],
-      "starter_code": "// Step 1: n8n HTTP Request -> GET {{ $json.website_url }}\n// Step 2: Extract <title>, meta description, H1-H3, img alt, word count\n// Step 3: LangChain AI Agent -> Grade SEO Report Card & Missing Keyword Gaps\n// Step 4: Respond to Webhook -> Structured SEO Report Card"
+      "starter_code": "import os\nfrom crewai import Agent, Task, Crew, LLM\n\nllm = LLM(\n    model=\"openai/nvidia/nemotron-3.5-lightning:free\",\n    base_url=\"http://localhost:20128/v1\",\n    api_key=os.getenv(\"OMNIROUTE_API_KEY\", \"your-omniroute-api-key\")\n)\nauditor = Agent(role=\"Technical SEO Auditor\", goal=\"Grade on-page Google SEO signals\", backstory=\"Senior SEO engineer\", llm=llm)\nstrategist = Agent(role=\"Keyword Gap Strategist\", goal=\"Find missing SEO-enriched keywords\", backstory=\"Organic growth lead\", llm=llm)\ncrew = Crew(agents=[auditor, strategist], tasks=[...])"
     },
     {
       "slug": "n8n-workflow-architect-agent",

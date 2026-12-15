@@ -657,11 +657,11 @@ function buildN8nWorkflowJson() {
                     parameters: {
                         model: "nvidia/nemotron-3.5-lightning:free",
                         options: {
-                            baseURL: "https://openrouter.ai/api/v1"
+                            baseURL: "http://host.docker.internal:20128/v1"
                         }
                     },
                     id: "seo-llm-model",
-                    name: "OpenRouter / Groq Free Model",
+                    name: "OmniRoute (Nemotron 3.5 Lightning :free)",
                     type: "@n8n/n8n-nodes-langchain.lmChatOpenAi",
                     typeVersion: 1.1,
                     position: [700, 520]
@@ -669,7 +669,7 @@ function buildN8nWorkflowJson() {
                 {
                     parameters: {
                         respondWith: "json",
-                        responseBody: "={{ { output: $json.output, agent: 'seo-audit-report-card' } }}",
+                        responseBody: "={{ { output: $json.output, agent: 'crewai-omniroute-seo-report-card' } }}",
                         options: {}
                     },
                     id: "webhook-output",
@@ -682,7 +682,7 @@ function buildN8nWorkflowJson() {
             connections: {
                 "Webhook Input": { main: [[{ node: "1. Fetch Website HTML", type: "main", index: 0 }]] },
                 "1. Fetch Website HTML": { main: [[{ node: "2. AI Agent (SEO Report Card)", type: "main", index: 0 }]] },
-                "OpenRouter / Groq Free Model": { ai_languageModel: [[{ node: "2. AI Agent (SEO Report Card)", type: "ai_languageModel", index: 0 }]] },
+                "OmniRoute (Nemotron 3.5 Lightning :free)": { ai_languageModel: [[{ node: "2. AI Agent (SEO Report Card)", type: "ai_languageModel", index: 0 }]] },
                 "2. AI Agent (SEO Report Card)": { main: [[{ node: "Respond to Webhook", type: "main", index: 0 }]] }
             }
         };
