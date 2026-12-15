@@ -4031,6 +4031,306 @@
       ],
       "pricing": "Open Source",
       "license": "MIT"
+    },
+    {
+      "slug": "cloud-custodian",
+      "name": "Cloud Custodian",
+      "subcategory": "Security & Guardrails",
+      "tagline": "Rules engine for cloud security, governance, and compliance",
+      "description": "Open-source CNCF rules engine for managing cloud permissions, security policies, cost controls, and governance across AI infrastructure.",
+      "capabilities": [
+        "Policy as Code",
+        "Governance",
+        "Compliance",
+        "Cloud Security"
+      ],
+      "pricing": "Open Source",
+      "license": "Apache-2.0"
+    },
+    {
+      "slug": "terraform",
+      "name": "Terraform",
+      "subcategory": "Deployment & Serving",
+      "tagline": "Infrastructure as Code for provisioning AI cloud resources",
+      "description": "HashiCorp Infrastructure-as-Code tool for declaratively provisioning and managing cloud compute, vector stores, and AI serving clusters.",
+      "capabilities": [
+        "IaC",
+        "Multi-Cloud",
+        "Provisioning",
+        "Governance"
+      ],
+      "pricing": "Freemium / Open Source",
+      "license": "BSL-1.1"
+    },
+    {
+      "slug": "jenkins",
+      "name": "Jenkins",
+      "subcategory": "Deployment & Serving",
+      "tagline": "Open-source CI/CD automation server for AI pipelines",
+      "description": "Extensible automation server for building, testing, evaluating, and deploying AI agents and backend services.",
+      "capabilities": [
+        "CI/CD",
+        "Automation",
+        "Pipelines",
+        "Self-Hosted"
+      ],
+      "pricing": "Open Source",
+      "license": "MIT"
+    },
+    {
+      "slug": "aws-ec2",
+      "name": "AWS EC2",
+      "subcategory": "Deployment & Serving",
+      "tagline": "Scalable virtual compute instances for AI workloads",
+      "description": "Amazon Elastic Compute Cloud providing resizable CPU and GPU instances to host AI agents, inference servers, and automation workflows.",
+      "capabilities": [
+        "Cloud Compute",
+        "GPU Instances",
+        "Auto Scaling",
+        "Infrastructure"
+      ],
+      "pricing": "Pay-as-you-go",
+      "license": "Proprietary"
+    },
+    {
+      "slug": "google-cloud-storage",
+      "name": "Google Cloud Storage",
+      "subcategory": "Deployment & Serving",
+      "tagline": "Unified object storage for AI datasets and artifacts",
+      "description": "Managed object storage service for storing training datasets, RAG documents, model weights, and workflow artifacts.",
+      "capabilities": [
+        "Object Storage",
+        "Data Lake",
+        "High Durability",
+        "Cloud"
+      ],
+      "pricing": "Freemium / Pay-as-you-go",
+      "license": "Proprietary"
+    },
+    {
+      "slug": "apache-kafka",
+      "name": "Apache Kafka",
+      "subcategory": "Deployment & Serving",
+      "tagline": "Distributed event-streaming platform for real-time AI agents",
+      "description": "High-throughput event-streaming backbone enabling multiple AI agents and microservices to exchange real-time messages at scale.",
+      "capabilities": [
+        "Event Streaming",
+        "Pub/Sub",
+        "Real-Time",
+        "Distributed"
+      ],
+      "pricing": "Open Source",
+      "license": "Apache-2.0"
+    },
+    {
+      "slug": "zeromq",
+      "name": "ZeroMQ",
+      "subcategory": "Deployment & Serving",
+      "tagline": "High-speed asynchronous messaging for distributed agents",
+      "description": "Embeddable concurrency and messaging library for low-latency communication across multi-agent and compute nodes.",
+      "capabilities": [
+        "Low Latency",
+        "Messaging",
+        "Pub/Sub",
+        "Distributed"
+      ],
+      "pricing": "Open Source",
+      "license": "MPL-2.0"
+    },
+    {
+      "slug": "datadog",
+      "name": "Datadog",
+      "subcategory": "Observability",
+      "tagline": "Cloud monitoring, APM, and LLM observability platform",
+      "description": "Unified monitoring and observability platform tracking infrastructure health, API latency, security logs, and LLM agent performance.",
+      "capabilities": [
+        "APM",
+        "Logs",
+        "LLM Observability",
+        "Alerting"
+      ],
+      "pricing": "Freemium / Paid",
+      "license": "Proprietary"
+    },
+    {
+      "slug": "prometheus",
+      "name": "Prometheus",
+      "subcategory": "Observability",
+      "tagline": "Open-source time-series metrics monitoring and alerting",
+      "description": "CNCF monitoring system that scrapes and queries real-time metrics from AI inference servers, Kubernetes clusters, and agent services.",
+      "capabilities": [
+        "Metrics",
+        "Time-Series",
+        "Alerting",
+        "Kubernetes"
+      ],
+      "pricing": "Open Source",
+      "license": "Apache-2.0"
+    },
+    {
+      "slug": "botpress",
+      "name": "Botpress",
+      "subcategory": "Workflows & Channels",
+      "tagline": "Visual AI agent and chatbot builder platform",
+      "description": "Platform for building, deploying, and managing conversational AI agents with visual flows, knowledge bases, and channel integrations.",
+      "capabilities": [
+        "Chatbots",
+        "Visual Flows",
+        "Knowledge Base",
+        "Multi-Channel"
+      ],
+      "pricing": "Freemium",
+      "license": "Proprietary"
+    },
+    {
+      "slug": "dialogflow",
+      "name": "Dialogflow",
+      "subcategory": "Workflows & Channels",
+      "tagline": "Google Cloud conversational AI and virtual agent platform",
+      "description": "Natural language understanding and conversational agent platform for designing text and voice assistants across web and messaging.",
+      "capabilities": [
+        "Conversational AI",
+        "NLU",
+        "Voice & Text",
+        "Google Cloud"
+      ],
+      "pricing": "Freemium / Pay-as-you-go",
+      "license": "Proprietary"
+    },
+    {
+      "slug": "rasa",
+      "name": "Rasa",
+      "subcategory": "Workflows & Channels",
+      "tagline": "Open-source conversational AI framework for custom assistants",
+      "description": "Developer framework for building contextual AI assistants and chatbots with custom NLU pipelines, dialogue policies, and tool actions.",
+      "capabilities": [
+        "Conversational AI",
+        "Dialogue Management",
+        "Tool Actions",
+        "Self-Hosted"
+      ],
+      "pricing": "Open Source / Enterprise",
+      "license": "Apache-2.0"
+    },
+    {
+      "slug": "microsoft-power-apps",
+      "name": "Microsoft Power Apps",
+      "subcategory": "Workflows & Channels",
+      "tagline": "Low-code business app and AI assistant builder",
+      "description": "Microsoft low-code platform for building internal business apps, AI-assisted forms, and automated workflows connected to enterprise data.",
+      "capabilities": [
+        "Low-Code",
+        "Business Apps",
+        "AI Copilot",
+        "Enterprise"
+      ],
+      "pricing": "Paid / Microsoft 365",
+      "license": "Proprietary"
+    },
+    {
+      "slug": "faiss",
+      "name": "FAISS",
+      "subcategory": "Vector Databases",
+      "tagline": "Meta library for fast dense vector similarity search",
+      "description": "Facebook AI Similarity Search (FAISS) library for efficient nearest-neighbor search and clustering of billion-scale embeddings.",
+      "capabilities": [
+        "Vector Search",
+        "Similarity Indexing",
+        "GPU Support",
+        "RAG"
+      ],
+      "pricing": "Open Source",
+      "license": "MIT"
+    },
+    {
+      "slug": "ibm-watson",
+      "name": "IBM Watson",
+      "subcategory": "LLMs & Foundation Models",
+      "tagline": "Enterprise AI and foundation model platform",
+      "description": "IBM enterprise AI suite for building, governing, and deploying foundation models, NLP assistants, and decision workflows.",
+      "capabilities": [
+        "Enterprise AI",
+        "Foundation Models",
+        "Governance",
+        "NLP"
+      ],
+      "pricing": "Freemium / Enterprise",
+      "license": "Proprietary"
+    },
+    {
+      "slug": "huggingface-transformers",
+      "name": "Hugging Face Transformers",
+      "subcategory": "MLOps & AI Data Prep",
+      "tagline": "Standard Python library for pretrained Transformer models",
+      "description": "Open-source library providing thousands of pretrained models and pipelines for text, vision, audio, and multimodal inference and fine-tuning.",
+      "capabilities": [
+        "Pretrained Models",
+        "Fine-Tuning",
+        "Tokenizers",
+        "Inference"
+      ],
+      "pricing": "Open Source",
+      "license": "Apache-2.0"
+    },
+    {
+      "slug": "protocol-buffers",
+      "name": "Protocol Buffers",
+      "subcategory": "Protocols",
+      "tagline": "Language-neutral binary serialization format by Google",
+      "description": "Compact, strongly typed binary data format (protobuf) used with gRPC for high-speed structured communication between AI agents and services.",
+      "capabilities": [
+        "Serialization",
+        "Schema Contracts",
+        "High Speed",
+        "gRPC"
+      ],
+      "pricing": "Open Source",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "slug": "rest-api",
+      "name": "REST API",
+      "subcategory": "Protocols",
+      "tagline": "Standard HTTP architectural style for agent tool integration",
+      "description": "Stateless HTTP/JSON request-response convention enabling AI agents to call external web services, SaaS APIs, and webhooks.",
+      "capabilities": [
+        "HTTP/JSON",
+        "Stateless",
+        "Tool Calling",
+        "Universal"
+      ],
+      "pricing": "Open Standard",
+      "license": "Open Standard"
+    },
+    {
+      "slug": "graphql",
+      "name": "GraphQL",
+      "subcategory": "Protocols",
+      "tagline": "Typed query language for flexible agent API fetching",
+      "description": "API query language and runtime allowing AI agents and apps to request exact data fields from backend graphs in a single call.",
+      "capabilities": [
+        "Typed Schema",
+        "Single Endpoint",
+        "Query Language",
+        "APIs"
+      ],
+      "pricing": "Open Standard",
+      "license": "MIT"
+    },
+    {
+      "slug": "mqtt",
+      "name": "MQTT",
+      "subcategory": "Protocols",
+      "tagline": "Lightweight pub/sub messaging protocol for edge & IoT agents",
+      "description": "Minimal-overhead publish/subscribe transport protocol connecting distributed agents, sensors, and edge devices in real time.",
+      "capabilities": [
+        "Pub/Sub",
+        "Low Bandwidth",
+        "Edge & IoT",
+        "Real-Time"
+      ],
+      "pricing": "Open Standard",
+      "license": "OASIS Standard"
     }
   ]
 }
