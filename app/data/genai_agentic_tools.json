@@ -4331,6 +4331,231 @@
       ],
       "pricing": "Open Standard",
       "license": "OASIS Standard"
+    },
+    {
+      "slug": "gpt4all",
+      "name": "GPT4All",
+      "subcategory": "Deployment & Serving",
+      "tagline": "Run open-source LLMs locally on consumer hardware",
+      "description": "Free, privacy-first desktop and local runtime for running open-weight LLMs offline on CPU and GPU.",
+      "capabilities": [
+        "Local Inference",
+        "Privacy-First",
+        "Chat UI",
+        "Desktop"
+      ],
+      "pricing": "Open Source",
+      "license": "MIT"
+    },
+    {
+      "slug": "flask",
+      "name": "Flask",
+      "subcategory": "Deployment & Serving",
+      "tagline": "Lightweight Python web framework for AI APIs and UIs",
+      "description": "Minimalist Python WSGI web framework commonly used to wrap AI agents, RAG endpoints, and lightweight web interfaces.",
+      "capabilities": [
+        "REST APIs",
+        "Python",
+        "Microframework",
+        "Serving"
+      ],
+      "pricing": "Open Source",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "slug": "nextjs",
+      "name": "Next.js",
+      "subcategory": "Deployment & Serving",
+      "tagline": "Full-stack React framework for streaming AI interfaces",
+      "description": "Production React framework supporting server actions, streaming LLM responses, and AI SDK integrations.",
+      "capabilities": [
+        "Streaming UI",
+        "Full-Stack",
+        "React",
+        "AI SDK"
+      ],
+      "pricing": "Open Source",
+      "license": "MIT"
+    },
+    {
+      "slug": "svelte",
+      "name": "Svelte",
+      "subcategory": "Deployment & Serving",
+      "tagline": "Compiler-first web UI framework for fast AI apps",
+      "description": "Reactive frontend framework used to build low-overhead, real-time chat and agentic web interfaces.",
+      "capabilities": [
+        "Reactive UI",
+        "Lightweight",
+        "Streaming",
+        "Web Apps"
+      ],
+      "pricing": "Open Source",
+      "license": "MIT"
+    },
+    {
+      "slug": "pynecone",
+      "name": "Pynecone",
+      "subcategory": "Deployment & Serving",
+      "tagline": "Pure-Python full-stack framework for AI web apps (Reflex)",
+      "description": "Python-native web framework for building interactive agent dashboards and chat UIs without writing JavaScript.",
+      "capabilities": [
+        "Python UI",
+        "State Management",
+        "Agent Dashboards",
+        "Full-Stack"
+      ],
+      "pricing": "Open Source",
+      "license": "Apache-2.0"
+    },
+    {
+      "slug": "openshift",
+      "name": "OpenShift",
+      "subcategory": "Deployment & Serving",
+      "tagline": "Enterprise Kubernetes platform for hybrid-cloud AI",
+      "description": "Red Hat enterprise Kubernetes container platform for deploying, scaling, and governing production AI workloads.",
+      "capabilities": [
+        "Enterprise K8s",
+        "Hybrid Cloud",
+        "GPU Scheduling",
+        "Security"
+      ],
+      "pricing": "Enterprise / Paid",
+      "license": "Proprietary"
+    },
+    {
+      "slug": "fly-io",
+      "name": "Fly.io",
+      "subcategory": "Deployment & Serving",
+      "tagline": "Global edge micro-VM platform for AI agents and APIs",
+      "description": "Developer cloud that runs full-stack apps, containers, and GPU inference close to users worldwide.",
+      "capabilities": [
+        "Edge Compute",
+        "Containers",
+        "GPU Machines",
+        "Low Latency"
+      ],
+      "pricing": "Freemium / Pay-as-you-go",
+      "license": "Proprietary"
+    },
+    {
+      "slug": "runpod",
+      "name": "RunPod",
+      "subcategory": "Deployment & Serving",
+      "tagline": "Cloud GPU platform for serverless AI inference and training",
+      "description": "GPU cloud offering on-demand pods and serverless endpoints for vLLM, diffusion models, and fine-tuning.",
+      "capabilities": [
+        "Serverless GPU",
+        "vLLM Hosting",
+        "Fine-Tuning",
+        "Pay-per-second"
+      ],
+      "pricing": "Pay-as-you-go",
+      "license": "Proprietary"
+    },
+    {
+      "slug": "aws-connect",
+      "name": "AWS Connect",
+      "subcategory": "Workflows & Channels",
+      "tagline": "Cloud contact center for AI voice and chat agents",
+      "description": "Amazon omnichannel cloud contact center integrating conversational AI bots, voice routing, and real-time analytics.",
+      "capabilities": [
+        "Voice Interface",
+        "Contact Center",
+        "Omnichannel",
+        "Enterprise"
+      ],
+      "pricing": "Pay-as-you-go",
+      "license": "Proprietary"
+    },
+    {
+      "slug": "messenger",
+      "name": "Messenger",
+      "subcategory": "Workflows & Channels",
+      "tagline": "Meta messaging channel for customer-facing AI agents",
+      "description": "Messaging platform channel used by conversational agents and support workflows to engage users via webhooks.",
+      "capabilities": [
+        "Chat Channel",
+        "Webhooks",
+        "Customer Support",
+        "Messaging"
+      ],
+      "pricing": "Free / API",
+      "license": "Proprietary"
+    },
+    {
+      "slug": "zoom",
+      "name": "Zoom",
+      "subcategory": "Workflows & Channels",
+      "tagline": "Video and voice meeting platform for AI assistants",
+      "description": "Enterprise video, phone, and meeting platform integrated with AI summarization, transcription, and live meeting bots.",
+      "capabilities": [
+        "Voice & Video",
+        "Meeting Bots",
+        "Transcription",
+        "Enterprise"
+      ],
+      "pricing": "Freemium / Paid",
+      "license": "Proprietary"
+    },
+    {
+      "slug": "slack-teams-integration",
+      "name": "Slack / Teams Integration",
+      "subcategory": "Workflows & Channels",
+      "tagline": "Enterprise chatops channel for human-in-the-loop agents",
+      "description": "Workplace messaging integrations connecting AI agents to Slack and Microsoft Teams channels for notifications and approvals.",
+      "capabilities": [
+        "ChatOps",
+        "HIL Approvals",
+        "Webhooks",
+        "Enterprise"
+      ],
+      "pricing": "Freemium / Paid",
+      "license": "Proprietary"
+    },
+    {
+      "slug": "nylas",
+      "name": "Nylas",
+      "subcategory": "Workflows & Channels",
+      "tagline": "Unified email, calendar, and contacts API for AI agents",
+      "description": "Developer communications API enabling AI agents to read threads, schedule meetings, and automate inbox workflows.",
+      "capabilities": [
+        "Email API",
+        "Calendar Sync",
+        "Agent Tools",
+        "Webhooks"
+      ],
+      "pricing": "Freemium / Paid",
+      "license": "Proprietary"
+    },
+    {
+      "slug": "supabase",
+      "name": "Supabase",
+      "subcategory": "Vector Databases",
+      "tagline": "Open-source Postgres + pgvector backend for AI apps",
+      "description": "Managed Postgres platform with built-in pgvector, auth, edge functions, and storage for RAG and agent memory.",
+      "capabilities": [
+        "pgvector",
+        "Postgres",
+        "Auth & Storage",
+        "RAG Backend"
+      ],
+      "pricing": "Freemium / Open Source",
+      "license": "Apache-2.0"
+    },
+    {
+      "slug": "opensearch",
+      "name": "OpenSearch",
+      "subcategory": "Vector Databases",
+      "tagline": "Open-source hybrid search, vector DB, and analytics engine",
+      "description": "Apache-2.0 distributed search and vector engine supporting k-NN semantic search, lexical BM25, and observability logs.",
+      "capabilities": [
+        "Hybrid Search",
+        "Vector k-NN",
+        "Log Analytics",
+        "Self-Hosted"
+      ],
+      "pricing": "Open Source",
+      "license": "Apache-2.0"
     }
   ]
 }
