@@ -42,7 +42,20 @@ def get_genai_subcategories() -> List[Dict[str, Any]]:
         sub = item.get("subcategory", "Other")
         counts[sub] = counts.get(sub, 0) + 1
 
+    icons = {
+        "Agentic AI Design": "📐",
+        "SEO Agents": "🔍",
+        "Social and Digital Ads Media": "📣",
+        "AI Agents & MCP": "🔌",
+        "Agent Frameworks": "🕸️",
+        "LLMs & Foundation Models": "🧠",
+        "RAG & Retrieval": "📚",
+        "Vector Databases": "🗄️",
+        "Observability": "📊",
+        "Security & Guardrails": "🛡️",
+    }
     return [
-        {"slug": sub, "label": sub, "icon": "🤖", "count": count}
+        {"slug": sub, "label": sub, "icon": icons.get(sub, "🤖"), "count": count}
         for sub, count in counts.items()
     ]
+

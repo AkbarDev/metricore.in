@@ -1,0 +1,249 @@
+{% set cs = metadata.design_cheatsheet if metadata and metadata.design_cheatsheet else None %}
+{% if cs %}
+<section id="agentic-ai-design-blueprint" class="rounded-3xl border border-indigo-500/30 bg-gradient-to-br from-slate-900/95 via-slate-950 to-indigo-950/30 p-6 sm:p-8 space-y-8 shadow-2xl">
+    <!-- Header -->
+    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 border-b border-slate-800 pb-5">
+        <div class="space-y-1.5">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/15 border border-indigo-400/30 text-indigo-300 text-xs font-extrabold tracking-wide">
+                <span>📐</span>
+                <span>AGENTIC AI DESIGN &amp; BEST PRACTICES CHEATSHEET</span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-black text-white">{{ cs.title }}</h2>
+            <p class="text-xs sm:text-sm text-slate-300">{{ cs.subtitle }}</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5">
+            {% for lvl in cs.level_up_path %}
+            <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-[10px] font-extrabold text-indigo-200">{{ loop.index }}. {{ lvl }}</span>
+            {% if not loop.last %}<span class="text-indigo-400 text-xs font-bold">→</span>{% endif %}
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- 1. VISUAL 10-STAGE LIFECYCLE FLOW (STEPS 1–100) -->
+    <div class="space-y-4">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+            <h3 class="text-sm font-extrabold uppercase tracking-wider text-indigo-300">
+                1. 10-Stage Agentic AI Design Lifecycle (Steps 1–100)
+            </h3>
+            <span class="text-[11px] text-slate-400">Click any stage node below to inspect all 10 numbered concepts &amp; stage goal</span>
+        </div>
+
+        <div class="flex items-center gap-2 overflow-x-auto pb-2" id="design-stage-flow">
+            <div class="shrink-0 px-3 py-2 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-[10px] font-black text-emerald-300 uppercase">
+                Start Here →
+            </div>
+            {% for st in cs.stages %}
+            <button type="button"
+                    onclick="selectDesignStage({{ st.num }})"
+                    id="design-stage-btn-{{ st.num }}"
+                    class="design-stage-btn shrink-0 px-3 py-2.5 rounded-2xl border text-left transition-all cursor-pointer {% if loop.first %}bg-indigo-600/30 border-indigo-400 text-white{% else %}bg-slate-900/90 border-slate-800 text-slate-300 hover:border-slate-600{% endif %}">
+                <div class="text-[11px] font-extrabold">{{ st.title }}</div>
+                <div class="text-[10px] font-mono text-indigo-300">Steps {{ st.range }}</div>
+            </button>
+            {% if not loop.last %}
+            <span class="shrink-0 text-indigo-400 font-bold text-sm">→</span>
+            {% endif %}
+            {% endfor %}
+        </div>
+
+        <!-- Active Stage Breakdown Card -->
+        <div id="design-stage-detail" class="rounded-2xl bg-slate-950/90 border border-slate-800 p-5 space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                <div id="design-stage-title" class="text-base font-extrabold text-white">{{ cs.stages[0].title }}</div>
+                <span id="design-stage-goal" class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                    Goal: {{ cs.stages[0].goal }}
+                </span>
+            </div>
+            <p id="design-stage-desc" class="text-xs text-slate-300">{{ cs.stages[0].desc }}</p>
+            <div id="design-stage-items" class="grid grid-cols-2 sm:grid-cols-5 gap-2 pt-1">
+                {% for item_label in cs.stages[0]['items'] %}
+                <div class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 text-xs font-semibold text-slate-200">{{ item_label }}</div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. VISUAL GRAPHS: AGENT LOOP CYCLE + AGENT ARCHITECTURE -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Agent Loop (Workflow) Cycle -->
+        <div class="rounded-2xl bg-slate-950/90 border border-slate-800 p-5 space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 class="text-sm font-extrabold uppercase tracking-wider text-cyan-300">2. Agent Loop (Workflow Cycle)</h3>
+                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-300 border border-cyan-500/25">Continuous Loop</span>
+            </div>
+            <div class="grid grid-cols-2 gap-3 relative">
+                {% for step in cs.agent_loop %}
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-1">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-black text-cyan-300">{{ step.step }}. {{ step.name }}</span>
+                        <span class="text-[10px] font-mono text-slate-400">{{ step.action }}</span>
+                    </div>
+                    <p class="text-[11px] text-slate-300 leading-relaxed">{{ step.desc }}</p>
+                </div>
+                {% endfor %}
+            </div>
+            <div class="rounded-xl bg-indigo-500/10 border border-indigo-500/30 p-3 text-center text-xs font-extrabold text-indigo-200">
+                🎯 Center Orbit: GOAL — Perceive (Get data) → Reason (Understand) → Plan (Decide) → Act (Execute)
+            </div>
+        </div>
+
+        <!-- Agent Architecture Hub Graph -->
+        <div class="rounded-2xl bg-slate-950/90 border border-slate-800 p-5 space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 class="text-sm font-extrabold uppercase tracking-wider text-emerald-300">3. Agent Architecture Graph</h3>
+                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/25">System Topology</span>
+            </div>
+            <div class="flex flex-col items-center justify-center gap-3 py-2">
+                <div class="px-5 py-2.5 rounded-xl bg-violet-500/15 border border-violet-500/35 text-xs font-extrabold text-violet-200">
+                    🧠 MEMORY (Short-Term &amp; Long-Term State)
+                </div>
+                <div class="text-slate-400 text-xs font-bold">↑↓ Read / Write Recall</div>
+                <div class="flex items-center justify-center gap-3 flex-wrap">
+                    <div class="px-4 py-3 rounded-xl bg-sky-500/15 border border-sky-500/35 text-xs font-extrabold text-sky-200">
+                        👤 USER
+                    </div>
+                    <span class="text-slate-400 font-bold">↔</span>
+                    <div class="px-6 py-3.5 rounded-2xl bg-indigo-600/25 border-2 border-indigo-400 text-sm font-black text-white shadow-lg">
+                        🤖 AGENT (LLM + Planner)
+                    </div>
+                    <span class="text-slate-400 font-bold">↔</span>
+                    <div class="px-4 py-3 rounded-xl bg-amber-500/15 border border-amber-500/35 text-xs font-extrabold text-amber-200">
+                        🛠️ TOOLS (APIs / DBs)
+                    </div>
+                </div>
+                <div class="text-slate-400 text-xs font-bold">↑↓ Observe &amp; Act</div>
+                <div class="px-5 py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/35 text-xs font-extrabold text-emerald-200">
+                    🌐 ENVIRONMENT (Web, Apps, Files, Codebases)
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. WHAT IS AGENTIC AI, TYPES OF AGENTS, CAPABILITIES & BEST PRACTICES -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="rounded-2xl bg-slate-950/85 border border-slate-800 p-4 space-y-2.5">
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-sky-300">What is Agentic AI?</h4>
+            <p class="text-[11px] text-slate-300 leading-relaxed">{{ cs.what_is_agentic_ai.summary }}</p>
+            <ul class="space-y-1 text-[11px] text-emerald-300 font-semibold">
+                {% for t in cs.what_is_agentic_ai.traits %}
+                <li>✓ {{ t }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <div class="rounded-2xl bg-slate-950/85 border border-slate-800 p-4 space-y-2.5">
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-violet-300">6 Types of Agents</h4>
+            <ul class="space-y-1.5 text-[11px]">
+                {% for ag in cs.types_of_agents %}
+                <li class="text-slate-300"><span class="font-bold text-white">{{ ag.name }}:</span> {{ ag.desc }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <div class="rounded-2xl bg-slate-950/85 border border-slate-800 p-4 space-y-2.5">
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-amber-300">Key Capabilities</h4>
+            <div class="flex flex-wrap gap-1.5">
+                {% for cap in cs.key_capabilities %}
+                <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-[11px] font-semibold text-slate-200">{{ cap }}</span>
+                {% endfor %}
+            </div>
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-rose-300 pt-2">Common Mistakes</h4>
+            <ul class="space-y-1 text-[11px] text-rose-300/90">
+                {% for m in cs.common_mistakes %}
+                <li>✕ {{ m }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <div class="rounded-2xl bg-slate-950/85 border border-slate-800 p-4 space-y-2.5">
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-emerald-300">Best Practices</h4>
+            <ul class="space-y-1 text-[11px] text-slate-300">
+                {% for bp in cs.best_practices %}
+                <li><span class="text-emerald-400 font-bold">✓</span> {{ bp }}</li>
+                {% endfor %}
+            </ul>
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-cyan-300 pt-2">Quick Tips</h4>
+            <ul class="space-y-1 text-[11px] text-slate-300">
+                {% for qt in cs.quick_tips %}
+                <li>• {{ qt }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+
+    <!-- 4. PROMPT TEMPLATE, COMMANDS, METRICS & CHECKLIST -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <div class="rounded-2xl bg-slate-950/85 border border-slate-800 p-4 space-y-3">
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-amber-300">Example Agent Prompt &amp; Starters</h4>
+            <pre class="whitespace-pre-wrap rounded-xl bg-slate-900 border border-slate-800 p-3 text-[11px] font-mono text-amber-200 leading-relaxed">{{ cs.example_prompt }}</pre>
+            <div class="space-y-1">
+                <div class="text-[10px] font-bold uppercase text-slate-400">Prompt Starters</div>
+                {% for ps in cs.prompt_starters %}
+                <div class="text-[11px] font-mono text-slate-300 bg-slate-900/70 px-2.5 py-1 rounded-lg border border-slate-800">{{ ps }}</div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="rounded-2xl bg-slate-950/85 border border-slate-800 p-4 space-y-3">
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-cyan-300">Essential Commands (Example)</h4>
+            <div class="space-y-1.5">
+                {% for c in cs.essential_commands %}
+                <div class="flex items-center justify-between gap-2 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-xs">
+                    <code class="font-mono font-bold text-cyan-300">{{ c.cmd }}</code>
+                    <span class="text-slate-300 text-[11px]">{{ c.desc }}</span>
+                </div>
+                {% endfor %}
+            </div>
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-purple-300 pt-2">Evaluation Metrics</h4>
+            <div class="flex flex-wrap gap-1.5">
+                {% for em in cs.evaluation_metrics %}
+                <span class="px-2.5 py-1 rounded-lg bg-purple-500/10 border border-purple-500/25 text-[11px] font-semibold text-purple-200">{{ em }}</span>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="rounded-2xl bg-slate-950/85 border border-slate-800 p-4 space-y-3">
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-emerald-300">Agent Development Checklist</h4>
+            <ul class="space-y-1 text-[11px] text-slate-200">
+                {% for chk in cs.development_checklist %}
+                <li><span class="text-emerald-400 font-bold">☑</span> {{ chk }}</li>
+                {% endfor %}
+            </ul>
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-indigo-300 pt-2">Common Use Case Examples</h4>
+            <div class="flex flex-wrap gap-1.5">
+                {% for uc in cs.common_use_cases %}
+                <span class="px-2.5 py-1 rounded-lg bg-indigo-500/10 border border-indigo-500/25 text-[11px] font-semibold text-indigo-200">{{ uc }}</span>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+const DESIGN_STAGES = {{ cs.stages|tojson }};
+function selectDesignStage(num) {
+    const st = DESIGN_STAGES.find(s => s.num === num);
+    if (!st) return;
+    document.querySelectorAll('.design-stage-btn').forEach(btn => {
+        if (btn.id === `design-stage-btn-${num}`) {
+            btn.classList.add('bg-indigo-600/30', 'border-indigo-400', 'text-white');
+            btn.classList.remove('bg-slate-900/90', 'border-slate-800', 'text-slate-300');
+        } else {
+            btn.classList.remove('bg-indigo-600/30', 'border-indigo-400', 'text-white');
+            btn.classList.add('bg-slate-900/90', 'border-slate-800', 'text-slate-300');
+        }
+    });
+    document.getElementById('design-stage-title').textContent = st.title;
+    document.getElementById('design-stage-goal').textContent = `Goal: ${st.goal}`;
+    document.getElementById('design-stage-desc').textContent = st.desc;
+    const itemsEl = document.getElementById('design-stage-items');
+    itemsEl.innerHTML = '';
+    (st.items || []).forEach(lbl => {
+        const div = document.createElement('div');
+        div.className = 'px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 text-xs font-semibold text-slate-200';
+        div.textContent = lbl;
+        itemsEl.appendChild(div);
+    });
+}
+</script>
+{% endif %}

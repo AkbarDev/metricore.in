@@ -41,7 +41,11 @@
     </section>
 
     <!-- ================= GEN AI ZERO TO PRODUCTION VISUAL BLUEPRINT ================= -->
-    {% include "components/genai_blueprint.html" %}
+    {% if selected_subcategory == 'Agentic AI Design' %}
+        {% include "components/agentic_design_blueprint.html" %}
+    {% else %}
+        {% include "components/genai_blueprint.html" %}
+    {% endif %}
 
     <!-- ================= FILTERS (SUBCATEGORY + SEARCH) ================= -->
     <section class="space-y-4">

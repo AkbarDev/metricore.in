@@ -24,3 +24,14 @@ def test_genai_agentic_tools_scoped_search_and_autosuggest():
     assert r_auto.status_code == 200
     data = r_auto.json()
     assert "tools" in data and "categories" in data
+
+
+def test_agentic_ai_design_subcategory():
+    r = client.get("/genai-agentic-tools/?subcategory=Agentic+AI+Design")
+    assert r.status_code == 200
+    assert "The Complete Agentic AI Cheatsheet" in r.text
+    assert "Agent Loop (Workflow Cycle)" in r.text
+    assert "Agent Architecture Graph" in r.text
+    assert "100. Future Scaling" in r.text
+
+

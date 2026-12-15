@@ -2,7 +2,378 @@
   "metadata": {
     "title": "GenAI & Agentic Tools — Ecosystem & Sub-Category Directory",
     "subtitle": "Curated Generative AI models, agent frameworks, protocols, memory stores, deployment runtimes, observability, guardrails, and workflow patterns from genai1.png & genai2.png.",
-    "last_verified": "2026-12-07"
+    "last_verified": "2026-12-07",
+    "design_cheatsheet": {
+      "title": "The Complete Agentic AI Cheatsheet",
+      "subtitle": "Build, Deploy & Scale AI Agents That Think, Act & Deliver Results (Updated August 2026)",
+      "stages": [
+        {
+          "num": 1,
+          "title": "1. What is Agentic AI",
+          "range": "1–10",
+          "goal": "Understand Agentic AI",
+          "color": "sky",
+          "items": [
+            "1. Definition",
+            "2. How It Works",
+            "3. Agent vs Chatbot",
+            "4. Key Characteristics",
+            "5. Types of Agents",
+            "6. Evolution of AI",
+            "7. Why It Matters",
+            "8. Real-World Impact",
+            "9. Limitations",
+            "10. Future Outlook"
+          ],
+          "desc": "Foundational concepts: how autonomous, goal-oriented, context-aware, adaptive, action-taking agents differ from static chatbots."
+        },
+        {
+          "num": 2,
+          "title": "2. Use Cases",
+          "range": "11–20",
+          "goal": "Identify High-Value Use Cases",
+          "color": "emerald",
+          "items": [
+            "11. Content Creation",
+            "12. Customer Support",
+            "13. Data Analysis",
+            "14. Sales Automation",
+            "15. Marketing Agents",
+            "16. DevOps & IT",
+            "17. Research Agents",
+            "18. Finance & Ops",
+            "19. Personal Assistants",
+            "20. Industry Examples"
+          ],
+          "desc": "High-ROI domains for agentic automation across research, support, sales outreach, DevOps, finance, and content workflows."
+        },
+        {
+          "num": 3,
+          "title": "3. Core Components",
+          "range": "21–30",
+          "goal": "Know How Agents Work",
+          "color": "violet",
+          "items": [
+            "21. LLM (Brain)",
+            "22. Memory",
+            "23. Tools / Actions",
+            "24. Planning",
+            "25. Reasoning",
+            "26. Autonomy",
+            "27. Feedback Loop",
+            "28. Environment",
+            "29. Guardrails",
+            "30. Observability"
+          ],
+          "desc": "Essential building blocks connecting the LLM brain, memory, tools, planning, feedback loops, guardrails, and observability."
+        },
+        {
+          "num": 4,
+          "title": "4. Tools & Frameworks",
+          "range": "31–40",
+          "goal": "Choose the Right Stack",
+          "color": "amber",
+          "items": [
+            "31. LLM Providers",
+            "32. Agent Frameworks",
+            "33. Vector Databases",
+            "34. Memory Stores",
+            "35. Orchestration",
+            "36. Tooling Libraries",
+            "37. API Integrations",
+            "38. Hosting Platforms",
+            "39. Monitoring Tools",
+            "40. Testing Tools"
+          ],
+          "desc": "Selecting the right stack across LLM providers, frameworks, vector DBs, memory stores, orchestration, hosting, and monitoring."
+        },
+        {
+          "num": 5,
+          "title": "5. Design Agent",
+          "range": "41–50",
+          "goal": "Design Effective Agents",
+          "color": "rose",
+          "items": [
+            "41. Define Objective",
+            "42. Define Role",
+            "43. Set Constraints",
+            "44. Define Tools",
+            "45. Create Workflow",
+            "46. Plan Steps",
+            "47. Handle Errors",
+            "48. Set Memory",
+            "49. Define Triggers",
+            "50. Write Prompts"
+          ],
+          "desc": "Blueprint phase: define clear objectives, agent role, constraints, tool contracts, workflow steps, error handling, memory, triggers, and prompts."
+        },
+        {
+          "num": 6,
+          "title": "6. Build & Test",
+          "range": "51–60",
+          "goal": "Build Reliable Agents",
+          "color": "cyan",
+          "items": [
+            "51. Set Up Environment",
+            "52. Connect LLM",
+            "53. Add Tools",
+            "54. Implement Logic",
+            "55. Handle Memory",
+            "56. Test Workflows",
+            "57. Debug & Refine",
+            "58. Validate Outputs",
+            "59. Simulate Scenarios",
+            "60. Evaluate Performance"
+          ],
+          "desc": "Implementation & verification: wire LLMs and tools, manage state/memory, simulate edge cases, validate structured outputs, and evaluate."
+        },
+        {
+          "num": 7,
+          "title": "7. Deploy",
+          "range": "61–70",
+          "goal": "Deploy to Production",
+          "color": "indigo",
+          "items": [
+            "61. Choose Platform",
+            "62. Containerize",
+            "63. API Deployment",
+            "64. Auth & Security",
+            "65. Data Integration",
+            "66. Set Triggers",
+            "67. Webhooks",
+            "68. Cron / Schedules",
+            "69. Rollout Strategy",
+            "70. Go Live"
+          ],
+          "desc": "Production release: containerize, expose secure APIs, configure webhooks and cron schedules, and execute safe rollouts."
+        },
+        {
+          "num": 8,
+          "title": "8. Monitor",
+          "range": "71–80",
+          "goal": "Ensure Agent Health",
+          "color": "teal",
+          "items": [
+            "71. Track Logs",
+            "72. Monitor Performance",
+            "73. Usage Analytics",
+            "74. Error Tracking",
+            "75. User Feedback",
+            "76. Cost Monitoring",
+            "77. Alert Systems",
+            "78. Health Checks",
+            "79. Audit Logs",
+            "80. Reporting"
+          ],
+          "desc": "Runtime observability: track logs, latency, token costs, error rates, user feedback, health checks, alerts, and audit trails."
+        },
+        {
+          "num": 9,
+          "title": "9. Optimize",
+          "range": "81–90",
+          "goal": "Make Agents Smarter",
+          "color": "fuchsia",
+          "items": [
+            "81. Prompt Tuning",
+            "82. Improve Memory",
+            "83. Refine Tools",
+            "84. Reduce Latency",
+            "85. Cost Optimization",
+            "86. A/B Testing",
+            "87. Human-in-the-Loop",
+            "88. Continuous Learning",
+            "89. Versioning",
+            "90. Refactor Flows"
+          ],
+          "desc": "Iterative improvement: tune prompts, refine tools, cut latency/cost, run A/B tests, add human-in-the-loop review, and version flows."
+        },
+        {
+          "num": 10,
+          "title": "10. Scale",
+          "range": "91–100",
+          "goal": "Scale With Confidence",
+          "color": "purple",
+          "items": [
+            "91. Multi-Agent Systems",
+            "92. Agent Swarm",
+            "93. Load Balancing",
+            "94. Distributed Memory",
+            "95. Scaling Storage",
+            "96. Multi-Region",
+            "97. Security at Scale",
+            "98. Governance",
+            "99. Compliance",
+            "100. Future Scaling"
+          ],
+          "desc": "Enterprise scale: coordinate multi-agent swarms, balance load, distribute memory/storage, and enforce governance & compliance."
+        }
+      ],
+      "what_is_agentic_ai": {
+        "summary": "Agentic AI refers to autonomous systems that can perceive, reason, plan and act to achieve goals with minimal human intervention.",
+        "traits": [
+          "Goal-oriented",
+          "Autonomous",
+          "Context-aware",
+          "Adaptive",
+          "Action-taking"
+        ]
+      },
+      "types_of_agents": [
+        {
+          "name": "Simple Reflex Agents",
+          "desc": "React directly to current inputs using condition-action rules."
+        },
+        {
+          "name": "Model-Based Agents",
+          "desc": "Maintain internal state to track aspects of the environment."
+        },
+        {
+          "name": "Goal-Based Agents",
+          "desc": "Choose actions that achieve explicit target goals."
+        },
+        {
+          "name": "Utility-Based Agents",
+          "desc": "Optimize decisions using a utility/preference score."
+        },
+        {
+          "name": "Learning Agents",
+          "desc": "Improve performance over time from feedback and outcomes."
+        },
+        {
+          "name": "Multi-Agent Systems",
+          "desc": "Coordinate specialized agents collaborating on complex tasks."
+        }
+      ],
+      "agent_loop": [
+        {
+          "step": 1,
+          "name": "PERCEIVE",
+          "action": "Get data",
+          "desc": "Read user prompt, webhooks, files, or environment state."
+        },
+        {
+          "step": 2,
+          "name": "REASON",
+          "action": "Understand",
+          "desc": "Analyze context, constraints, and goal requirements."
+        },
+        {
+          "step": 3,
+          "name": "PLAN",
+          "action": "Decide",
+          "desc": "Break objective into ordered steps and select tools."
+        },
+        {
+          "step": 4,
+          "name": "ACT",
+          "action": "Execute",
+          "desc": "Call APIs/tools, update memory, and verify results."
+        }
+      ],
+      "key_capabilities": [
+        "Memory & Recall",
+        "Tool Use",
+        "Reasoning & Planning",
+        "Decision Making",
+        "Learning & Adapting",
+        "Collaboration"
+      ],
+      "best_practices": [
+        "Start small, iterate fast",
+        "Define clear goals",
+        "Use the right tools",
+        "Validate & test rigorously",
+        "Monitor continuously",
+        "Optimize & scale smartly",
+        "Keep humans in the loop"
+      ],
+      "example_prompt": "You are a helpful AI Agent.\nYour goal is to {goal}.\nYou have access to the following tools:\n- {tool1}\n- {tool2}\nFollow this plan:\n1. Understand the task\n2. Plan the steps\n3. Use tools if needed\n4. Provide final answer\nAlways respond in a helpful and accurate way.",
+      "evaluation_metrics": [
+        "Task Success Rate",
+        "Accuracy",
+        "Response Time",
+        "Cost per Task",
+        "User Satisfaction",
+        "Hallucination Rate",
+        "Error Rate"
+      ],
+      "common_use_cases": [
+        "AI Research Assistant",
+        "Sales Outreach Agent",
+        "Code Review Agent",
+        "Support Ticket Resolver",
+        "Meeting Summary Agent",
+        "Content Repurposing Agent",
+        "Data Insight Generator"
+      ],
+      "development_checklist": [
+        "Define clear goal",
+        "Choose right model",
+        "Design agent workflow",
+        "Add tools & memory",
+        "Test & validate",
+        "Handle errors",
+        "Deploy securely",
+        "Monitor & improve"
+      ],
+      "quick_tips": [
+        "Start with a MVP",
+        "Use strong prompts",
+        "Leverage tools",
+        "Test edge cases",
+        "Monitor costs",
+        "Improve constantly"
+      ],
+      "essential_commands": [
+        {
+          "cmd": "/run",
+          "desc": "Run the agent"
+        },
+        {
+          "cmd": "/test",
+          "desc": "Test the workflow"
+        },
+        {
+          "cmd": "/logs",
+          "desc": "View agent logs"
+        },
+        {
+          "cmd": "/tools",
+          "desc": "List available tools"
+        },
+        {
+          "cmd": "/memory",
+          "desc": "Show memory"
+        },
+        {
+          "cmd": "/reset",
+          "desc": "Reset agent state"
+        }
+      ],
+      "prompt_starters": [
+        "Act as a {role} AI agent.",
+        "Your goal is to {goal}.",
+        "Use the following tools: {tools}.",
+        "Follow this plan: {steps}.",
+        "Respond in {format}."
+      ],
+      "common_mistakes": [
+        "Unclear goals",
+        "Poor prompts",
+        "Too many tools",
+        "No error handling",
+        "Ignoring testing",
+        "No monitoring",
+        "Overcomplicating"
+      ],
+      "level_up_path": [
+        "LEARN BASICS",
+        "BUILD AGENTS",
+        "DEPLOY & MONITOR",
+        "OPTIMIZE",
+        "SCALE & AUTOMATE"
+      ]
+    }
   },
   "items": [
     {
@@ -4556,6 +4927,271 @@
       ],
       "pricing": "Open Source",
       "license": "Apache-2.0"
+    },
+    {
+      "slug": "astra-db",
+      "name": "Astra DB",
+      "subcategory": "Memory & Knowledge Graphs",
+      "tagline": "Serverless vector and NoSQL memory store by DataStax",
+      "description": "Cloud-native vector database and memory store built on Apache Cassandra for low-latency RAG and long-term agent memory.",
+      "capabilities": [
+        "Vector Search",
+        "Agent Memory",
+        "Serverless",
+        "High Availability"
+      ],
+      "pricing": "Freemium",
+      "license": "Proprietary"
+    },
+    {
+      "slug": "duckduckgo-search-tool",
+      "name": "DuckDuckGo",
+      "subcategory": "AI Agents & MCP",
+      "tagline": "Privacy-first web search tool for AI research agents",
+      "description": "Lightweight web search integration used by LangChain, CrewAI, and Agno agents for real-time lookup without API key friction.",
+      "capabilities": [
+        "Web Search",
+        "Tool Calling",
+        "Real-Time Data",
+        "Privacy-First"
+      ],
+      "pricing": "Free",
+      "license": "Proprietary"
+    },
+    {
+      "slug": "wolfram-alpha",
+      "name": "Wolfram Alpha",
+      "subcategory": "AI Agents & MCP",
+      "tagline": "Computational knowledge and math verification tool for agents",
+      "description": "Deterministic symbolic computation and factual knowledge API used by AI agents to eliminate math and science hallucinations.",
+      "capabilities": [
+        "Symbolic Math",
+        "Fact Verification",
+        "Tool Calling",
+        "API"
+      ],
+      "pricing": "Freemium / API",
+      "license": "Proprietary"
+    },
+    {
+      "slug": "google-search-tool",
+      "name": "Google Search",
+      "subcategory": "AI Agents & MCP",
+      "tagline": "Live web grounding and SERP tool for autonomous agents",
+      "description": "Web search grounding integration enabling agents to retrieve current facts, citations, and live web pages.",
+      "capabilities": [
+        "Web Grounding",
+        "Citations",
+        "Tool Calling",
+        "Live Search"
+      ],
+      "pricing": "Freemium / API",
+      "license": "Proprietary"
+    },
+    {
+      "slug": "railway",
+      "name": "Railway",
+      "subcategory": "Deployment & Serving",
+      "tagline": "Instant cloud platform for deploying AI agent backends",
+      "description": "Developer cloud platform for deploying FastAPI, n8n, LangGraph, and worker services with managed databases and zero-config CI/CD.",
+      "capabilities": [
+        "Cloud Hosting",
+        "Docker Deploy",
+        "Managed DB",
+        "CI/CD"
+      ],
+      "pricing": "Freemium / Usage-Based",
+      "license": "Proprietary"
+    },
+    {
+      "slug": "render",
+      "name": "Render",
+      "subcategory": "Deployment & Serving",
+      "tagline": "Unified cloud hosting for AI APIs, workers, and cron jobs",
+      "description": "Managed cloud platform supporting web services, background workers, cron triggers, and Docker containers for production agents.",
+      "capabilities": [
+        "Web Services",
+        "Cron Jobs",
+        "Docker",
+        "Auto-Deploy"
+      ],
+      "pricing": "Freemium / Paid",
+      "license": "Proprietary"
+    },
+    {
+      "slug": "promptlayer",
+      "name": "PromptLayer",
+      "subcategory": "Observability",
+      "tagline": "Prompt versioning, logging, and LLM evaluation workspace",
+      "description": "Observability and prompt engineering platform for tracking LLM requests, A/B testing prompts, and monitoring agent latency and cost.",
+      "capabilities": [
+        "Prompt Versioning",
+        "Request Logs",
+        "A/B Testing",
+        "Cost Tracking"
+      ],
+      "pricing": "Freemium / Paid",
+      "license": "Proprietary"
+    },
+    {
+      "slug": "agentic-design-stage-1",
+      "name": "1. What is Agentic AI",
+      "subcategory": "Agentic AI Design",
+      "tagline": "Steps 1–10 • Goal: Understand Agentic AI",
+      "description": "Foundational concepts: how autonomous, goal-oriented, context-aware, adaptive, action-taking agents differ from static chatbots. Covers: 1. Definition, 2. How It Works, 3. Agent vs Chatbot, 4. Key Characteristics, 5. Types of Agents, 6. Evolution of AI, 7. Why It Matters, 8. Real-World Impact, 9. Limitations, 10. Future Outlook.",
+      "capabilities": [
+        "Definition",
+        "How It Works",
+        "Agent vs Chatbot",
+        "Key Characteristics",
+        "Types of Agents"
+      ],
+      "pricing": "Design Blueprint",
+      "license": "Guide"
+    },
+    {
+      "slug": "agentic-design-stage-2",
+      "name": "2. Use Cases",
+      "subcategory": "Agentic AI Design",
+      "tagline": "Steps 11–20 • Goal: Identify High-Value Use Cases",
+      "description": "High-ROI domains for agentic automation across research, support, sales outreach, DevOps, finance, and content workflows. Covers: 11. Content Creation, 12. Customer Support, 13. Data Analysis, 14. Sales Automation, 15. Marketing Agents, 16. DevOps & IT, 17. Research Agents, 18. Finance & Ops, 19. Personal Assistants, 20. Industry Examples.",
+      "capabilities": [
+        "Content Creation",
+        "Customer Support",
+        "Data Analysis",
+        "Sales Automation",
+        "Marketing Agents"
+      ],
+      "pricing": "Design Blueprint",
+      "license": "Guide"
+    },
+    {
+      "slug": "agentic-design-stage-3",
+      "name": "3. Core Components",
+      "subcategory": "Agentic AI Design",
+      "tagline": "Steps 21–30 • Goal: Know How Agents Work",
+      "description": "Essential building blocks connecting the LLM brain, memory, tools, planning, feedback loops, guardrails, and observability. Covers: 21. LLM (Brain), 22. Memory, 23. Tools / Actions, 24. Planning, 25. Reasoning, 26. Autonomy, 27. Feedback Loop, 28. Environment, 29. Guardrails, 30. Observability.",
+      "capabilities": [
+        "LLM (Brain)",
+        "Memory",
+        "Tools / Actions",
+        "Planning",
+        "Reasoning"
+      ],
+      "pricing": "Design Blueprint",
+      "license": "Guide"
+    },
+    {
+      "slug": "agentic-design-stage-4",
+      "name": "4. Tools & Frameworks",
+      "subcategory": "Agentic AI Design",
+      "tagline": "Steps 31–40 • Goal: Choose the Right Stack",
+      "description": "Selecting the right stack across LLM providers, frameworks, vector DBs, memory stores, orchestration, hosting, and monitoring. Covers: 31. LLM Providers, 32. Agent Frameworks, 33. Vector Databases, 34. Memory Stores, 35. Orchestration, 36. Tooling Libraries, 37. API Integrations, 38. Hosting Platforms, 39. Monitoring Tools, 40. Testing Tools.",
+      "capabilities": [
+        "LLM Providers",
+        "Agent Frameworks",
+        "Vector Databases",
+        "Memory Stores",
+        "Orchestration"
+      ],
+      "pricing": "Design Blueprint",
+      "license": "Guide"
+    },
+    {
+      "slug": "agentic-design-stage-5",
+      "name": "5. Design Agent",
+      "subcategory": "Agentic AI Design",
+      "tagline": "Steps 41–50 • Goal: Design Effective Agents",
+      "description": "Blueprint phase: define clear objectives, agent role, constraints, tool contracts, workflow steps, error handling, memory, triggers, and prompts. Covers: 41. Define Objective, 42. Define Role, 43. Set Constraints, 44. Define Tools, 45. Create Workflow, 46. Plan Steps, 47. Handle Errors, 48. Set Memory, 49. Define Triggers, 50. Write Prompts.",
+      "capabilities": [
+        "Define Objective",
+        "Define Role",
+        "Set Constraints",
+        "Define Tools",
+        "Create Workflow"
+      ],
+      "pricing": "Design Blueprint",
+      "license": "Guide"
+    },
+    {
+      "slug": "agentic-design-stage-6",
+      "name": "6. Build & Test",
+      "subcategory": "Agentic AI Design",
+      "tagline": "Steps 51–60 • Goal: Build Reliable Agents",
+      "description": "Implementation & verification: wire LLMs and tools, manage state/memory, simulate edge cases, validate structured outputs, and evaluate. Covers: 51. Set Up Environment, 52. Connect LLM, 53. Add Tools, 54. Implement Logic, 55. Handle Memory, 56. Test Workflows, 57. Debug & Refine, 58. Validate Outputs, 59. Simulate Scenarios, 60. Evaluate Performance.",
+      "capabilities": [
+        "Set Up Environment",
+        "Connect LLM",
+        "Add Tools",
+        "Implement Logic",
+        "Handle Memory"
+      ],
+      "pricing": "Design Blueprint",
+      "license": "Guide"
+    },
+    {
+      "slug": "agentic-design-stage-7",
+      "name": "7. Deploy",
+      "subcategory": "Agentic AI Design",
+      "tagline": "Steps 61–70 • Goal: Deploy to Production",
+      "description": "Production release: containerize, expose secure APIs, configure webhooks and cron schedules, and execute safe rollouts. Covers: 61. Choose Platform, 62. Containerize, 63. API Deployment, 64. Auth & Security, 65. Data Integration, 66. Set Triggers, 67. Webhooks, 68. Cron / Schedules, 69. Rollout Strategy, 70. Go Live.",
+      "capabilities": [
+        "Choose Platform",
+        "Containerize",
+        "API Deployment",
+        "Auth & Security",
+        "Data Integration"
+      ],
+      "pricing": "Design Blueprint",
+      "license": "Guide"
+    },
+    {
+      "slug": "agentic-design-stage-8",
+      "name": "8. Monitor",
+      "subcategory": "Agentic AI Design",
+      "tagline": "Steps 71–80 • Goal: Ensure Agent Health",
+      "description": "Runtime observability: track logs, latency, token costs, error rates, user feedback, health checks, alerts, and audit trails. Covers: 71. Track Logs, 72. Monitor Performance, 73. Usage Analytics, 74. Error Tracking, 75. User Feedback, 76. Cost Monitoring, 77. Alert Systems, 78. Health Checks, 79. Audit Logs, 80. Reporting.",
+      "capabilities": [
+        "Track Logs",
+        "Monitor Performance",
+        "Usage Analytics",
+        "Error Tracking",
+        "User Feedback"
+      ],
+      "pricing": "Design Blueprint",
+      "license": "Guide"
+    },
+    {
+      "slug": "agentic-design-stage-9",
+      "name": "9. Optimize",
+      "subcategory": "Agentic AI Design",
+      "tagline": "Steps 81–90 • Goal: Make Agents Smarter",
+      "description": "Iterative improvement: tune prompts, refine tools, cut latency/cost, run A/B tests, add human-in-the-loop review, and version flows. Covers: 81. Prompt Tuning, 82. Improve Memory, 83. Refine Tools, 84. Reduce Latency, 85. Cost Optimization, 86. A/B Testing, 87. Human-in-the-Loop, 88. Continuous Learning, 89. Versioning, 90. Refactor Flows.",
+      "capabilities": [
+        "Prompt Tuning",
+        "Improve Memory",
+        "Refine Tools",
+        "Reduce Latency",
+        "Cost Optimization"
+      ],
+      "pricing": "Design Blueprint",
+      "license": "Guide"
+    },
+    {
+      "slug": "agentic-design-stage-10",
+      "name": "10. Scale",
+      "subcategory": "Agentic AI Design",
+      "tagline": "Steps 91–100 • Goal: Scale With Confidence",
+      "description": "Enterprise scale: coordinate multi-agent swarms, balance load, distribute memory/storage, and enforce governance & compliance. Covers: 91. Multi-Agent Systems, 92. Agent Swarm, 93. Load Balancing, 94. Distributed Memory, 95. Scaling Storage, 96. Multi-Region, 97. Security at Scale, 98. Governance, 99. Compliance, 100. Future Scaling.",
+      "capabilities": [
+        "Multi-Agent Systems",
+        "Agent Swarm",
+        "Load Balancing",
+        "Distributed Memory",
+        "Scaling Storage"
+      ],
+      "pricing": "Design Blueprint",
+      "license": "Guide"
     }
   ]
 }
